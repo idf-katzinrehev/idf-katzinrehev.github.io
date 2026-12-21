@@ -21,7 +21,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Rubik:wght@500;600;700;800;900&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -47,12 +47,129 @@
     }
   </script>
   <style>
-    html, body, button, input, select, textarea, a {
-      font-family: 'Heebo', sans-serif;
+    :root {
+      --font-display: 'Rubik', 'Heebo', 'Noto Sans Hebrew', sans-serif;
+      --font-body: 'Heebo', 'Noto Sans Hebrew', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    html, body, input, select, textarea {
+      font-family: var(--font-body);
+    }
+    h1, h2, h3, h4, button, a, .font-extrabold, .font-bold {
+      font-family: var(--font-display);
+      letter-spacing: -0.015em;
+    }
+    .font-mono, [data-phone-copy], #visibleCount {
+      font-variant-numeric: tabular-nums;
     }
     body {
       -webkit-tap-highlight-color: transparent;
+      background-color: #f1f5f9;
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(37, 99, 235, 0.14), transparent 70%),
+        radial-gradient(ellipse 50% 35% at 90% 10%, rgba(6, 182, 212, 0.10), transparent 65%),
+        radial-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      background-attachment: fixed;
     }
+    html.dark body {
+      background-color: #060b18 !important;
+      background-image:
+        radial-gradient(ellipse 85% 45% at 50% -10%, rgba(37, 99, 235, 0.28), transparent 70%),
+        radial-gradient(ellipse 45% 35% at 15% 20%, rgba(6, 182, 212, 0.16), transparent 65%),
+        radial-gradient(ellipse 40% 30% at 88% 85%, rgba(234, 179, 8, 0.08), transparent 65%),
+        radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+      background-attachment: fixed;
+    }
+
+    /* Futuristic Glass Command Header */
+    header {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(23, 37, 84, 0.92) 55%, rgba(12, 74, 110, 0.88) 100%) !important;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.28) !important;
+      box-shadow: 0 10px 32px -12px rgba(2, 6, 23, 0.55), inset 0 -1px 0 rgba(250, 204, 21, 0.18) !important;
+    }
+    html.dark header {
+      background: linear-gradient(135deg, rgba(6, 11, 24, 0.88) 0%, rgba(15, 23, 42, 0.90) 60%, rgba(12, 36, 68, 0.86) 100%) !important;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.25) !important;
+    }
+    header h1 {
+      background: linear-gradient(90deg, #ffffff 0%, #e0f2fe 65%, #fde047 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 900 !important;
+      letter-spacing: -0.02em;
+    }
+
+    /* Glowing Search Bar */
+    #searchInput {
+      background: rgba(255, 255, 255, 0.92) !important;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.35) !important;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #searchInput:focus {
+      border-color: rgba(14, 165, 233, 0.8) !important;
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.18), 0 8px 24px -8px rgba(14, 165, 233, 0.35) !important;
+    }
+    html.dark #searchInput {
+      background: rgba(15, 23, 42, 0.78) !important;
+      border-color: rgba(56, 189, 248, 0.25) !important;
+    }
+
+    /* Glassmorphic Category Tiles & Link Cards with Futuristic Hover Rim */
+    @keyframes cardRise {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    #mainCategoriesGrid > button,
+    #linksGrid > article {
+      background: rgba(255, 255, 255, 0.84) !important;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.26) !important;
+      box-shadow: 0 4px 18px -6px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease !important;
+      animation: cardRise 0.28s ease-out both;
+    }
+    #mainCategoriesGrid > button:hover,
+    #linksGrid > article:hover {
+      transform: translateY(-3px);
+      border-color: rgba(14, 165, 233, 0.55) !important;
+      box-shadow: 0 14px 30px -10px rgba(37, 99, 235, 0.22), 0 0 0 1px rgba(14, 165, 233, 0.22) !important;
+    }
+    html.dark #mainCategoriesGrid > button,
+    html.dark #linksGrid > article {
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.82) 0%, rgba(15, 23, 42, 0.62) 100%) !important;
+      border: 1px solid rgba(56, 189, 248, 0.16) !important;
+      box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+    }
+    html.dark #mainCategoriesGrid > button:hover,
+    html.dark #linksGrid > article:hover {
+      border-color: rgba(56, 189, 248, 0.55) !important;
+      box-shadow: 0 16px 34px -10px rgba(14, 165, 233, 0.28), 0 0 0 1px rgba(56, 189, 248, 0.25) !important;
+    }
+
+    /* Futuristic AI Co-Pilot Floating Button */
+    #btnOpenAssistant {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 55%, #06b6d4 100%) !important;
+      border: 1px solid rgba(186, 230, 253, 0.45) !important;
+      box-shadow: 0 12px 30px -6px rgba(2, 132, 199, 0.58), 0 0 0 1px rgba(56, 189, 248, 0.25) !important;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease !important;
+    }
+    #btnOpenAssistant:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 16px 36px -6px rgba(6, 182, 212, 0.68), 0 0 0 2px rgba(125, 211, 252, 0.35) !important;
+    }
+    html.dark #btnOpenAssistant {
+      background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%) !important;
+      color: #020617 !important;
+      border: 1px solid rgba(254, 240, 138, 0.7) !important;
+      box-shadow: 0 12px 32px -6px rgba(245, 158, 11, 0.55) !important;
+    }
+
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }

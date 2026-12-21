@@ -1,4 +1,4 @@
-const CACHE_NAME = 'idf-katzinrehev-portal-v52';
+const CACHE_NAME = 'idf-katzinrehev-portal-v53';
 const CORE_ASSETS = [
   './',
   './index.html',
