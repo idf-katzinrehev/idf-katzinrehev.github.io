@@ -2422,9 +2422,24 @@
         'לנו', 'להם', 'אותו', 'אותה', 'אותם', 'עליו', 'עליה', 'אותי', 'פשוט'
       ]);
 
+      // מילים קצרות או כלליות מדי שלא יכולות להפעיל תשובה לבדן ללא מילת תחום חזקה
+      const WEAK_AMBIGUOUS_TOKENS = new Set([
+        'בת', 'בן', 'בני', 'בנות', 'גיל', 'שם', 'סוג', 'זמן', 'יום', 'שנה', 'חודש',
+        'חדש', 'חדשה', 'ישן', 'טובה', 'גדול', 'קטן', 'עובד', 'עובדת', 'קיים', 'קיימת',
+        'אתר', 'תוכנה', 'אפליקציה', 'פורטל', 'מערכת', 'קישור', 'טלפון', 'מספר', 'מוקד'
+      ]);
+
+      function isStrongToken(tok) {
+        const st = stripHePrefix(tok);
+        if (WEAK_AMBIGUOUS_TOKENS.has(tok) || WEAK_AMBIGUOUS_TOKENS.has(st)) return false;
+        return st.length >= 3 || tok.length >= 3;
+      }
+
       function getMeaningfulTokens(normalizedQuery) {
-        return normalizedQuery
-          .split(' ')
+        // הסרת ביטויי גיל כלליים ("בת כמה" / "בן כמה") כדי שלא יתאימו בטעות ל"בן/בת זוג"
+        const cleaned = normalizedQuery.replace(/(?:^|\s)(?:בת|בן|בני|בנות)\s+כמה(?=\s|$)/g, ' ').trim();
+        return cleaned
+          .split(/\s+/)
           .filter(t => t.length >= 2 && !HE_ASSISTANT_STOPWORDS.has(t));
       }
 
@@ -2585,25 +2600,31 @@
             const ansN = normalizeHebrew(kb.answer);
             let score = 0;
             let matchedTokens = 0;
+            let strongMatchedTokens = 0;
             let hasDirectMatch = false;
 
             if (cleanPhrase.length >= 4 && (titleN.includes(cleanPhrase) || kwN.includes(cleanPhrase))) {
               score += 24;
               hasDirectMatch = true;
+              strongMatchedTokens++;
             }
 
             rawTokens.forEach(tok => {
               let tokHit = false;
-              if (hasWordMatch(kwN, tok)) { score += 10; tokHit = true; hasDirectMatch = true; }
-              if (hasWordMatch(titleN, tok)) { score += 8; tokHit = true; hasDirectMatch = true; }
-              if (hasWordMatch(ansN, tok)) { score += 2.5; tokHit = true; }
-              if (tokHit) matchedTokens++;
+              const strong = isStrongToken(tok);
+              if (hasWordMatch(kwN, tok)) { score += strong ? 10 : 3; tokHit = true; if (strong) hasDirectMatch = true; }
+              if (hasWordMatch(titleN, tok)) { score += strong ? 8 : 2; tokHit = true; if (strong) hasDirectMatch = true; }
+              if (hasWordMatch(ansN, tok)) { score += strong ? 2.5 : 1; tokHit = true; }
+              if (tokHit) {
+                matchedTokens++;
+                if (strong) strongMatchedTokens++;
+              }
             });
 
             const coverage = matchedTokens / rawTokens.length;
             const passesCoverage = rawTokens.length === 1
-              ? (hasDirectMatch && score >= 10)
-              : (hasDirectMatch && coverage >= 0.5 && score >= 12);
+              ? (hasDirectMatch && strongMatchedTokens >= 1 && score >= 10)
+              : (hasDirectMatch && strongMatchedTokens >= 1 && coverage >= 0.5 && score >= 14);
 
             return { kb, score, passesCoverage };
           }).filter(x => x.passesCoverage).sort((a, b) => b.score - a.score).slice(0, 1);
@@ -2651,10 +2672,11 @@
 
             rawTokens.forEach(tok => {
               let tokHit = false;
-              if (hasWordMatch(titleN, tok)) { score += 9; tokHit = true; hasDirectMatch = true; }
-              if (hasWordMatch(tagsN, tok)) { score += 7; tokHit = true; hasDirectMatch = true; }
-              if (hasWordMatch(subN, tok)) { score += 5; tokHit = true; hasDirectMatch = true; }
-              if (phoneN && phoneN.includes(tok) && tok.length >= 4) { score += 12; tokHit = true; hasDirectMatch = true; }
+              const strong = isStrongToken(tok);
+              if (hasWordMatch(titleN, tok)) { score += 9; tokHit = true; if (strong) hasDirectMatch = true; }
+              if (hasWordMatch(tagsN, tok)) { score += 7; tokHit = true; if (strong) hasDirectMatch = true; }
+              if (hasWordMatch(subN, tok)) { score += 5; tokHit = true; if (strong) hasDirectMatch = true; }
+              if (phoneN && phoneN.includes(tok) && tok.length >= 4) { score += 12; tokHit = true; if (strong) hasDirectMatch = true; }
               if (hasWordMatch(descN, tok)) { score += 2.5; tokHit = true; }
               if (tokHit) matchedTokens++;
             });
