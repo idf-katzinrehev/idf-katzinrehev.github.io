@@ -1310,7 +1310,7 @@
       },
     ];
 
-    const STORAGE_KEY = 'idf_vehicle_officer_links_v48';
+    const STORAGE_KEY = 'idf_vehicle_officer_links_v49';
     const THEME_KEY = 'idf_vehicle_portal_theme';
 
     let state = {
@@ -1994,6 +1994,34 @@
         'מוקד קוגול'
       ];
 
+      const UNANSWERED_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdcy_ag1G7VsKa8TbGPbQZq7YxTWvphZ567BPbJ0cWshgNXGA/formResponse';
+      const UNANSWERED_FORM_ENTRY = 'entry.1442745768';
+      const loggedUnansweredQueries = new Set();
+
+      function logUnansweredQuestion(queryText) {
+        try {
+          const clean = String(queryText || '').trim().replace(/\s+/g, ' ');
+          if (!clean || clean.length < 2) return;
+          // סינון בלמ״ס: לא מתעד שאלות שמכילות מ.א / ת״ז / מספר טלפון (7+ ספרות)
+          if (/\d{7,}/.test(clean.replace(/[-\s]/g, ''))) return;
+          const key = clean.toLowerCase();
+          if (loggedUnansweredQueries.has(key)) return;
+          loggedUnansweredQueries.add(key);
+
+          const body = UNANSWERED_FORM_ENTRY + '=' + encodeURIComponent(clean.slice(0, 300));
+          fetch(UNANSWERED_FORM_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+            body: body
+          }).catch(() => {});
+
+          if (typeof gtag === 'function') {
+            gtag('event', 'assistant_unanswered', { search_term: clean.slice(0, 100) });
+          }
+        } catch (err) {}
+      }
+
       const DIMENSION_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1eRJrDZKOG_3oxZGjKxcgKF-_wwwEfewvWiE9j1Zmz7s/edit';
       const KB_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/1HYt1mNdQRciSz6D86UR3qHP0-pnpQ2taYCNROijAy6s/gviz/tq?tqx=out:csv&sheet=' + encodeURIComponent('תשובות');
       const GEAR_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/1lXLTVxZaVVcBd-ldEsfDS05rrdWgiHQDhLnTLSRAViQ/gviz/tq?tqx=out:csv&sheet=' + encodeURIComponent('מוצרים');
@@ -2320,6 +2348,7 @@
         }
 
         // 5. Fallback
+        logUnansweredQuestion(rawQuery);
         appendAssistantMessage('bot', `
           <p class="text-xs font-semibold">לא מצאתי התאמה מדויקת לשאלה הזו בפורטל. נסה לכתוב מילת מפתח קצרה יותר (כמו "אלדן", "דו״ח", "קוגול", "דלק" או שם של רכב למידות).</p>
           <p class="text-[11px] text-slate-600 dark:text-slate-300">צריך מענה אנושי מהיר? יניב פרץ זמין 24/6:</p>
