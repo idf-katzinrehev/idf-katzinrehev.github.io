@@ -1310,7 +1310,7 @@
       },
     ];
 
-    const STORAGE_KEY = 'idf_vehicle_officer_links_v49';
+    const STORAGE_KEY = 'idf_vehicle_officer_links_v51';
     const THEME_KEY = 'idf_vehicle_portal_theme';
 
     let state = {
@@ -2124,6 +2124,8 @@
         return String(str || '')
           .toLowerCase()
           .replace(/["״׳'`,.?!():;/\\-]/g, ' ')
+          .replace(/\bרשיון\b/g, 'רישיון')
+          .replace(/\bרשיונות\b/g, 'רישיונות')
           .replace(/\s+/g, ' ')
           .trim();
       }
@@ -2133,6 +2135,40 @@
           return word.slice(1);
         }
         return word;
+      }
+
+      const HE_ASSISTANT_STOPWORDS = new Set([
+        'מי', 'מה', 'זה', 'זו', 'זאת', 'אלה', 'אלו', 'הוא', 'היא', 'הם', 'הן',
+        'אני', 'אתה', 'את', 'אנחנו', 'של', 'על', 'אל', 'עם', 'או', 'גם', 'כי',
+        'אם', 'לא', 'כן', 'יש', 'אין', 'איך', 'כיצד', 'איפה', 'היכן', 'מתי', 'למה', 'מדוע',
+        'כמה', 'איזה', 'איזו', 'האם', 'אפשר', 'צריך', 'צריכה', 'רוצה', 'אשמח',
+        'בבקשה', 'תודה', 'שלום', 'היי', 'אהלן', 'בוקר', 'טוב', 'ערב', 'לגבי',
+        'בנושא', 'קשור', 'עושה', 'עושים', 'יכול', 'יכולה', 'יכולים', 'דבר',
+        'משהו', 'מישהו', 'יודע', 'יודעת', 'שאלה', 'תשובה', 'רק', 'כל', 'כמו',
+        'בין', 'אחרי', 'לפני', 'תחת', 'ליד', 'מול', 'דרך', 'עד', 'אצל', 'מתוך',
+        'כדי', 'בשביל', 'שלי', 'שלו', 'שלה', 'שלנו', 'שלהם', 'לי', 'לו', 'לה',
+        'לנו', 'להם', 'אותו', 'אותה', 'אותם', 'עליו', 'עליה', 'אותי', 'פשוט'
+      ]);
+
+      function getMeaningfulTokens(normalizedQuery) {
+        return normalizedQuery
+          .split(' ')
+          .filter(t => t.length >= 2 && !HE_ASSISTANT_STOPWORDS.has(t));
+      }
+
+      function hasWordMatch(normalizedText, tok) {
+        if (!normalizedText || !tok) return false;
+        const st = stripHePrefix(tok);
+        const words = normalizedText.split(' ');
+        for (let i = 0; i < words.length; i++) {
+          const w = words[i];
+          if (!w) continue;
+          const ws = stripHePrefix(w);
+          if (w === tok || ws === tok || w === st || ws === st) return true;
+          if (tok.length >= 4 && (w.startsWith(tok) || ws.startsWith(tok))) return true;
+          if (st.length >= 4 && (w.startsWith(st) || ws.startsWith(st))) return true;
+        }
+        return false;
       }
 
       function appendAssistantMessage(sender, htmlContent) {
@@ -2266,23 +2302,39 @@
           return;
         }
 
-        // 3.5 Live Google Sheets Knowledge Base Search
-        if (liveKnowledgeBase.length > 0) {
-          const rawTokensKb = q.split(' ').filter(t => t.length >= 2);
+        const rawTokens = getMeaningfulTokens(q);
+
+        // 3.5 Live Google Sheets Knowledge Base Search (high-precision word matching)
+        if (liveKnowledgeBase.length > 0 && rawTokens.length > 0) {
+          const cleanPhrase = rawTokens.join(' ');
           const kbScored = liveKnowledgeBase.map(kb => {
             const titleN = normalizeHebrew(kb.title);
             const kwN = normalizeHebrew(kb.keywords);
             const ansN = normalizeHebrew(kb.answer);
             let score = 0;
-            if (titleN.includes(q) || kwN.includes(q)) score += 24;
-            rawTokensKb.forEach(tok => {
-              const st = stripHePrefix(tok);
-              if (kwN.includes(tok) || kwN.includes(st)) score += 10;
-              if (titleN.includes(tok) || titleN.includes(st)) score += 8;
-              if (ansN.includes(tok) || ansN.includes(st)) score += 3;
+            let matchedTokens = 0;
+            let hasDirectMatch = false;
+
+            if (cleanPhrase.length >= 4 && (titleN.includes(cleanPhrase) || kwN.includes(cleanPhrase))) {
+              score += 24;
+              hasDirectMatch = true;
+            }
+
+            rawTokens.forEach(tok => {
+              let tokHit = false;
+              if (hasWordMatch(kwN, tok)) { score += 10; tokHit = true; hasDirectMatch = true; }
+              if (hasWordMatch(titleN, tok)) { score += 8; tokHit = true; hasDirectMatch = true; }
+              if (hasWordMatch(ansN, tok)) { score += 2.5; tokHit = true; }
+              if (tokHit) matchedTokens++;
             });
-            return { kb, score };
-          }).filter(x => x.score >= 8).sort((a, b) => b.score - a.score).slice(0, 2);
+
+            const coverage = matchedTokens / rawTokens.length;
+            const passesCoverage = rawTokens.length === 1
+              ? (hasDirectMatch && score >= 10)
+              : (hasDirectMatch && coverage >= 0.5 && score >= 12);
+
+            return { kb, score, passesCoverage };
+          }).filter(x => x.passesCoverage).sort((a, b) => b.score - a.score).slice(0, 1);
 
           if (kbScored.length > 0) {
             const kbHtml = kbScored.map(s => buildKbResultHtml(s.kb)).join('');
@@ -2294,63 +2346,75 @@
           }
         }
 
-        // 4. Smart Portal Links & Services Search
-        const rawTokens = q.split(' ').filter(t => t.length >= 2);
-        const expandedTokens = new Set();
-        rawTokens.forEach(tok => {
-          expandedTokens.add(tok);
-          const stripped = stripHePrefix(tok);
-          expandedTokens.add(stripped);
-          Object.keys(ASSISTANT_SYNONYMS).forEach(key => {
-            if (tok === key || stripped === key) {
-              ASSISTANT_SYNONYMS[key].forEach(s => expandedTokens.add(normalizeHebrew(s)));
-            }
-          });
-        });
-
-        const scored = state.links.map(item => {
-          const titleN = normalizeHebrew(item.title);
-          const subN = normalizeHebrew(item.subCategory);
-          const tagsN = normalizeHebrew(item.tags);
-          const descN = normalizeHebrew(item.desc);
-          const phoneN = normalizeHebrew(item.phone);
-          let score = 0;
-
-          if (titleN.includes(q)) score += 20;
-          if (tagsN.includes(q)) score += 12;
-
+        // 4. Smart Portal Links & Services Search (high-precision word matching)
+        if (rawTokens.length > 0) {
+          const cleanPhrase = rawTokens.join(' ');
+          const expandedTokens = new Set();
           rawTokens.forEach(tok => {
-            const st = stripHePrefix(tok);
-            if (titleN.includes(tok) || titleN.includes(st)) score += 8;
-            if (subN.includes(tok) || subN.includes(st)) score += 5;
-            if (tagsN.includes(tok) || tagsN.includes(st)) score += 6;
-            if (descN.includes(tok) || descN.includes(st)) score += 3;
-            if (phoneN.includes(tok)) score += 10;
+            const stripped = stripHePrefix(tok);
+            Object.keys(ASSISTANT_SYNONYMS).forEach(key => {
+              if (tok === key || stripped === key) {
+                ASSISTANT_SYNONYMS[key].forEach(s => {
+                  const normS = normalizeHebrew(s);
+                  if (normS && !rawTokens.includes(normS)) expandedTokens.add(normS);
+                });
+              }
+            });
           });
 
-          expandedTokens.forEach(tok => {
-            if (rawTokens.includes(tok)) return;
-            if (titleN.includes(tok)) score += 3;
-            if (tagsN.includes(tok)) score += 2.5;
-            if (descN.includes(tok)) score += 1.5;
-          });
+          const scored = state.links.map(item => {
+            const titleN = normalizeHebrew(item.title);
+            const subN = normalizeHebrew(item.subCategory);
+            const tagsN = normalizeHebrew(item.tags);
+            const descN = normalizeHebrew(item.desc);
+            const phoneN = normalizeHebrew(item.phone);
+            let score = 0;
+            let matchedTokens = 0;
+            let hasDirectMatch = false;
 
-          return { item, score };
-        }).filter(x => x.score >= 5).sort((a, b) => b.score - a.score).slice(0, 3);
+            if (cleanPhrase.length >= 4 && (titleN.includes(cleanPhrase) || tagsN.includes(cleanPhrase))) {
+              score += 20;
+              hasDirectMatch = true;
+            }
 
-        if (scored.length > 0) {
-          const cardsHtml = scored.map(s => buildPortalResultHtml(s.item)).join('');
-          appendAssistantMessage('bot', `
-            <p class="font-bold text-xs">מצאתי ${scored.length === 1 ? 'תוצאה מתאימה אחת' : `${scored.length} תוצאות מתאימות`} בפורטל:</p>
-            <div class="space-y-2">${cardsHtml}</div>
-          `);
-          return;
+            rawTokens.forEach(tok => {
+              let tokHit = false;
+              if (hasWordMatch(titleN, tok)) { score += 9; tokHit = true; hasDirectMatch = true; }
+              if (hasWordMatch(tagsN, tok)) { score += 7; tokHit = true; hasDirectMatch = true; }
+              if (hasWordMatch(subN, tok)) { score += 5; tokHit = true; hasDirectMatch = true; }
+              if (phoneN && phoneN.includes(tok) && tok.length >= 4) { score += 12; tokHit = true; hasDirectMatch = true; }
+              if (hasWordMatch(descN, tok)) { score += 2.5; tokHit = true; }
+              if (tokHit) matchedTokens++;
+            });
+
+            expandedTokens.forEach(tok => {
+              if (hasWordMatch(titleN, tok)) { score += 4; hasDirectMatch = true; }
+              if (hasWordMatch(tagsN, tok)) { score += 3; hasDirectMatch = true; }
+            });
+
+            const coverage = matchedTokens / rawTokens.length;
+            const passesCoverage = rawTokens.length === 1
+              ? (hasDirectMatch && score >= 7)
+              : (hasDirectMatch && coverage >= 0.5 && score >= 11);
+
+            return { item, score, passesCoverage };
+          }).filter(x => x.passesCoverage).sort((a, b) => b.score - a.score).slice(0, 1);
+
+          if (scored.length > 0) {
+            const cardsHtml = scored.map(s => buildPortalResultHtml(s.item)).join('');
+            appendAssistantMessage('bot', `
+              <p class="font-bold text-xs">התוצאה המתאימה ביותר בפורטל:</p>
+              <div class="space-y-2">${cardsHtml}</div>
+            `);
+            return;
+          }
         }
 
         // 5. Fallback
         logUnansweredQuestion(rawQuery);
         appendAssistantMessage('bot', `
-          <p class="text-xs font-semibold">לא מצאתי התאמה מדויקת לשאלה הזו בפורטל. נסה לכתוב מילת מפתח קצרה יותר (כמו "אלדן", "דו״ח", "קוגול", "דלק" או שם של רכב למידות).</p>
+          <p class="text-xs font-semibold">לא מצאתי תשובה מדויקת לשאלה הזו במאגר. נסה לנסח שנית או לכתוב מילת מפתח קצרה יותר (כמו "אלדן", "דו״ח", "קוגול", "דלק" או שם רכב למידות).</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">השאלה תועדה כדי שנוכל להוסיף לה תשובה במאגר.</p>
           <p class="text-[11px] text-slate-600 dark:text-slate-300">צריך מענה אנושי מהיר? יניב פרץ זמין 24/6:</p>
           <div class="flex flex-wrap gap-1.5">
             <a href="https://wa.me/972537575726" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-idf-700 text-white text-[11px] font-bold">💬 וואטסאפ ליניב</a>
