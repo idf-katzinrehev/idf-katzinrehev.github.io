@@ -166,6 +166,27 @@
         <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">כל הכלים והמוקדים מחולקים לפי נושאים</span>
       </div>
 
+      <!-- Smart Mobile PWA Install Banner -->
+      <div id="pwaInstallBanner" class="hidden mb-4 bg-idf-50 dark:bg-idf-900/40 border border-idf-200 dark:border-idf-700/60 rounded-2xl p-3 shadow-sm flex items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="text-xl shrink-0">📲</span>
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold text-idf-900 dark:text-white">התקן את הפורטל כאפליקציה בנייד</div>
+            <p id="pwaInstallHint" class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5 leading-snug">
+              גישה מהירה ממסך הבית ועבודה גם בלי קליטה בשטח.
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btnPwaInstallNow" type="button" class="hidden px-3 py-1.5 rounded-xl bg-idf-700 hover:bg-idf-600 dark:bg-yellow-400 dark:hover:bg-yellow-300 text-white dark:text-slate-950 font-bold text-xs transition active:scale-95">
+            התקן
+          </button>
+          <button id="btnDismissPwaBanner" type="button" title="סגור" aria-label="סגור" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800 transition">
+            ✕
+          </button>
+        </div>
+      </div>
+
       <!-- My Favorites Quick Access (Home) -->
       <div id="homeFavoritesSection" class="hidden mb-5 bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 rounded-2xl p-3.5 shadow-sm">
         <div class="flex items-center justify-between gap-2 mb-2.5">
@@ -2577,6 +2598,7 @@
               const url = cols[3] || '';
               const badge = cols[4] || '';
               const kw = cols[5] || '';
+              const imgUrl = (cols[6] || '').trim();
               return normalizeItem({
                 id: 'gear-live-' + idx,
                 title: title,
@@ -2586,6 +2608,7 @@
                 url: url,
                 urlLabel: 'לרכישה ב-AliExpress',
                 phone: '',
+                logo: /^https?:\/\//i.test(imgUrl) ? imgUrl : '',
                 desc: descBase + (badge ? ' (' + badge + ')' : ''),
                 tags: [kw, subCat, badge].filter(Boolean).join(', '),
                 favorite: false
@@ -2832,6 +2855,59 @@
           }
         }
       });
+
+      // Offline Service Worker Registration (HTTPS / GitHub Pages)
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+
+      // Smart Mobile PWA Install Banner (Android native prompt + iOS Safari guide)
+      (() => {
+        const banner = document.getElementById('pwaInstallBanner');
+        const hint = document.getElementById('pwaInstallHint');
+        const btnInstall = document.getElementById('btnPwaInstallNow');
+        const btnDismiss = document.getElementById('btnDismissPwaBanner');
+        if (!banner) return;
+
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        const dismissed = localStorage.getItem('idf_pwa_banner_dismissed') === '1';
+        if (isStandalone || dismissed) return;
+
+        let deferredPrompt = null;
+        const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+        const isMobile = /android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent);
+
+        if (isIos) {
+          if (hint) hint.textContent = 'באייפון: לחץ על כפתור השיתוף ⬆️ למטה ובחר "הוסף למסך הבית".';
+          banner.classList.remove('hidden');
+        } else if (isMobile) {
+          if (hint) hint.textContent = 'לחץ על תפריט הדפדפן (⋮) ובחר "הוסף למסך הבית" לגישה מהירה גם ללא קליטה.';
+          banner.classList.remove('hidden');
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          deferredPrompt = e;
+          if (hint) hint.textContent = 'גישה מהירה ממסך הבית ועבודה מלאה גם ללא קליטה בשטח.';
+          btnInstall?.classList.remove('hidden');
+          banner.classList.remove('hidden');
+        });
+
+        btnInstall?.addEventListener('click', async () => {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          try { await deferredPrompt.userChoice; } catch (_) {}
+          deferredPrompt = null;
+          banner.classList.add('hidden');
+        });
+
+        btnDismiss?.addEventListener('click', () => {
+          banner.classList.add('hidden');
+          try { localStorage.setItem('idf_pwa_banner_dismissed', '1'); } catch (_) {}
+        });
+      })();
     });
   </script>
 </body>
