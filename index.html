@@ -270,8 +270,29 @@
             <p class="text-xs text-red-700 dark:text-red-300">באירוע תאונה עם נפגעים: מד״א 101 | משטרה 100 | מוקד מצ״ח / מוקד גרירות וליסינג</p>
           </div>
         </div>
-        <button id="btnFilterEmergency" type="button" class="self-start sm:self-auto text-xs font-bold bg-red-600 hover:bg-red-700 text-white px-3.5 py-2 rounded-xl transition shrink-0 shadow-sm">
-          הצג כלי חירום ותאונות בלבד
+        <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto shrink-0">
+          <button id="btnEmergencyAccidentChecklist" type="button" class="text-xs font-bold bg-white dark:bg-red-950 hover:bg-red-100 dark:hover:bg-red-900 text-red-700 dark:text-red-200 border border-red-300 dark:border-red-700 px-3 py-2 rounded-xl transition shadow-sm">
+            🚨 צ׳ק-ליסט תאונה
+          </button>
+          <button id="btnFilterEmergency" type="button" class="text-xs font-bold bg-red-600 hover:bg-red-700 text-white px-3.5 py-2 rounded-xl transition shadow-sm">
+            הצג כלי חירום ותאונות בלבד
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Fleet Maintenance Alerts Banner (Auto-shown when vehicles have due/upcoming items) -->
+    <section id="fleetAlertsBanner" class="hidden bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700/70 rounded-2xl p-3 sm:p-4 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="flex items-start gap-2.5 min-w-0">
+          <span class="w-8 h-8 rounded-lg bg-amber-500 text-white flex items-center justify-center shrink-0 text-base shadow-sm">🔔</span>
+          <div class="min-w-0">
+            <h2 id="fleetAlertsTitle" class="text-sm font-extrabold text-amber-950 dark:text-amber-200">התראות טיפולים, טסט וביקורות בצי הרכב</h2>
+            <div id="fleetAlertsList" class="text-xs text-amber-900 dark:text-amber-100 mt-1 space-y-0.5"></div>
+          </div>
+        </div>
+        <button id="btnOpenFleetFromBanner" type="button" class="self-start sm:self-auto text-xs font-extrabold bg-amber-500 hover:bg-amber-600 text-slate-950 px-3.5 py-2 rounded-xl transition shrink-0 shadow-sm">
+          פתח טבלת טיפולים
         </button>
       </div>
     </section>
@@ -300,6 +321,76 @@
           </button>
           <button id="btnDismissPwaBanner" type="button" title="סגור" aria-label="סגור" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800 transition">
             ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Smart Field Tools Strip -->
+      <div id="smartFieldToolsStrip" class="mb-4 bg-gradient-to-l from-slate-900 via-idf-900 to-slate-900 dark:from-slate-900/90 dark:via-idf-950/90 dark:to-slate-900/90 border border-sky-400/25 rounded-2xl p-3.5 shadow-lg">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+            <h3 class="text-xs sm:text-sm font-extrabold text-white tracking-tight">כלים חכמים אינטראקטיביים לשטח</h3>
+          </div>
+          <span class="text-[11px] font-semibold text-cyan-300/90">פעולה מיידית מתוך הפורטל</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <button id="btnOpenVehicleLookupTool" type="button" class="group text-right bg-white/10 hover:bg-white/15 border border-white/15 hover:border-cyan-400/60 rounded-xl p-3 transition flex items-center gap-3 active:scale-[0.99]">
+            <span class="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-400/30 text-cyan-300 flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition">🚗</span>
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-white truncate">בדיקת רכב וטסט לפי לוחית</div>
+              <div class="text-[11px] text-slate-300 truncate mt-0.5">מאגר משרד התחבורה (data.gov.il)</div>
+            </div>
+          </button>
+          <button id="btnOpenAccidentTool" type="button" class="group text-right bg-white/10 hover:bg-white/15 border border-white/15 hover:border-rose-400/60 rounded-xl p-3 transition flex items-center gap-3 active:scale-[0.99]">
+            <span class="w-10 h-10 rounded-xl bg-rose-500/20 border border-rose-400/30 text-rose-300 flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition">🚨</span>
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-white truncate">צ׳ק-ליסט תאונה ודיווח</div>
+              <div class="text-[11px] text-slate-300 truncate mt-0.5">איסוף פרטים + שליחה לוואטסאפ</div>
+            </div>
+          </button>
+          <button id="btnOpenNewDriverTool" type="button" class="group text-right bg-white/10 hover:bg-white/15 border border-white/15 hover:border-amber-400/60 rounded-xl p-3 transition flex items-center gap-3 active:scale-[0.99]">
+            <span class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/30 text-amber-300 flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition">🎓</span>
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-white truncate">מחשבון נהג חדש ונקודות</div>
+              <div class="text-[11px] text-slate-300 truncate mt-0.5">ליווי, ריענון נהיגה וספי פסילה</div>
+            </div>
+          </button>
+          <button id="btnOpenWarningLightsTool" type="button" class="group text-right bg-white/10 hover:bg-white/15 border border-white/15 hover:border-orange-400/60 rounded-xl p-3 transition flex items-center gap-3 active:scale-[0.99]">
+            <span class="w-10 h-10 rounded-xl bg-orange-500/20 border border-orange-400/30 text-orange-300 flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition">⚠️</span>
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-white truncate">מדריך נורות אזהרה</div>
+              <div class="text-[11px] text-slate-300 truncate mt-0.5">זיהוי נורות בלוח השעונים</div>
+            </div>
+          </button>
+          <button id="btnOpenHandoverTool" type="button" class="group text-right bg-white/10 hover:bg-white/15 border border-white/15 hover:border-emerald-400/60 rounded-xl p-3 transition flex items-center gap-3 active:scale-[0.99]">
+            <span class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition">📋</span>
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-white truncate">מסירה והחזרת רכב</div>
+              <div class="text-[11px] text-slate-300 truncate mt-0.5">ביקורת רכב וסיכום לוואטסאפ</div>
+            </div>
+          </button>
+          <button id="btnOpenRoadsideTool" type="button" class="group text-right bg-white/10 hover:bg-white/15 border border-white/15 hover:border-red-400/60 rounded-xl p-3 transition flex items-center gap-3 active:scale-[0.99]">
+            <span class="w-10 h-10 rounded-xl bg-red-500/20 border border-red-400/30 text-red-300 flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition">🛠️</span>
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-white truncate">מדריך תקלות דרך (אופליין)</div>
+              <div class="text-[11px] text-slate-300 truncate mt-0.5">פנצ׳ר, כבלים, התחממות, תדלוק</div>
+            </div>
+          </button>
+          <button id="btnOpenDriveRestTool" type="button" class="group text-right bg-white/10 hover:bg-white/15 border border-white/15 hover:border-indigo-400/60 rounded-xl p-3 transition flex items-center gap-3 active:scale-[0.99]">
+            <span class="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition">⏱️</span>
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-white truncate">מחשבון נהיגה ומנוחה (3.01)</div>
+              <div class="text-[11px] text-slate-300 truncate mt-0.5">שעות שינה, עצירות רענון ולילה</div>
+            </div>
+          </button>
+          <button id="btnOpenFleetTool" type="button" class="relative group text-right bg-white/10 hover:bg-white/15 border border-white/15 hover:border-teal-400/60 rounded-xl p-3 transition flex items-center gap-3 active:scale-[0.99]">
+            <span id="fleetAlertBadge" class="hidden absolute -top-1.5 -left-1.5 min-w-[22px] h-[22px] px-1.5 rounded-full bg-rose-600 text-white text-[11px] font-extrabold flex items-center justify-center shadow-md ring-2 ring-slate-900">0</span>
+            <span class="w-10 h-10 rounded-xl bg-teal-500/20 border border-teal-400/30 text-teal-300 flex items-center justify-center text-lg shrink-0 group-hover:scale-105 transition">🔧</span>
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-white truncate">טבלת טיפולים וניהול צי</div>
+              <div class="text-[11px] text-slate-300 truncate mt-0.5">צ׳/אזרחי, ק״מ, דלק ואוריאה</div>
+            </div>
           </button>
         </div>
       </div>
@@ -392,6 +483,467 @@
       © כל הזכויות שמורות לדוד כץ
     </p>
   </footer>
+
+  <!-- Vehicle Lookup Modal (data.gov.il) -->
+  <div id="vehicleLookupModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-2xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/90">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-cyan-100 dark:bg-cyan-900/50 text-cyan-700 dark:text-cyan-300 flex items-center justify-center text-base">🚗</span>
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">בדיקת רכב ותוקף טסט לפי מספר רישוי</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">חיבור ישיר למאגר הפתוח של משרד התחבורה (data.gov.il)</p>
+          </div>
+        </div>
+        <button id="btnCloseVehicleLookup" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800 transition">✕</button>
+      </div>
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4">
+        <form id="vehicleLookupForm" class="flex gap-2">
+          <div class="relative flex-1">
+            <input id="vehiclePlateInput" type="text" inputmode="numeric" maxlength="10" placeholder="הזן מספר רישוי (7 או 8 ספרות, למשל 12345678)" class="w-full rounded-xl border-2 border-amber-400/80 bg-amber-50/60 dark:bg-slate-800 text-slate-900 dark:text-white font-mono font-extrabold text-center text-base tracking-widest px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+          </div>
+          <button id="btnSearchVehicle" type="submit" class="px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-extrabold text-xs sm:text-sm transition shrink-0 shadow-sm">
+            בדוק רכב
+          </button>
+        </form>
+        <div id="vehicleLookupStatus" class="hidden text-xs font-semibold text-center py-3 rounded-xl"></div>
+        <div id="vehicleLookupResult" class="hidden space-y-3"></div>
+        <div class="text-[11px] text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 rounded-xl p-3 leading-relaxed">
+          <strong class="text-slate-700 dark:text-slate-200">שים לב:</strong> המאגר כולל כלי רכב פרטיים ומסחריים עד 3.5 טון (כולל רכבי ליסינג והשכרה אזרחיים). רכבים צבאיים (צ׳) ומשאיות כבדות אינם מופיעים במאגר האזרחי.
+          <a href="https://www.gov.il/he/departments/dynamiccollectors/private-and-commercial-vehicles" target="_blank" rel="noopener noreferrer" class="inline-block mt-1 text-cyan-700 dark:text-cyan-400 font-bold underline">לפתיחת המאגר ישירות באתר gov.il ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accident & Incident Interactive Checklist Modal -->
+  <div id="accidentChecklistModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 border border-rose-300/60 dark:border-rose-900/80 rounded-2xl max-w-xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-rose-50/80 dark:bg-rose-950/40">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-rose-600 text-white flex items-center justify-center text-base">🚨</span>
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-rose-950 dark:text-rose-100">צ׳ק-ליסט תאונה ותקלה בשטח</h3>
+            <p class="text-[11px] text-rose-700 dark:text-rose-300">סמן שלבים, רשום פרטי צד ג׳ ושלח סיכום מסודר לקצין הרכב</p>
+          </div>
+        </div>
+        <button id="btnCloseAccidentModal" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800 transition">✕</button>
+      </div>
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4">
+        <!-- Progress bar -->
+        <div class="bg-slate-50 dark:bg-slate-800/70 rounded-xl p-3 border border-slate-200 dark:border-slate-700">
+          <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+            <span class="text-slate-700 dark:text-slate-200">התקדמות טיפול באירוע</span>
+            <span id="accidentProgressLabel" class="text-rose-600 dark:text-rose-400 font-mono">0 / 8 בוצע</span>
+          </div>
+          <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+            <div id="accidentProgressBar" class="h-full bg-rose-500 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Steps Checklist -->
+        <div id="accidentStepsList" class="space-y-2"></div>
+
+        <!-- Quick Details Form -->
+        <div class="border-t border-slate-200 dark:border-slate-800 pt-3.5 space-y-2.5">
+          <h4 class="text-xs font-extrabold text-slate-800 dark:text-slate-100">פרטי אירוע וצד ג׳ (נשמר אוטומטית בנייד גם אם עוברים למצלמה)</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input id="accMyPlate" type="text" placeholder="מספר רכב שלנו (צ׳ / אזרחי)" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs px-3 py-2 text-slate-900 dark:text-white" />
+            <input id="accLocation" type="text" placeholder="מיקום האירוע (כביש / צומת / עיר)" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs px-3 py-2 text-slate-900 dark:text-white" />
+            <input id="accOtherName" type="text" placeholder="שם נהג צד ג׳" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs px-3 py-2 text-slate-900 dark:text-white" />
+            <input id="accOtherPhone" type="tel" placeholder="טלפון נהג צד ג׳" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs px-3 py-2 text-slate-900 dark:text-white" />
+            <input id="accOtherId" type="text" placeholder="ת״ז / מס׳ רישיון צד ג׳" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs px-3 py-2 text-slate-900 dark:text-white" />
+            <input id="accOtherPlate" type="text" placeholder="מספר רכב צד ג׳" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs px-3 py-2 text-slate-900 dark:text-white" />
+            <input id="accOtherInsurance" type="text" placeholder="חברת ביטוח ומס׳ פוליסה (צד ג׳)" class="sm:col-span-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs px-3 py-2 text-slate-900 dark:text-white" />
+            <textarea id="accNotes" rows="2" placeholder="תיאור קצר של האירוע והנזק..." class="sm:col-span-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs px-3 py-2 text-slate-900 dark:text-white"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="px-4 sm:px-5 py-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/90 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <button id="btnCopyAccidentSummary" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600 text-white font-bold text-xs transition">
+            📋 העתק סיכום
+          </button>
+          <button id="btnWhatsappAccidentSummary" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition shadow-sm">
+            💬 שלח בוואטסאפ
+          </button>
+        </div>
+        <button id="btnResetAccidentForm" type="button" class="px-3 py-2 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition">
+          🔄 איפוס
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Driver Escort & Points Calculator Modal -->
+  <div id="newDriverCalcModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 border border-amber-300/60 dark:border-amber-800/60 rounded-2xl max-w-xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-amber-50/70 dark:bg-amber-950/30">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-amber-500 text-white flex items-center justify-center text-base">🎓</span>
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">מחשבון נהג חדש, ליווי, ריענון ונקודות</h3>
+            <p class="text-[11px] text-slate-600 dark:text-slate-400">חישוב תאריכי ליווי יום/לילה, סיום נהג חדש וטבלת מדרגות נקודות</p>
+          </div>
+        </div>
+        <button id="btnCloseNewDriverModal" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800 transition">✕</button>
+      </div>
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="ndIssueDate" class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">תאריך הוצאת רישיון הנהיגה</label>
+            <input id="ndIssueDate" type="date" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-bold px-3 py-2 text-slate-900 dark:text-white" />
+          </div>
+          <div>
+            <label for="ndAgeGroup" class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">גיל הנהג בעת ההוצאה</label>
+            <select id="ndAgeGroup" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-bold px-3 py-2 text-slate-900 dark:text-white">
+              <option value="under24">מתחת לגיל 24 (נהג חדש צעיר - חובת ליווי)</option>
+              <option value="over24">גיל 24 ומעלה (ללא חובת ליווי)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="ndCalcResults" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+        <!-- Points Thresholds Quick Reference -->
+        <div class="border-t border-slate-200 dark:border-slate-800 pt-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-xs font-extrabold text-slate-800 dark:text-slate-100">מדרגות נקודות חובה (משרד התחבורה)</h4>
+            <a href="https://www.gov.il/he/service/driver_penalty_point_check" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-sky-600 dark:text-sky-400 underline">בדוק נקודות ב-gov.il ↗</a>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <div class="p-2.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50">
+              <div class="font-extrabold text-amber-900 dark:text-amber-300">12 עד 22 נקודות</div>
+              <div class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">קורס נהיגה נכונה בסיסי (תקופת צבירה: שנתיים).</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-orange-50/70 dark:bg-orange-950/30 border border-orange-200/80 dark:border-orange-800/50">
+              <div class="font-extrabold text-orange-900 dark:text-orange-300">24 עד 34 נקודות</div>
+              <div class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">קורס נהיגה נכונה ייעודי (תקופת הצבירה מתארכת ל-4 שנים).</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/80 dark:border-rose-800/50">
+              <div class="font-extrabold text-rose-900 dark:text-rose-300">36 נקודות ומעלה</div>
+              <div class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">פסילת רישיון ל-3 חודשים + מבחן תיאוריה מחדש.</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-red-100/70 dark:bg-red-950/50 border border-red-300/80 dark:border-red-800/60">
+              <div class="font-extrabold text-red-900 dark:text-red-300">72 נקודות (או 36 נוספות תוך 6 שנים)</div>
+              <div class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">פסילה ל-9 חודשים + בדיקות מרב״ד + תיאוריה וטסט מחדש.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard Warning Lights Guide Modal -->
+  <div id="warningLightsModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 border border-orange-300/60 dark:border-orange-800/60 rounded-2xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-orange-50/70 dark:bg-orange-950/30">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-orange-500 text-white flex items-center justify-center text-base">⚠️</span>
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">מדריך אינטראקטיבי לנורות אזהרה בלוח השעונים</h3>
+            <p class="text-[11px] text-slate-600 dark:text-slate-400">אדום: עצור מיד | כתום: בדוק ופנה למוסך | כחול/ירוק: חיווי פעולה</p>
+          </div>
+        </div>
+        <button id="btnCloseWarningLights" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800 transition">✕</button>
+      </div>
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="wlSearchInput" type="text" placeholder="חפש נורה (שמן, חום, מצבר, DPF, AdBlue, צמיג)..." class="flex-1 min-w-[180px] rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs px-3 py-2 text-slate-900 dark:text-white" />
+          <div class="flex items-center gap-1.5 text-[11px] font-bold">
+            <button type="button" data-wl-filter="all" class="wl-filter-btn px-2.5 py-1.5 rounded-lg bg-slate-800 text-white">הכל</button>
+            <button type="button" data-wl-filter="red" class="wl-filter-btn px-2.5 py-1.5 rounded-lg bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-200">🔴 אדום</button>
+            <button type="button" data-wl-filter="amber" class="wl-filter-btn px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-900 dark:bg-amber-950/60 dark:text-amber-200">🟠 כתום</button>
+            <button type="button" data-wl-filter="info" class="wl-filter-btn px-2.5 py-1.5 rounded-lg bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-200">🔵 חיווי</button>
+          </div>
+        </div>
+        <div id="wlGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vehicle Handover / Return Checklist Modal -->
+  <div id="handoverModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 border border-emerald-300/60 dark:border-emerald-800/60 rounded-2xl max-w-xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-emerald-50/70 dark:bg-emerald-950/30">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-base">📋</span>
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">צ׳ק-ליסט מסירה והחזרת רכב</h3>
+            <p class="text-[11px] text-slate-600 dark:text-slate-400">תיעוד מסודר של מצב הרכב, דלק, ק״מ וציוד חובה לשליחה בוואטסאפ</p>
+          </div>
+        </div>
+        <button id="btnCloseHandover" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800 transition">✕</button>
+      </div>
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-3.5">
+        <div class="grid grid-cols-2 gap-2">
+          <select id="hoType" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold px-3 py-2 text-slate-900 dark:text-white">
+            <option value="מסירת רכב לנהג">מסירת רכב לנהג</option>
+            <option value="החזרת רכב מנהג">החזרת רכב מנהג</option>
+            <option value="ביקורת תקינות שבועית">ביקורת תקינות שבועית</option>
+          </select>
+          <input id="hoPlate" type="text" placeholder="מספר רכב (צ׳ / אזרחי)" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs px-3 py-2 text-slate-900 dark:text-white" />
+          <input id="hoDriver" type="text" placeholder="שם הנהג המקבל / מחזיר" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs px-3 py-2 text-slate-900 dark:text-white" />
+          <input id="hoKm" type="number" inputmode="numeric" placeholder="קילומטראז׳ נוכחי" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs px-3 py-2 text-slate-900 dark:text-white" />
+          <select id="hoFuel" class="col-span-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold px-3 py-2 text-slate-900 dark:text-white">
+            <option value="מלא (4/4)">מפלס דלק: מלא (4/4)</option>
+            <option value="שלושה רבעים (3/4)">מפלס דלק: שלושה רבעים (3/4)</option>
+            <option value="חצי מיכל (1/2)">מפלס דלק: חצי מיכל (1/2)</option>
+            <option value="רבע מיכל (1/4)">מפלס דלק: רבע מיכל (1/4)</option>
+            <option value="נורת דלק / כמעט ריק">מפלס דלק: נורת דלק / כמעט ריק</option>
+          </select>
+        </div>
+        <div id="hoChecksGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        <textarea id="hoNotes" rows="2" placeholder="פירוט שריטות, מכות קיימות או חוסרים בציוד..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs px-3 py-2 text-slate-900 dark:text-white"></textarea>
+      </div>
+      <div class="px-4 sm:px-5 py-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/90 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <button id="btnCopyHandover" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition">📋 העתק סיכום</button>
+          <button id="btnWhatsappHandover" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition shadow-sm">💬 שלח לוואטסאפ</button>
+        </div>
+        <button id="btnResetHandover" type="button" class="px-3 py-2 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition">🔄 איפוס</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offline Roadside Troubleshooting Guide Modal -->
+  <div id="roadsideGuideModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 border border-red-300/60 dark:border-red-900/60 rounded-2xl max-w-xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-red-50/70 dark:bg-red-950/30">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-red-600 text-white flex items-center justify-center text-base">🛠️</span>
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">מדריך חירום אופליין לתקלות דרך</h3>
+            <p class="text-[11px] text-slate-600 dark:text-slate-400">זמין תמיד גם בלי קליטה בשטח: צעד-אחר-צעד בבטיחות מלאה</p>
+          </div>
+        </div>
+        <button id="btnCloseRoadside" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800 transition">✕</button>
+      </div>
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-3.5">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-xs font-bold">
+          <button type="button" data-rs-tab="tire" class="rs-tab-btn px-2.5 py-2 rounded-xl bg-red-600 text-white">🛞 פנצ׳ר</button>
+          <button type="button" data-rs-tab="jump" class="rs-tab-btn px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">🔋 כבלים</button>
+          <button type="button" data-rs-tab="heat" class="rs-tab-btn px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">🌡️ התחממות</button>
+          <button type="button" data-rs-tab="fuel" class="rs-tab-btn px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">⛽ תדלוק שגוי</button>
+        </div>
+        <div id="rsTabContent" class="space-y-2.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Built-in 3.01 Driving & Rest Calculator Modal -->
+  <div id="driveRestCalcModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 border border-indigo-300/60 dark:border-indigo-800/60 rounded-2xl max-w-lg w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-indigo-50/70 dark:bg-indigo-950/30">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-base">⏱️</span>
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">מחשבון מהיר לשעות נהיגה ומנוחה (3.01)</h3>
+            <p class="text-[11px] text-slate-600 dark:text-slate-400">בדיקת כשירות שינה, תכנון עצירות רענון ונהיגת לילה</p>
+          </div>
+        </div>
+        <button id="btnCloseDriveRest" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800 transition">✕</button>
+      </div>
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="drStartTime" class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">שעת יציאה לנהיגה</label>
+            <input id="drStartTime" type="time" value="07:00" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-bold px-3 py-2 text-slate-900 dark:text-white" />
+          </div>
+          <div>
+            <label for="drSleepHours" class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">שעות שינה רצופות לפני</label>
+            <input id="drSleepHours" type="number" min="0" max="14" step="0.5" value="7" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-bold px-3 py-2 text-slate-900 dark:text-white" />
+          </div>
+          <div>
+            <label for="drDriveHours" class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">שעות נהיגה מתוכננות</label>
+            <input id="drDriveHours" type="number" min="0.5" max="16" step="0.5" value="4" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-bold px-3 py-2 text-slate-900 dark:text-white" />
+          </div>
+          <div>
+            <label for="drShiftType" class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">תנאי נהיגה</label>
+            <select id="drShiftType" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold px-3 py-2.5 text-slate-900 dark:text-white">
+              <option value="day">נהיגת יום רגילה</option>
+              <option value="night">נהיגת לילה (22:00-06:00)</option>
+              <option value="heavy">רכב כבד / משאית / אוטובוס</option>
+            </select>
+          </div>
+        </div>
+        <div id="drCalcResult" class="space-y-2.5"></div>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+          כלי עזר מהיר לתכנון בטוח בשטח. במקרה של ספק או פעילות מבצעית מיוחדת, יש לפעול בהתאם להוראת 3.01 המעודכנת ולמחשבון מנהל הנהיגה.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vehicle & License Reminders + Calendar (.ics) Modal -->
+  <div id="remindersModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 border border-teal-300/60 dark:border-teal-800/60 rounded-2xl max-w-lg w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-teal-50/70 dark:bg-teal-950/30">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-teal-600 text-white flex items-center justify-center text-base">📅</span>
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">תזכורות טסט, טיפול ורישיון (+ יומן .ics)</h3>
+            <p class="text-[11px] text-slate-600 dark:text-slate-400">נשמר אישית בנייד שלך וניתן לייצא בלחיצה ליומן אייפון/אנדרואיד</p>
+          </div>
+        </div>
+        <button id="btnCloseReminders" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800 transition">✕</button>
+      </div>
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4">
+        <form id="reminderForm" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+          <select id="remType" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold px-3 py-2 text-slate-900 dark:text-white">
+            <option value="טסט לרכב">טסט לרכב</option>
+            <option value="טיפול תקופתי">טיפול תקופתי</option>
+            <option value="חידוש רישיון נהיגה">חידוש רישיון נהיגה</option>
+            <option value="ביטוח רכב">ביטוח רכב</option>
+            <option value="בדיקה / תזכורת אחרת">בדיקה / תזכורת אחרת</option>
+          </select>
+          <input id="remDate" type="date" required class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold px-3 py-2 text-slate-900 dark:text-white" />
+          <input id="remTitle" type="text" required placeholder="תיאור / מספר רכב (למשל: איוניק 123-45-678)" class="sm:col-span-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs px-3 py-2 text-slate-900 dark:text-white" />
+          <button type="submit" class="sm:col-span-2 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-xs transition shadow-sm">
+            + הוסף תזכורת
+          </button>
+        </form>
+        <div id="remindersList" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fleet Maintenance & Vehicle Tracker Modal -->
+  <div id="fleetMaintenanceModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 border border-teal-400/40 dark:border-teal-800/70 rounded-2xl max-w-4xl w-full max-h-[94vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-4 sm:px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-teal-50/70 dark:bg-teal-950/40">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-teal-600 text-white flex items-center justify-center text-lg">🔧</span>
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">טבלת טיפולים, טסטים, ביקורות וניהול צי אישי</h3>
+            <p class="text-[11px] text-slate-600 dark:text-slate-400">התראות אוטומטיות לפי זמן וק״מ | נשמר מקומית במכשיר שלך בלבד (לא עולה לשרת)</p>
+          </div>
+        </div>
+        <button id="btnCloseFleetModal" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800 transition">✕</button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4">
+        <!-- Toolbar: Add/Toggle Form + Search + Filter + Export/Backup -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="btnToggleFleetForm" type="button" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-xs transition shadow-sm">
+              + הוסף רכב לטבלה
+            </button>
+            <button id="btnExportFleetCsv" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition">
+              📊 ייצוא לאקסל (CSV)
+            </button>
+            <button id="btnBackupFleetJson" type="button" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs transition">
+              💾 גיבוי
+            </button>
+            <label class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs transition cursor-pointer">
+              📂 שחזור
+              <input id="inputRestoreFleetJson" type="file" accept=".json" class="hidden" />
+            </label>
+          </div>
+          <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400" id="fleetSummaryStats">0 רכבים בטבלה</div>
+        </div>
+
+        <!-- Add / Edit Vehicle Form (Collapsible) -->
+        <form id="fleetVehicleForm" class="hidden bg-slate-50 dark:bg-slate-800/70 border border-teal-300/60 dark:border-teal-800/60 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 id="fleetFormTitle" class="text-xs sm:text-sm font-extrabold text-teal-900 dark:text-teal-300">הוספת רכב חדש לטבלת הטיפולים</h4>
+            <button id="btnCancelFleetForm" type="button" class="text-xs font-bold text-slate-500 hover:text-slate-800 dark:hover:text-white">ביטול ✕</button>
+          </div>
+          <input type="hidden" id="fvEditId" value="" />
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">קטגוריית רכב</label>
+              <select id="fvCategory" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold px-3 py-2 text-slate-900 dark:text-white">
+                <option value="military">רכב צבאי (צ׳)</option>
+                <option value="civilian">רכב אזרחי / ליסינג</option>
+                <option value="both">צבאי + אזרחי</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">מספר רכב צבאי (צ׳)</label>
+              <input id="fvMilPlate" type="text" placeholder="למשל: 654321" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-mono px-3 py-2 text-slate-900 dark:text-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">מספר רכב אזרחי</label>
+              <input id="fvCivPlate" type="text" placeholder="למשל: 123-45-678" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-mono px-3 py-2 text-slate-900 dark:text-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">דגם / כינוי רכב</label>
+              <input id="fvModel" type="text" placeholder="למשל: טויוטה קורולה / סוואנה" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs px-3 py-2 text-slate-900 dark:text-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">סוג דלק</label>
+              <select id="fvFuelType" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold px-3 py-2 text-slate-900 dark:text-white">
+                <option value="בנזין 95">בנזין 95</option>
+                <option value="סולר (דיזל)">סולר (דיזל)</option>
+                <option value="היברידי (בנזין/חשמל)">היברידי (בנזין/חשמל)</option>
+                <option value="חשמלי מלא">חשמלי מלא</option>
+                <option value="גז (גפ״מ)">גז (גפ״מ)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">האם יש אוריאה (AdBlue)?</label>
+              <select id="fvAdblue" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold px-3 py-2 text-slate-900 dark:text-white">
+                <option value="לא">לא (ללא אוריאה)</option>
+                <option value="כן">כן (נדרש מילוי אוריאה)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">קוד הנעה (קודן - מוסתר במסך)</label>
+              <input id="fvStartCode" type="text" placeholder="למשל: 1234*" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-mono px-3 py-2 text-slate-900 dark:text-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">ק״מ נוכחי</label>
+              <input id="fvCurrentKm" type="number" min="0" inputmode="numeric" placeholder="למשל: 48500" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-mono px-3 py-2 text-slate-900 dark:text-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">טיפול הבא לפי ק״מ</label>
+              <input id="fvNextServiceKm" type="number" min="0" inputmode="numeric" placeholder="למשל: 60000" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-mono px-3 py-2 text-slate-900 dark:text-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">טיפול הבא לפי תאריך</label>
+              <input id="fvNextServiceDate" type="date" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold px-3 py-2 text-slate-900 dark:text-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">תאריך טסט הבא</label>
+              <input id="fvTestDate" type="date" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold px-3 py-2 text-slate-900 dark:text-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">תאריך ביקורת חורף</label>
+              <input id="fvWinterDate" type="date" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold px-3 py-2 text-slate-900 dark:text-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">ביקורת / תזכורת נוספת (תאריך)</label>
+              <input id="fvOtherDate" type="date" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold px-3 py-2 text-slate-900 dark:text-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">הערות (מוסך, נהג קבוע וכו׳)</label>
+              <input id="fvNotes" type="text" placeholder="הערה קצרה..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs px-3 py-2 text-slate-900 dark:text-white" />
+            </div>
+          </div>
+          <div class="flex items-center justify-end gap-2 pt-1">
+            <button type="submit" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-xs transition shadow-sm">
+              שמור רכב בטבלה ✓
+            </button>
+          </div>
+        </form>
+
+        <!-- Search & Category Filter Bar -->
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="fleetSearchInput" type="text" placeholder="חיפוש לפי מספר צ׳, מספר אזרחי, דגם או דלק..." class="flex-1 min-w-[200px] rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs px-3 py-2 text-slate-900 dark:text-white" />
+          <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+            <button type="button" data-fleet-filter="all" class="fleet-filter-btn px-2.5 py-1.5 rounded-lg bg-teal-600 text-white">הכל</button>
+            <button type="button" data-fleet-filter="military" class="fleet-filter-btn px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">🪖 צבאי (צ׳)</button>
+            <button type="button" data-fleet-filter="civilian" class="fleet-filter-btn px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">🚗 אזרחי</button>
+            <button type="button" data-fleet-filter="alerts" class="fleet-filter-btn px-2.5 py-1.5 rounded-lg bg-rose-100 dark:bg-rose-950/50 text-rose-800 dark:text-rose-200">🔔 התראות בלבד</button>
+          </div>
+        </div>
+
+        <!-- Fleet Vehicles List / Table -->
+        <div id="fleetVehiclesContainer" class="space-y-2.5"></div>
+      </div>
+    </div>
+  </div>
 
   <!-- Portal QR Share Modal -->
   <div id="portalQrModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
@@ -611,6 +1163,14 @@
         label: 'רישוי צה״ל',
         icon: '<img src="data:image/jpeg;base64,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" alt="לוגו סמכות רישוי צה״ל" class="w-10 h-10 object-contain rounded-lg" />',
         summary: 'מוקד טלפוני, וואטסאפ, כתובת, מרב״ד, כיתת תאוריה וארנק צה״לי',
+        badgeClass: 'bg-sky-50 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300',
+        isHomeCard: true
+      },
+      {
+        id: 'civil-licensing',
+        label: 'רישוי אזרחי (משרד התחבורה)',
+        icon: '<svg class="w-8 h-8" viewBox="0 0 32 32" fill="none"><rect x="3" y="6" width="26" height="20" rx="4" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.8"/><circle cx="11" cy="14" r="2.6" stroke="#0284C7" stroke-width="1.6"/><path d="M7.5 21c.6-2 2-3 3.5-3s2.9 1 3.5 3" stroke="#0284C7" stroke-width="1.6" stroke-linecap="round"/><path d="M17.5 12.5H25M17.5 16H25M17.5 19.5H22.5" stroke="#0284C7" stroke-width="1.6" stroke-linecap="round"/></svg>',
+        summary: 'בדיקת דוחות ונקודות, כפל ואובדן רישיון, הנפקה, חידוש, האזור האישי וזימון תור (gov.il)',
         badgeClass: 'bg-sky-50 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300',
         isHomeCard: true
       },
@@ -1547,9 +2107,113 @@
         tags: 'תגים, מחזיק מפתחות, צ, קוד דלקן, קודן, מפתחות, ניהול צי',
         favorite: false
       },
+      {
+        id: 'civ-fines',
+        title: 'בדיקת דוחות תעבורה ותשלום (משטרת ישראל)',
+        category: 'civil-licensing',
+        subCategory: 'דוחות, נקודות ושקיפות',
+        network: 'civilian',
+        url: 'https://www.gov.il/he/service/police_fine_payment',
+        urlLabel: 'לשירות הרשמי ב-gov.il',
+        phone: '*35592',
+        desc: 'איתור, בדיקה ותשלום של דוחות תנועה וקנסות תעבורה באופן מקוון מול משטרת ישראל והמרכז לגביית קנסות.',
+        tags: 'בדיקת דוחות, דוחות תעבורה, קנסות, תשלום דוח, משטרת ישראל, רישוי אזרחי, משרד התחבורה',
+        favorite: true
+      },
+      {
+        id: 'civ-points',
+        title: 'בדיקת נקודות חובה ברישיון נהיגה',
+        category: 'civil-licensing',
+        subCategory: 'דוחות, נקודות ושקיפות',
+        network: 'civilian',
+        url: 'https://www.gov.il/he/service/driver_penalty_point_check',
+        urlLabel: 'לבדיקת נקודות ב-gov.il',
+        phone: '*4515',
+        desc: 'צפייה מיידית במצב הנקודות הצבורות ברישיון הנהיגה האזרחי, בדיקת חובת קורסי נהיגה מונעת ושקיפות מלאה.',
+        tags: 'בדיקת נקודות, נקודות חובה, נהיגה מונעת, רישוי אזרחי, משרד התחבורה, תדפיס נקודות',
+        favorite: true
+      },
+      {
+        id: 'civ-mygov',
+        title: 'האזור האישי הממשלתי (my.gov.il) - שקיפות מלאה',
+        category: 'civil-licensing',
+        subCategory: 'דוחות, נקודות ושקיפות',
+        network: 'civilian',
+        url: 'https://my.gov.il/',
+        urlLabel: 'כניסה ל-my.gov.il',
+        phone: '1299',
+        desc: 'כניסה מאובטחת לאזור האישי הממשלתי: צפייה בתוקף רישיון הנהיגה, נקודות חובה, דוחות פתוחים והורדת עותק רישיון זמני בחינם.',
+        tags: 'אזור אישי, my.gov.il, שקיפות, תוקף רישיון, רישיון זמני, נקודות, דוחות, רישוי אזרחי',
+        favorite: true
+      },
+      {
+        id: 'civ-duplicate',
+        title: 'הנפקת כפל (העתק) רישיון נהיגה',
+        category: 'civil-licensing',
+        subCategory: 'הנפקה, כפל, אובדן וחידוש רישיון',
+        network: 'civilian',
+        url: 'https://www.gov.il/he/service/duplicate_drivers_license_in_case_of_loss',
+        urlLabel: 'להנפקת כפל ב-gov.il',
+        phone: '*4515',
+        desc: 'הזמנת העתק (כפל) רישיון נהיגה מפלסטיק עד הבית במקרה של בלאי או צורך בעותק נוסף, כולל אפשרות לעותק זמני דיגיטלי ב-my.gov.il.',
+        tags: 'כפל רישיון, העתק רישיון, הנפקת כפל רישיון נהיגה, פלסטיק, רישוי אזרחי, משרד התחבורה',
+        favorite: false
+      },
+      {
+        id: 'civ-lost',
+        title: 'הנפקת רישיון נהיגה לאחר אובדן או גניבה',
+        category: 'civil-licensing',
+        subCategory: 'הנפקה, כפל, אובדן וחידוש רישיון',
+        network: 'civilian',
+        url: 'https://www.gov.il/he/service/duplicate_drivers_license_in_case_of_loss',
+        urlLabel: 'להנפקה לאחר אובדן ב-gov.il',
+        phone: '*4515',
+        desc: 'הנפקה מחדש של רישיון נהיגה לאחר אובדן או גניבה (מומלץ לדווח למשטרה במקרה של גניבה), הורדת רישיון זמני והזמנת כרטיס חדש בדואר.',
+        tags: 'אובדן רישיון, אובן רישיון, גניבת רישיון, רישיון אבוד, הנפקה לאחר אובדן, כפל, רישוי אזרחי',
+        favorite: false
+      },
+      {
+        id: 'civ-new-license',
+        title: 'הנפקת רישיון נהיגה חדש / הוספת דרגה',
+        category: 'civil-licensing',
+        subCategory: 'הנפקה, כפל, אובדן וחידוש רישיון',
+        network: 'civilian',
+        url: 'https://www.gov.il/he/service/apply_for_new_driver_drivers_license',
+        urlLabel: 'להגשת בקשה ב-gov.il',
+        phone: '*4515',
+        desc: 'הגשת בקשה מקוונת להוצאת רישיון נהיגה חדש (טופס ירוק דיגיטלי), הצהרת בריאות והוספת דרגת רישיון חדשה במשרד התחבורה.',
+        tags: 'רישיון חדש, הנפקת רישיון חדש, הוספת דרגה, טופס ירוק, נהג חדש, רישוי אזרחי, משרד התחבורה',
+        favorite: false
+      },
+      {
+        id: 'civ-renewal',
+        title: 'חידוש רישיון נהיגה ותשלום אגרה',
+        category: 'civil-licensing',
+        subCategory: 'הנפקה, כפל, אובדן וחידוש רישיון',
+        network: 'civilian',
+        url: 'https://www.gov.il/he/service/driving_license_renewal',
+        urlLabel: 'לחידוש רישיון ב-gov.il',
+        phone: '*4515',
+        desc: 'חידוש תוקף רישיון נהיגה ותשלום אגרת חידוש באינטרנט (כולל הטבות משרתי מילואים/סדיר לפי זכאות) ושליחת הכרטיס המעודכן.',
+        tags: 'חידוש רישיון, תשלום אגרה, תוקף רישיון, רישיון נהיגה, רישוי אזרחי, משרד התחבורה',
+        favorite: false
+      },
+      {
+        id: 'civ-govisit',
+        title: 'זימון תור למשרד הרישוי (GoVisit)',
+        category: 'civil-licensing',
+        subCategory: 'הנפקה, כפל, אובדן וחידוש רישיון',
+        network: 'civilian',
+        url: 'https://www.gov.il/he/service/summoning-turn-transport',
+        urlLabel: 'לזימון תור ב-gov.il',
+        phone: '*4515',
+        desc: 'קביעת תור מראש לסניפי משרד הרישוי ברחבי הארץ באמצעות מערכת GoVisit או מוקד משרד התחבורה *4515.',
+        tags: 'זימון תור, משרד הרישוי, GoVisit, *4515, תור לרישוי, רישוי אזרחי, משרד התחבורה',
+        favorite: false
+      },
     ];
 
-    const STORAGE_KEY = 'idf_vehicle_officer_links_v51';
+    const STORAGE_KEY = 'idf_vehicle_officer_links_v61';
     const THEME_KEY = 'idf_vehicle_portal_theme';
 
     let state = {
@@ -2018,8 +2682,13 @@
               </div>
             </div>
 
+            ${item.category === 'useful-gear' && item.logo ? `
+            <a href="${escapeHtml(item.url || '#')}" target="_blank" rel="noopener noreferrer" class="relative block mb-3 rounded-xl bg-white p-2 border border-slate-200/80 dark:border-slate-700/80 overflow-hidden shadow-inner group">
+              ${item.price ? `<span class="absolute top-2 left-2 z-10 px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold shadow-md">${escapeHtml(item.price)}</span>` : ''}
+              <img src="${escapeHtml(item.logo)}" alt="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" class="w-full h-40 object-contain mx-auto transition duration-300 group-hover:scale-105" />
+            </a>` : ''}
             <div class="flex items-center gap-3">
-              ${item.logo ? `<img src="${item.logo}" alt="${escapeHtml(item.title)}" class="w-11 h-11 object-contain rounded-xl bg-white p-1 border border-slate-200 dark:border-slate-700 shrink-0" />` : ''}
+              ${item.logo && item.category !== 'useful-gear' ? `<img src="${item.logo}" alt="${escapeHtml(item.title)}" class="w-11 h-11 object-contain rounded-xl bg-white p-1 border border-slate-200 dark:border-slate-700 shrink-0" />` : ''}
               <h3 class="text-base font-extrabold text-slate-900 dark:text-white leading-snug">${escapeHtml(item.title)}</h3>
             </div>
             <p class="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">${escapeHtml(item.desc)}</p>
@@ -2738,6 +3407,7 @@
               const badge = cols[4] || '';
               const kw = cols[5] || '';
               const imgUrl = (cols[6] || '').trim();
+              const priceText = (cols[7] || '').trim();
               return normalizeItem({
                 id: 'gear-live-' + idx,
                 title: title,
@@ -2745,8 +3415,9 @@
                 subCategory: subCat,
                 network: 'civilian',
                 url: url,
-                urlLabel: 'לרכישה ב-AliExpress',
+                urlLabel: priceText ? ('לרכישה ב-AliExpress · ' + priceText) : 'לרכישה ב-AliExpress',
                 phone: '',
+                price: priceText,
                 logo: /^https?:\/\//i.test(imgUrl) ? imgUrl : '',
                 desc: descBase + (badge ? ' (' + badge + ')' : ''),
                 tags: [kw, subCat, badge].filter(Boolean).join(', '),
@@ -3046,6 +3717,1204 @@
           banner.classList.add('hidden');
           try { localStorage.setItem('idf_pwa_banner_dismissed', '1'); } catch (_) {}
         });
+      })();
+
+      // ================================================================
+      // INTERACTIVE SMART FIELD TOOLS (Vehicle Lookup, Accident, New Driver)
+      // ================================================================
+      (function initSmartFieldTools() {
+        const escapeToolHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+        const bindModal = (modalId, openBtnIds, closeBtnId, onOpen) => {
+          const modal = document.getElementById(modalId);
+          if (!modal) return;
+          const open = () => {
+            modal.classList.remove('hidden');
+            if (typeof onOpen === 'function') onOpen();
+          };
+          const close = () => modal.classList.add('hidden');
+          openBtnIds.forEach((id) => document.getElementById(id)?.addEventListener('click', open));
+          document.getElementById(closeBtnId)?.addEventListener('click', close);
+          modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+          document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) close(); });
+        };
+
+        // --- 1. VEHICLE LOOKUP (data.gov.il) ---
+        const formatPlateDisplay = (digits) => {
+          if (digits.length === 8) return `${digits.slice(0, 3)}-${digits.slice(3, 5)}-${digits.slice(5)}`;
+          if (digits.length === 7) return `${digits.slice(0, 2)}-${digits.slice(2, 5)}-${digits.slice(5)}`;
+          return digits;
+        };
+
+        const parseGovDate = (val) => {
+          if (!val) return null;
+          const s = String(val).trim();
+          const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+          if (iso) return new Date(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3]));
+          const dmy = s.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})/);
+          if (dmy) return new Date(Number(dmy[3]), Number(dmy[2]) - 1, Number(dmy[1]));
+          return null;
+        };
+
+        const formatHebDate = (d) => {
+          if (!d || isNaN(d.getTime())) return 'לא צוין';
+          const dd = String(d.getDate()).padStart(2, '0');
+          const mm = String(d.getMonth() + 1).padStart(2, '0');
+          return `${dd}.${mm}.${d.getFullYear()}`;
+        };
+
+        bindModal('vehicleLookupModal', ['btnOpenVehicleLookupTool'], 'btnCloseVehicleLookup', () => {
+          setTimeout(() => document.getElementById('vehiclePlateInput')?.focus(), 80);
+        });
+
+        const vlForm = document.getElementById('vehicleLookupForm');
+        const vlInput = document.getElementById('vehiclePlateInput');
+        const vlStatus = document.getElementById('vehicleLookupStatus');
+        const vlResult = document.getElementById('vehicleLookupResult');
+
+        vlForm?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const digits = (vlInput?.value || '').replace(/\D/g, '');
+          if (digits.length < 6 || digits.length > 8) {
+            vlResult.classList.add('hidden');
+            vlStatus.className = 'text-xs font-bold text-center py-2.5 px-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800';
+            vlStatus.textContent = 'נא להזין מספר רישוי תקין (7 או 8 ספרות, ללא מקפים או עם מקפים).';
+            vlStatus.classList.remove('hidden');
+            return;
+          }
+
+          vlResult.classList.add('hidden');
+          vlStatus.className = 'text-xs font-bold text-center py-3 px-3 rounded-xl bg-cyan-50 dark:bg-cyan-950/40 text-cyan-800 dark:text-cyan-200 border border-cyan-200 dark:border-cyan-800';
+          vlStatus.textContent = 'מחפש במאגר משרד התחבורה (data.gov.il)...';
+          vlStatus.classList.remove('hidden');
+
+          try {
+            const resId = '053cea08-09bc-40ec-8f7a-156f0677aff3';
+            let record = null;
+            const url1 = `https://data.gov.il/api/3/action/datastore_search?resource_id=${resId}&filters=${encodeURIComponent(JSON.stringify({ mispar_rechev: Number(digits) }))}&limit=1`;
+            const r1 = await fetch(url1);
+            if (r1.ok) {
+              const d1 = await r1.json();
+              if (d1?.result?.records?.length) record = d1.result.records[0];
+            }
+            if (!record) {
+              const url2 = `https://data.gov.il/api/3/action/datastore_search?resource_id=${resId}&q=${encodeURIComponent(digits)}&limit=5`;
+              const r2 = await fetch(url2);
+              if (r2.ok) {
+                const d2 = await r2.json();
+                record = (d2?.result?.records || []).find((rec) => String(rec.mispar_rechev).replace(/\D/g, '') === digits) || null;
+              }
+            }
+
+            if (!record) {
+              vlStatus.className = 'text-xs font-bold text-center py-3 px-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-200 border border-amber-200 dark:border-amber-800';
+              vlStatus.textContent = `לא נמצא רכב פעיל עם המספר ${formatPlateDisplay(digits)} במאגר הפרטי/מסחרי. ייתכן שמדובר ברכב צבאי (צ׳), דו-גלגלי, רכב כבד או רכב שירד מהכביש.`;
+              return;
+            }
+
+            vlStatus.classList.add('hidden');
+            const tokefDate = parseGovDate(record.tokef_dt);
+            const lastTestDate = parseGovDate(record.mivchan_acharon_dt);
+            const today = new Date(); today.setHours(0, 0, 0, 0);
+            let testBadge = '<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-slate-200 text-slate-700">אין נתון תוקף</span>';
+            if (tokefDate) {
+              const diffDays = Math.ceil((tokefDate - today) / 86400000);
+              if (diffDays < 0) {
+                testBadge = `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-rose-100 text-rose-800 dark:bg-rose-900/60 dark:text-rose-200">✕ פג תוקף (${Math.abs(diffDays)} ימים)</span>`;
+              } else if (diffDays <= 30) {
+                testBadge = `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-900 dark:bg-amber-900/60 dark:text-amber-200">⚠ תוקף קרוב (עוד ${diffDays} ימים)</span>`;
+              } else {
+                testBadge = `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200">✓ טסט בתוקף (עוד ${diffDays} ימים)</span>`;
+              }
+            }
+
+            const tires = [record.zmig_kidmi, record.zmig_ahori].filter(Boolean).join(' / ') || 'לא צוין';
+            const specs = [
+              ['תוקף רישיון (טסט)', formatHebDate(tokefDate)],
+              ['מועד טסט אחרון', formatHebDate(lastTestDate)],
+              ['בעלות נוכחית', record.baalut || 'לא צוין'],
+              ['צבע רכב', record.tzeva_rechev || 'לא צוין'],
+              ['סוג דלק', record.sug_delek_nm || 'לא צוין'],
+              ['רמת גימור', record.ramat_gimur || 'לא צוין'],
+              ['מידות צמיגים', tires],
+              ['אבזור בטיחותי', record.ramat_eivzur_betihuty != null && record.ramat_eivzur_betihuty !== '' ? `${record.ramat_eivzur_betihuty} / 8` : 'לא צוין']
+            ];
+
+            vlResult.innerHTML = `
+              <div class="rounded-2xl border border-cyan-200 dark:border-cyan-800/70 bg-cyan-50/40 dark:bg-slate-800/80 p-4 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-200 dark:border-slate-700">
+                  <div>
+                    <div class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">${escapeToolHtml(record.tozeret_nm || '')} ${escapeToolHtml(record.kinuy_mishari || '')} (${escapeToolHtml(record.shnat_yitzur || '')})</div>
+                    <div class="text-xs font-mono font-bold text-slate-500 dark:text-slate-400 mt-0.5">לוחית: ${escapeToolHtml(formatPlateDisplay(digits))}</div>
+                  </div>
+                  ${testBadge}
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                  ${specs.map(([k, v]) => `
+                    <div class="bg-white dark:bg-slate-900/70 rounded-xl p-2.5 border border-slate-200/70 dark:border-slate-700/60">
+                      <div class="text-[10px] font-bold text-slate-400">${escapeToolHtml(k)}</div>
+                      <div class="font-extrabold text-slate-800 dark:text-slate-100 mt-0.5">${escapeToolHtml(v)}</div>
+                    </div>
+                  `).join('')}
+                </div>
+                <button id="btnCopyVehicleSpecs" type="button" class="w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 dark:bg-cyan-700 dark:hover:bg-cyan-600 text-white text-xs font-bold transition">
+                  📋 העתק פרטי רכב
+                </button>
+              </div>
+            `;
+            vlResult.classList.remove('hidden');
+
+            document.getElementById('btnCopyVehicleSpecs')?.addEventListener('click', (ev) => {
+              const summary = `פרטי רכב ${formatPlateDisplay(digits)}:\n${record.tozeret_nm || ''} ${record.kinuy_mishari || ''} (${record.shnat_yitzur || ''})\nתוקף טסט: ${formatHebDate(tokefDate)}\nבעלות: ${record.baalut || '-'}\nצבע: ${record.tzeva_rechev || '-'}\nדלק: ${record.sug_delek_nm || '-'}\nצמיגים: ${tires}`;
+              navigator.clipboard?.writeText(summary);
+              ev.target.textContent = '✓ הפרטים הועתקו ללוח!';
+              setTimeout(() => { ev.target.textContent = '📋 העתק פרטי רכב'; }, 2000);
+            });
+          } catch (err) {
+            vlStatus.className = 'text-xs font-bold text-center py-3 px-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800';
+            vlStatus.textContent = 'לא ניתן להתחבר כרגע ל-data.gov.il (בדוק חיבור אינטרנט אזרחי או פתח בקישור הישיר למטה).';
+          }
+        });
+
+        // --- 2. ACCIDENT & INCIDENT CHECKLIST ---
+        const ACC_STORAGE_KEY = 'idf_accident_draft_v1';
+        const ACCIDENT_STEPS = [
+          'אבטחת זירה: אפוד זוהר, אורות מצוקה, משולש אזהרה והתרחקות מהנתיב',
+          'בדיקת נפגעים: אם יש נפגעים חייג מיד 101 (מד״א) ו-100 (משטרה)',
+          'צילום זירה רחבה: מיקום הרכבים, נתיבים, תמרורים וסימוני כביש',
+          'צילום נזקים מקרוב בשני הרכבים + לוחיות רישוי ברורות',
+          'צילום מסמכי צד ג׳: רישיון נהיגה/ת״ז, רישיון רכב וביטוח חובה',
+          'איסוף פרטי עדים במקום (שם וטלפון) אם ישנם',
+          'דיווח מיידי לקצין הרכב היחידתי / מוקד ליסינג וגרירה',
+          'רישום מיקום מדויק (כביש/צומת) ושעת האירוע לפני פינוי הרכב'
+        ];
+        const ACC_FIELDS = ['accMyPlate', 'accLocation', 'accOtherName', 'accOtherPhone', 'accOtherId', 'accOtherPlate', 'accOtherInsurance', 'accNotes'];
+
+        let accState = { checked: [], fields: {} };
+        try {
+          const saved = JSON.parse(localStorage.getItem(ACC_STORAGE_KEY) || 'null');
+          if (saved && typeof saved === 'object') accState = { checked: Array.isArray(saved.checked) ? saved.checked : [], fields: saved.fields || {} };
+        } catch (_) {}
+
+        const saveAccState = () => {
+          try { localStorage.setItem(ACC_STORAGE_KEY, JSON.stringify(accState)); } catch (_) {}
+        };
+
+        const renderAccidentSteps = () => {
+          const list = document.getElementById('accidentStepsList');
+          const lbl = document.getElementById('accidentProgressLabel');
+          const bar = document.getElementById('accidentProgressBar');
+          if (!list) return;
+          list.innerHTML = ACCIDENT_STEPS.map((step, i) => {
+            const isDone = accState.checked.includes(i);
+            return `
+              <label class="flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer transition ${isDone ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800' : 'bg-white dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 hover:border-rose-300'}">
+                <input type="checkbox" data-acc-idx="${i}" ${isDone ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 shrink-0" />
+                <span class="text-xs leading-snug ${isDone ? 'line-through text-slate-500 dark:text-slate-400' : 'font-semibold text-slate-800 dark:text-slate-100'}">${i + 1}. ${escapeToolHtml(step)}</span>
+              </label>
+            `;
+          }).join('');
+          const count = accState.checked.length;
+          const pct = Math.round((count / ACCIDENT_STEPS.length) * 100);
+          if (lbl) lbl.textContent = `${count} / ${ACCIDENT_STEPS.length} בוצע`;
+          if (bar) {
+            bar.style.width = `${pct}%`;
+            bar.className = `h-full transition-all duration-300 ${pct === 100 ? 'bg-emerald-500' : 'bg-rose-500'}`;
+          }
+          list.querySelectorAll('input[data-acc-idx]').forEach((cb) => {
+            cb.addEventListener('change', () => {
+              const idx = Number(cb.dataset.accIdx);
+              if (cb.checked && !accState.checked.includes(idx)) accState.checked.push(idx);
+              if (!cb.checked) accState.checked = accState.checked.filter((x) => x !== idx);
+              saveAccState();
+              renderAccidentSteps();
+            });
+          });
+        };
+
+        const syncAccFieldsToDom = () => {
+          ACC_FIELDS.forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) el.value = accState.fields[id] || '';
+          });
+        };
+
+        ACC_FIELDS.forEach((id) => {
+          document.getElementById(id)?.addEventListener('input', (e) => {
+            accState.fields[id] = e.target.value;
+            saveAccState();
+          });
+        });
+
+        const buildAccidentSummaryText = () => {
+          const f = accState.fields;
+          const now = new Date();
+          const stamp = `${String(now.getDate()).padStart(2, '0')}.${String(now.getMonth() + 1).padStart(2, '0')}.${now.getFullYear()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+          return [
+            `🚨 דיווח אירוע תאונה / תקלה (${stamp})`,
+            `רכב שלנו: ${f.accMyPlate || 'לא הוזן'}`,
+            `מיקום: ${f.accLocation || 'לא הוזן'}`,
+            `--- פרטי צד ג׳ ---`,
+            `שם נהג: ${f.accOtherName || 'לא הוזן'}`,
+            `טלפון: ${f.accOtherPhone || 'לא הוזן'}`,
+            `ת״ז / רישיון: ${f.accOtherId || 'לא הוזן'}`,
+            `מספר רכב צד ג׳: ${f.accOtherPlate || 'לא הוזן'}`,
+            `ביטוח: ${f.accOtherInsurance || 'לא הוזן'}`,
+            `תיאור קצר: ${f.accNotes || 'לא הוזן'}`,
+            `שלבי צ׳ק-ליסט שבוצעו: ${accState.checked.length}/${ACCIDENT_STEPS.length}`
+          ].join('\n');
+        };
+
+        bindModal('accidentChecklistModal', ['btnOpenAccidentTool', 'btnEmergencyAccidentChecklist'], 'btnCloseAccidentModal', () => {
+          renderAccidentSteps();
+          syncAccFieldsToDom();
+        });
+
+        document.getElementById('btnCopyAccidentSummary')?.addEventListener('click', (e) => {
+          navigator.clipboard?.writeText(buildAccidentSummaryText());
+          e.target.textContent = '✓ הסיכום הועתק!';
+          setTimeout(() => { e.target.textContent = '📋 העתק סיכום'; }, 2000);
+        });
+
+        document.getElementById('btnWhatsappAccidentSummary')?.addEventListener('click', () => {
+          window.open(`https://wa.me/?text=${encodeURIComponent(buildAccidentSummaryText())}`, '_blank', 'noopener,noreferrer');
+        });
+
+        document.getElementById('btnResetAccidentForm')?.addEventListener('click', () => {
+          accState = { checked: [], fields: {} };
+          saveAccState();
+          renderAccidentSteps();
+          syncAccFieldsToDom();
+        });
+
+        // --- 3. NEW DRIVER ESCORT & REFRESHER CALCULATOR ---
+        const ndDateInput = document.getElementById('ndIssueDate');
+        const ndAgeSelect = document.getElementById('ndAgeGroup');
+        const ndResults = document.getElementById('ndCalcResults');
+
+        const addMonths = (date, months) => {
+          const d = new Date(date.getFullYear(), date.getMonth() + months, date.getDate());
+          return d;
+        };
+
+        const renderNewDriverCalc = () => {
+          if (!ndDateInput || !ndResults) return;
+          if (!ndDateInput.value) {
+            const todayIso = new Date().toISOString().slice(0, 10);
+            ndDateInput.value = todayIso;
+          }
+          const parts = ndDateInput.value.split('-').map(Number);
+          if (parts.length !== 3) return;
+          const issue = new Date(parts[0], parts[1] - 1, parts[2]);
+          const isUnder24 = (ndAgeSelect?.value || 'under24') === 'under24';
+          const today = new Date(); today.setHours(0, 0, 0, 0);
+
+          const statusPill = (targetDate) => {
+            const diff = Math.ceil((targetDate - today) / 86400000);
+            if (diff <= 0) return '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200">הושלם ✓</span>';
+            return `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-900 dark:bg-amber-900/60 dark:text-amber-200">נותרו ${diff} ימים</span>`;
+          };
+
+          const dayEscortEnd = addMonths(issue, 3);
+          const nightEscortEnd = addMonths(issue, 6);
+          const newDriverEnd = addMonths(issue, 24);
+          const refresherDue = addMonths(issue, 60);
+
+          const cards = [];
+          if (isUnder24) {
+            cards.push({
+              title: 'ליווי יום ולילה (3 חודשים)',
+              date: formatHebDate(dayEscortEnd),
+              pill: statusPill(dayEscortEnd),
+              note: 'חובת מלווה בכל שעות היממה (מינימום 50 שעות ליווי מתועדות).'
+            });
+            cards.push({
+              title: 'ליווי לילה בלבד (3 חודשים נוספים)',
+              date: formatHebDate(nightEscortEnd),
+              pill: statusPill(nightEscortEnd),
+              note: 'חובת מלווה בין 21:00 ל-06:00 בבוקר. בסיום מצהירים על השלמת ליווי.'
+            });
+          } else {
+            cards.push({
+              title: 'חובת ליווי (גיל 24 ומעלה)',
+              date: 'פטור מליווי',
+              pill: '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200">אין חובת ליווי</span>',
+              note: 'נהג שהוציא רישיון בגיל 24 ומעלה פטור מתקופת מלווה, אך נותר "נהג חדש" לשנתיים.'
+            });
+          }
+          cards.push({
+            title: 'סיום תקופת "נהג חדש" (שנתיים)',
+            date: formatHebDate(newDriverEnd),
+            pill: statusPill(newDriverEnd),
+            note: 'חובת שלט "נהג חדש". מתחת לגיל 21 ללא מלווה: עד 2 נוסעים בלבד.'
+          });
+          cards.push({
+            title: 'קורס ריענון נהיגה חובה (5 שנות ותק)',
+            date: formatHebDate(refresherDue),
+            pill: statusPill(refresherDue),
+            note: 'נדרש כתנאי לחידוש הרישיון לאחר 5 שנות ותק (החל מגיל 21).'
+          });
+
+          ndResults.innerHTML = cards.map((c) => `
+            <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/70 p-3 space-y-1">
+              <div class="flex items-center justify-between gap-1.5">
+                <div class="text-xs font-extrabold text-slate-800 dark:text-slate-100">${escapeToolHtml(c.title)}</div>
+                ${c.pill}
+              </div>
+              <div class="text-base font-mono font-extrabold text-idf-700 dark:text-amber-300">${escapeToolHtml(c.date)}</div>
+              <div class="text-[11px] text-slate-600 dark:text-slate-300 leading-snug">${escapeToolHtml(c.note)}</div>
+            </div>
+          `).join('');
+        };
+
+        ndDateInput?.addEventListener('change', renderNewDriverCalc);
+        ndAgeSelect?.addEventListener('change', renderNewDriverCalc);
+
+        bindModal('newDriverCalcModal', ['btnOpenNewDriverTool'], 'btnCloseNewDriverModal', renderNewDriverCalc);
+
+        // --- 4. DASHBOARD WARNING LIGHTS GUIDE ---
+        const WARNING_LIGHTS = [
+          { icon: '🛢️', name: 'לחץ שמן מנוע', level: 'red', badge: 'עצור מיד!', desc: 'חוסר בלחץ שמן עלול להרוס את המנוע תוך דקות.', action: 'עצור בצד בבטחה, כבה מנוע מיד, בדוק מפלס שמן והזמן גרר אם אין שמן או שהנורה לא נכבית.' },
+          { icon: '🌡️', name: 'התחממות מנוע (נוזל קירור)', level: 'red', badge: 'עצור מיד!', desc: 'טמפרטורת המנוע חורגת מהמותר.', action: 'עצור בצד, כבה מזגן וכבה מנוע. אסור לפתוח מכסה רדיאטור כשהמנוע חם! המתן לקירור והזמן חילוץ.' },
+          { icon: '🛑', name: 'מערכת בלמים / בלם יד', level: 'red', badge: 'עצור מיד!', desc: 'בלם יד משוך או חוסר בנוזל בלמים / תקלת בלימה.', action: 'ודא שבלם היד משוחרר לגמרי. אם הנורה נשארת דלוקה, אל תמשיך בנסיעה והזמן גרר.' },
+          { icon: '🔋', name: 'טעינה / מצבר / אלטרנטור', level: 'red', badge: 'עצור בהקדם', desc: 'המצבר אינו נטען והרכב נוסע על שארית המצבר בלבד.', action: 'כבה צרכנים מיותרים (מזגן, מערכת) והגע מיד למוסך או עצור במקום בטוח לפני כיבוי מנוע.' },
+          { icon: '🎈', name: 'כריות אוויר (SRS / Airbag)', level: 'red', badge: 'בטיחותי', desc: 'תקלה במערכת כריות האוויר או קדם-מותחני החגורות.', action: 'הכריות עלולות שלא להיפתח בתאונה. תאם כניסה דחופה למוסך.' },
+          { icon: '🎡', name: 'תקלת הגה כוח (אדום)', level: 'red', badge: 'עצור בזהירות', desc: 'אובדן תגבור הגה, ההגה יהפוך קשה מאוד לסיבוב.', action: 'האט ועצור בבטחה. ניתן לנסות כיבוי והתנעה מחדש; אם נשאר אדום הזמן גרר.' },
+          { icon: '⚙️', name: 'Check Engine (תקלת מנוע)', level: 'amber', badge: 'בדוק במוסך', desc: 'תקלה במערכת ההזרקה, הפליטה או חיישן מנוע.', action: 'אם דולקת קבוע: המשך בנסיעה רגועה ותאם מוסך. אם מהבהבת: עצור מיד והזמן גרר.' },
+          { icon: '🛞', name: 'לחץ אוויר בצמיגים (TPMS)', level: 'amber', badge: 'בדוק צמיגים', desc: 'ירידת לחץ אוויר באחד הצמיגים או תקר (פנצ׳ר).', action: 'עצור בתחנת הדלק הקרובה, בדוק את כל הצמיגים ונפח לפי המדבקה במשקוף הדלת.' },
+          { icon: '💧', name: 'נוזל אוריאה (AdBlue - דיזל)', level: 'amber', badge: 'מלא בהקדם', desc: 'מפלס נוזל הפליטה נמוך ברכבי דיזל.', action: 'מלא AdBlue בתחנת דלק בהקדם. אם המיכל מתרוקן לחלוטין הרכב לא יניע מחדש!' },
+          { icon: '💨', name: 'מסנן חלקיקים (DPF - דיזל)', level: 'amber', badge: 'נסיעה רציפה', desc: 'המסנן סתום חלקית עקב נסיעות עירוניות קצרות.', action: 'בצע נסיעה רציפה של 20 דקות בכביש מהיר לניקוי עצמי; אם לא נכבית פנה למוסך.' },
+          { icon: '⚡', name: 'ABS (מניעת נעילת גלגלים)', level: 'amber', badge: 'סע בזהירות', desc: 'הבלמים הרגילים עובדים אך מערכת ה-ABS מנותקת.', action: 'שמור מרחק כפול, הימנע מבלימות חירום ופנה לבדיקה במוסך.' },
+          { icon: '〰️', name: 'בקרת יציבות (ESP / ESC)', level: 'amber', badge: 'שים לב', desc: 'הבהוב: המערכת מתערבת בהחלקה. קבוע: תקלה או כיבוי ידני.', action: 'בדוק שלא נלחץ כפתור כיבוי ESP. אם דולק קבוע סע בזהירות ותאם מוסך.' },
+          { icon: '⛽', name: 'מפלס דלק נמוך', level: 'amber', badge: 'תדלק בקרוב', desc: 'נותרו כ-50 עד 80 ק״מ נסיעה בלבד.', action: 'תדלק בתחנה הקרובה כדי למנוע נזק למשאבת הדלק או היתקעות.' },
+          { icon: '🔦', name: 'אורות גבוהים / דרך', level: 'info', badge: 'חיווי פעולה', desc: 'כחול: אור גבוה דולק (מסנוור). ירוק: אורות מעבר תקינים.', action: 'בכחול: הורד לאור מעבר כשיש רכב ממול או לפניך.' }
+        ];
+        let wlActiveFilter = 'all';
+        const renderWarningLights = () => {
+          const grid = document.getElementById('wlGrid');
+          if (!grid) return;
+          const q = (document.getElementById('wlSearchInput')?.value || '').trim().toLowerCase();
+          const items = WARNING_LIGHTS.filter((item) => {
+            if (wlActiveFilter !== 'all' && item.level !== wlActiveFilter) return false;
+            if (q && !(`${item.name} ${item.desc} ${item.action}`).toLowerCase().includes(q)) return false;
+            return true;
+          });
+          const styles = {
+            red: 'border-rose-300 dark:border-rose-800/80 bg-rose-50/60 dark:bg-rose-950/25',
+            amber: 'border-amber-300 dark:border-amber-800/80 bg-amber-50/50 dark:bg-amber-950/25',
+            info: 'border-sky-300 dark:border-sky-800/80 bg-sky-50/50 dark:bg-sky-950/25'
+          };
+          const badgeStyles = {
+            red: 'bg-rose-600 text-white',
+            amber: 'bg-amber-500 text-white',
+            info: 'bg-sky-600 text-white'
+          };
+          grid.innerHTML = items.length ? items.map((it) => `
+            <div class="rounded-xl border p-3 space-y-1.5 ${styles[it.level]}">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 font-extrabold text-xs text-slate-900 dark:text-white">
+                  <span class="text-base">${it.icon}</span>
+                  <span>${escapeToolHtml(it.name)}</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold shrink-0 ${badgeStyles[it.level]}">${escapeToolHtml(it.badge)}</span>
+              </div>
+              <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-snug">${escapeToolHtml(it.desc)}</p>
+              <p class="text-[11px] font-bold text-slate-800 dark:text-slate-100 leading-snug">מה עושים: ${escapeToolHtml(it.action)}</p>
+            </div>
+          `).join('') : '<div class="col-span-2 text-center text-xs text-slate-500 py-6">לא נמצאו נורות תואמות לחיפוש.</div>';
+        };
+        document.getElementById('wlSearchInput')?.addEventListener('input', renderWarningLights);
+        document.querySelectorAll('.wl-filter-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            wlActiveFilter = btn.dataset.wlFilter || 'all';
+            renderWarningLights();
+          });
+        });
+        bindModal('warningLightsModal', ['btnOpenWarningLightsTool'], 'btnCloseWarningLights', renderWarningLights);
+
+        // --- 5. VEHICLE HANDOVER / RETURN CHECKLIST ---
+        const HO_STORAGE_KEY = 'idf_handover_draft_v1';
+        const HO_CHECKS = [
+          'צמיגים תקינים ולחץ אוויר תקין',
+          'גלגל חלופי + ג׳ק + מפתח גלגלים',
+          'אפוד זוהר בתא הנוסעים',
+          'משולש אזהרה תקין',
+          'מטף כיבוי / ערכת עזרה ראשונה',
+          'אורות, איתותים ומגבים תקינים',
+          'רישיון רכב וביטוח בתוקף בתא כפפות',
+          'דלקן / כרטיס תדלוק קיים ותקין',
+          'ניקיון פנים וחוץ תקין',
+          'ללא מכות או שריטות חדשות'
+        ];
+        const HO_FIELDS = ['hoType', 'hoPlate', 'hoDriver', 'hoKm', 'hoFuel', 'hoNotes'];
+        let hoState = { checked: [], fields: {} };
+        try {
+          const s = JSON.parse(localStorage.getItem(HO_STORAGE_KEY) || 'null');
+          if (s && typeof s === 'object') hoState = { checked: Array.isArray(s.checked) ? s.checked : [], fields: s.fields || {} };
+        } catch (_) {}
+        const saveHoState = () => { try { localStorage.setItem(HO_STORAGE_KEY, JSON.stringify(hoState)); } catch (_) {} };
+        const renderHoChecks = () => {
+          const grid = document.getElementById('hoChecksGrid');
+          if (!grid) return;
+          grid.innerHTML = HO_CHECKS.map((txt, i) => {
+            const on = hoState.checked.includes(i);
+            return `
+              <label class="flex items-center gap-2 p-2 rounded-xl border cursor-pointer text-xs transition ${on ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800 font-bold text-emerald-900 dark:text-emerald-200' : 'bg-white dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200'}">
+                <input type="checkbox" data-ho-idx="${i}" ${on ? 'checked' : ''} class="w-4 h-4 rounded text-emerald-600 shrink-0" />
+                <span>${escapeToolHtml(txt)}</span>
+              </label>
+            `;
+          }).join('');
+          grid.querySelectorAll('input[data-ho-idx]').forEach((cb) => {
+            cb.addEventListener('change', () => {
+              const idx = Number(cb.dataset.hoIdx);
+              if (cb.checked && !hoState.checked.includes(idx)) hoState.checked.push(idx);
+              if (!cb.checked) hoState.checked = hoState.checked.filter((x) => x !== idx);
+              saveHoState();
+              renderHoChecks();
+            });
+          });
+        };
+        const syncHoFields = () => {
+          HO_FIELDS.forEach((id) => {
+            const el = document.getElementById(id);
+            if (el && hoState.fields[id] !== undefined) el.value = hoState.fields[id];
+          });
+        };
+        HO_FIELDS.forEach((id) => {
+          document.getElementById(id)?.addEventListener('input', (e) => {
+            hoState.fields[id] = e.target.value;
+            saveHoState();
+          });
+        });
+        const buildHoSummary = () => {
+          const getV = (id) => (document.getElementById(id)?.value || '').trim() || 'לא הוזן';
+          const now = new Date();
+          const stamp = `${String(now.getDate()).padStart(2, '0')}.${String(now.getMonth() + 1).padStart(2, '0')}.${now.getFullYear()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+          const missing = HO_CHECKS.filter((_, i) => !hoState.checked.includes(i));
+          return [
+            `📋 ${getV('hoType')} (${stamp})`,
+            `מספר רכב: ${getV('hoPlate')}`,
+            `שם הנהג: ${getV('hoDriver')}`,
+            `קילומטראז׳: ${getV('hoKm')}`,
+            `דלק: ${getV('hoFuel')}`,
+            `פריטים תקינים: ${hoState.checked.length}/${HO_CHECKS.length}`,
+            missing.length ? `לא סומנו / לבדיקה: ${missing.join(', ')}` : 'כל פריטי הביקורת סומנו תקינים ✓',
+            `הערות ונזקים קיימים: ${getV('hoNotes')}`
+          ].join('\n');
+        };
+        bindModal('handoverModal', ['btnOpenHandoverTool'], 'btnCloseHandover', () => { renderHoChecks(); syncHoFields(); });
+        document.getElementById('btnCopyHandover')?.addEventListener('click', (e) => {
+          navigator.clipboard?.writeText(buildHoSummary());
+          e.target.textContent = '✓ הסיכום הועתק!';
+          setTimeout(() => { e.target.textContent = '📋 העתק סיכום'; }, 2000);
+        });
+        document.getElementById('btnWhatsappHandover')?.addEventListener('click', () => {
+          window.open(`https://wa.me/?text=${encodeURIComponent(buildHoSummary())}`, '_blank', 'noopener,noreferrer');
+        });
+        document.getElementById('btnResetHandover')?.addEventListener('click', () => {
+          hoState = { checked: [], fields: {} };
+          saveHoState();
+          HO_FIELDS.forEach((id) => { const el = document.getElementById(id); if (el && el.tagName !== 'SELECT') el.value = ''; });
+          renderHoChecks();
+        });
+
+        // --- 6. OFFLINE ROADSIDE TROUBLESHOOTING GUIDE ---
+        const ROADSIDE_GUIDES = {
+          tire: {
+            title: 'החלפת גלגל (פנצ׳ר) בבטיחות',
+            alert: 'לעולם אל תחליף גלגל בשוליים צרים של כביש מהיר! אם אין שוליים רחבים ובטוחים, עמוד מעבר למעקה הבטיחות והזמן שירות דרכים.',
+            steps: [
+              'הפעל אורות מצוקה, לבש אפוד זוהר לפני היציאה מהרכב והצב משולש אזהרה.',
+              'משוך בלם יד בחוזקה ושלב להילוך P (באוטומט) או הילוך 1 (בידני).',
+              'שחרר חצי סיבוב את אומי הגלגל בעוד הרכב עדיין על הקרקע (לא להסיר לגמרי).',
+              'מקם את הג׳ק אך ורק בנקודת ההרמה המסומנת בשלדה והרם עד שהגלגל מתנתק מהקרקע.',
+              'הסר אומים, החלף לגלגל החלופי והדק ידנית בהצלבה (כוכב). הורד את הרכב והדק סופית בחוזקה.',
+              'בגלגל רזרבי קטן ("בייגלה"): נסיעה מוגבלת ל-80 קמ״ש בלבד ועד הפנצ׳ריה הקרובה.'
+            ]
+          },
+          jump: {
+            title: 'התנעה בכבלים בלי לפגוע במחשב הרכב',
+            alert: 'כבה את שני הרכבים וודא שאף אחד מהקליפסים לא נוגע בשני. הימנע מהתנעה של רכב היברידי כרכב "תורם" אלא אם היצרן מתיר.',
+            steps: [
+              'חבר כבל אדום (+) לקוטב החיובי (+) של המצבר הריק.',
+              'חבר את הקצה השני של הכבל האדום (+) לקוטב החיובי (+) של המצבר התקין.',
+              'חבר כבל שחור (-) לקוטב השלילי (-) של המצבר התקין.',
+              'חבר את הקצה השני של הכבל השחור (-) לחלק מתכת לא צבוע בגוף/מנוע הרכב התקול (לא ישירות למצבר הריק).',
+              'הנע את הרכב התקין, המתן 2 דקות, ואז הנע את הרכב התקול.',
+              'נתק את הכבלים בדיוק בסדר ההפוך: שחור מגוף הרכב -> שחור מהתקין -> אדום מהתקין -> אדום מהתקול.'
+            ]
+          },
+          heat: {
+            title: 'התחממות מנוע בזמן נסיעה',
+            alert: 'סכנת כוויה חמורה! לעולם אל תפתח את מכסה הרדיאטור או מיכל העיבוי כשהמנוע חם.',
+            steps: [
+              'כבה מיד את המזגן (A/C). אם צריך לנסוע עוד כמה מאות מטרים לעצירה בטוחה, פתח חימום פנימי למקסימום וחלונות.',
+              'עצור בצד הדרך בבטחה וכבה את המנוע.',
+              'המתן לפחות 30 עד 45 דקות עד שהמנוע יתקרר לחלוטין.',
+              'בדוק ויזואלית אם יש נזילה מתחת לרכב או אם מפלס נוזל הקירור מתחת למינימום.',
+              'אל תוסיף מים קרים למנוע רותח (עלול לסדוק את ראש המנוע). במקרה של איבוד מים חוזר הזמן גרר.'
+            ]
+          },
+          fuel: {
+            title: 'תדלוק שגוי (בנזין במקום סולר או להפך)',
+            alert: 'קריטי ביותר: אל תניע את הרכב ואל תסובב את המפתח בסוויץ׳! פתיחת סוויץ׳ מפעילה את משאבת הדלק ומזרימה את הדלק השגוי למנוע.',
+            steps: [
+              'השאר את המנוע כבוי ואל תלחץ על כפתור ההתנעה.',
+              'עדכן את מתדלק התחנה, העבר לניוטרל (N) ודחוף את הרכב בעדינות ממסלול המשאבה לחניה בצד.',
+              'דווח מיד לקצין הרכב ולמוקד הליסינג / שירותי הדרך.',
+              'הזמן גרר או ניידת שאיבת דלק לניקוי המיכל לפני כל ניסיון התנעה.'
+            ]
+          }
+        };
+        const renderRoadsideTab = (tabKey) => {
+          const box = document.getElementById('rsTabContent');
+          const g = ROADSIDE_GUIDES[tabKey] || ROADSIDE_GUIDES.tire;
+          if (!box) return;
+          document.querySelectorAll('.rs-tab-btn').forEach((b) => {
+            const active = b.dataset.rsTab === tabKey;
+            b.className = `rs-tab-btn px-2.5 py-2 rounded-xl transition ${active ? 'bg-red-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'}`;
+          });
+          box.innerHTML = `
+            <div class="rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-800 p-3 text-xs font-bold text-rose-900 dark:text-rose-200">
+              ⚠️ אזהרת בטיחות: ${escapeToolHtml(g.alert)}
+            </div>
+            <h4 class="text-sm font-extrabold text-slate-900 dark:text-white pt-1">${escapeToolHtml(g.title)}</h4>
+            <ol class="space-y-2">
+              ${g.steps.map((st, idx) => `
+                <li class="flex items-start gap-2.5 text-xs bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-slate-800 dark:text-slate-100">
+                  <span class="w-5 h-5 rounded-full bg-red-600 text-white font-extrabold flex items-center justify-center text-[11px] shrink-0">${idx + 1}</span>
+                  <span class="leading-relaxed">${escapeToolHtml(st)}</span>
+                </li>
+              `).join('')}
+            </ol>
+          `;
+        };
+        document.querySelectorAll('.rs-tab-btn').forEach((b) => b.addEventListener('click', () => renderRoadsideTab(b.dataset.rsTab)));
+        bindModal('roadsideGuideModal', ['btnOpenRoadsideTool'], 'btnCloseRoadside', () => renderRoadsideTab('tire'));
+
+        // --- 7. BUILT-IN 3.01 DRIVING & REST CALCULATOR ---
+        const renderDriveRestCalc = () => {
+          const box = document.getElementById('drCalcResult');
+          if (!box) return;
+          const startStr = document.getElementById('drStartTime')?.value || '07:00';
+          const sleep = parseFloat(document.getElementById('drSleepHours')?.value || '0');
+          const drive = parseFloat(document.getElementById('drDriveHours')?.value || '0');
+          const shift = document.getElementById('drShiftType')?.value || 'day';
+
+          const [sh, sm] = startStr.split(':').map(Number);
+          const fmtTime = (totalMins) => {
+            const m = ((Math.round(totalMins) % 1440) + 1440) % 1440;
+            return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+          };
+          const startMins = (sh || 0) * 60 + (sm || 0);
+          const breakIntervalHrs = shift === 'night' ? 2 : 3.5;
+          const maxContinuousRec = shift === 'heavy' ? 8 : 9;
+          const minSleepRec = 7;
+
+          const alerts = [];
+          let status = 'ok';
+          if (sleep < minSleepRec) {
+            status = 'danger';
+            alerts.push(`חוסר שינה: נרשמו ${sleep} שעות שינה בלבד (מומלץ ונדרש מינימום ${minSleepRec} שעות שינה רצופות לפני יציאה לנהיגה).`);
+          }
+          if (drive > maxContinuousRec) {
+            status = 'danger';
+            alerts.push(`עומס נהיגה גבוה (${drive} שעות): יש לתכנן נהג מחליף או עצירת מנוחה ארוכה בהתאם להוראת 3.01.`);
+          } else if (drive >= breakIntervalHrs) {
+            if (status === 'ok') status = 'warn';
+            alerts.push(`נדרשת עצירת רענון של 15 עד 30 דקות כל ${breakIntervalHrs} שעות נהיגה.`);
+          }
+          if (shift === 'night') {
+            alerts.push('בנהיגת לילה (22:00 עד 06:00) יש להקפיד על עצירות רענון תכופות יותר, אוורור ותשומת לב מוגברת לעייפות.');
+          }
+
+          const breaks = [];
+          for (let h = breakIntervalHrs; h < drive; h += breakIntervalHrs) {
+            breaks.push(fmtTime(startMins + h * 60));
+          }
+          const endEst = fmtTime(startMins + drive * 60 + breaks.length * 20);
+
+          const bannerClass = status === 'danger'
+            ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800 text-rose-900 dark:text-rose-200'
+            : status === 'warn'
+              ? 'bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-200'
+              : 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200';
+          const bannerTitle = status === 'danger' ? '✕ נדרשת השלמת שינה או פיצול נהיגה' : status === 'warn' ? '⚠ כשיר עם עצירות רענון מתוכננות' : '✓ תכנון נהיגה ומנוחה תקין';
+
+          box.innerHTML = `
+            <div class="rounded-xl border p-3.5 ${bannerClass}">
+              <div class="text-sm font-extrabold">${bannerTitle}</div>
+              ${alerts.length ? `<ul class="mt-2 space-y-1 text-xs list-disc list-inside">${alerts.map((a) => `<li>${escapeToolHtml(a)}</li>`).join('')}</ul>` : '<p class="text-xs mt-1">שעות השינה ומשך הנהיגה בטווח הבטוח.</p>'}
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-3">
+                <div class="text-[10px] font-bold text-slate-400">עצירות רענון מומלצות (20 דק׳)</div>
+                <div class="font-mono font-extrabold text-slate-900 dark:text-white mt-0.5">${breaks.length ? breaks.join(' , ') : 'אין חובה בטווח הקצר'}</div>
+              </div>
+              <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-3">
+                <div class="text-[10px] font-bold text-slate-400">שעת הגעה משוערת (כולל עצירות)</div>
+                <div class="font-mono font-extrabold text-indigo-700 dark:text-indigo-300 mt-0.5">${endEst}</div>
+              </div>
+            </div>
+          `;
+        };
+        ['drStartTime', 'drSleepHours', 'drDriveHours', 'drShiftType'].forEach((id) => {
+          document.getElementById(id)?.addEventListener('input', renderDriveRestCalc);
+          document.getElementById(id)?.addEventListener('change', renderDriveRestCalc);
+        });
+        bindModal('driveRestCalcModal', ['btnOpenDriveRestTool'], 'btnCloseDriveRest', renderDriveRestCalc);
+
+        // --- 8. VEHICLE & LICENSE REMINDERS + ICS EXPORT ---
+        const REM_STORAGE_KEY = 'idf_portal_reminders_v1';
+        let reminders = [];
+        try {
+          const r = JSON.parse(localStorage.getItem(REM_STORAGE_KEY) || '[]');
+          if (Array.isArray(r)) reminders = r;
+        } catch (_) {}
+        const saveReminders = () => { try { localStorage.setItem(REM_STORAGE_KEY, JSON.stringify(reminders)); } catch (_) {} };
+
+        const downloadIcs = (rem) => {
+          const dt = rem.date.replace(/-/g, '');
+          const uid = `idf-portal-${rem.id}@idf-katzinrehev.github.io`;
+          const summary = `${rem.type}: ${rem.title}`;
+          const ics = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//IDF Vehicle Officer Portal//HE',
+            'BEGIN:VEVENT',
+            `UID:${uid}`,
+            `DTSTART;VALUE=DATE:${dt}`,
+            `DTEND;VALUE=DATE:${dt}`,
+            `SUMMARY:${summary}`,
+            'DESCRIPTION:תזכורת שנוצרה מפורטל קצין רכב (idf-katzinrehev.github.io)',
+            'BEGIN:VALARM',
+            'TRIGGER:-P14D',
+            'ACTION:DISPLAY',
+            `DESCRIPTION:עוד שבועיים: ${summary}`,
+            'END:VALARM',
+            'BEGIN:VALARM',
+            'TRIGGER:-P3D',
+            'ACTION:DISPLAY',
+            `DESCRIPTION:עוד 3 ימים: ${summary}`,
+            'END:VALARM',
+            'END:VEVENT',
+            'END:VCALENDAR'
+          ].join('\r\n');
+          const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `reminder-${dt}.ics`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        };
+
+        const renderReminders = () => {
+          const list = document.getElementById('remindersList');
+          if (!list) return;
+          if (!reminders.length) {
+            list.innerHTML = '<div class="text-center text-xs text-slate-500 dark:text-slate-400 py-5 bg-slate-50 dark:bg-slate-800/40 rounded-xl border border-dashed border-slate-300 dark:border-slate-700">עדיין לא שמרת תזכורות. הוסף תאריך טסט, טיפול או חידוש רישיון למעלה.</div>';
+            return;
+          }
+          const today = new Date(); today.setHours(0, 0, 0, 0);
+          const sorted = [...reminders].sort((a, b) => a.date.localeCompare(b.date));
+          list.innerHTML = sorted.map((rem) => {
+            const p = rem.date.split('-').map(Number);
+            const target = new Date(p[0], p[1] - 1, p[2]);
+            const diff = Math.ceil((target - today) / 86400000);
+            let badge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200">עוד ${diff} ימים</span>`;
+            if (diff < 0) badge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-800 dark:bg-rose-900/60 dark:text-rose-200">עבר לפני ${Math.abs(diff)} ימים</span>`;
+            else if (diff <= 14) badge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-900 dark:bg-amber-900/60 dark:text-amber-200">בקרוב! עוד ${diff} ימים</span>`;
+            return `
+              <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/70">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-extrabold text-slate-900 dark:text-white">${escapeToolHtml(rem.type)}: ${escapeToolHtml(rem.title)}</span>
+                    ${badge}
+                  </div>
+                  <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-0.5">תאריך יעד: ${formatHebDate(target)}</div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-rem-ics="${rem.id}" class="px-2.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold transition">📅 ליומן</button>
+                  <button type="button" data-rem-del="${rem.id}" class="px-2 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 text-rose-600 text-[11px] font-bold transition">🗑️</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+          list.querySelectorAll('[data-rem-ics]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const found = reminders.find((x) => String(x.id) === btn.dataset.remIcs);
+              if (found) downloadIcs(found);
+            });
+          });
+          list.querySelectorAll('[data-rem-del]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              reminders = reminders.filter((x) => String(x.id) !== btn.dataset.remDel);
+              saveReminders();
+              renderReminders();
+            });
+          });
+        };
+
+        document.getElementById('reminderForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const type = document.getElementById('remType')?.value || 'תזכורת';
+          const date = document.getElementById('remDate')?.value || '';
+          const title = (document.getElementById('remTitle')?.value || '').trim();
+          if (!date || !title) return;
+          reminders.push({ id: Date.now(), type, date, title });
+          saveReminders();
+          document.getElementById('remTitle').value = '';
+          renderReminders();
+        });
+
+        bindModal('remindersModal', ['btnOpenRemindersTool'], 'btnCloseReminders', renderReminders);
+
+        // --- 9. FLEET MAINTENANCE & VEHICLE TRACKER (Military + Civilian, Time & KM Alerts, Fuel, AdBlue, Masked Codes) ---
+        const FLEET_STORAGE_KEY = 'idf_fleet_maintenance_v1';
+        let fleetVehicles = [];
+        try {
+          const saved = JSON.parse(localStorage.getItem(FLEET_STORAGE_KEY) || '[]');
+          if (Array.isArray(saved)) fleetVehicles = saved;
+        } catch (_) {}
+        const saveFleet = () => { try { localStorage.setItem(FLEET_STORAGE_KEY, JSON.stringify(fleetVehicles)); } catch (_) {} };
+
+        let fleetFilter = 'all';
+        const revealedCodes = new Set();
+
+        const evaluateVehicleAlerts = (v) => {
+          const today = new Date(); today.setHours(0, 0, 0, 0);
+          const alerts = [];
+          const checkDateItem = (dateStr, label, warnDays = 30) => {
+            if (!dateStr) return null;
+            const p = dateStr.split('-').map(Number);
+            if (p.length !== 3) return null;
+            const d = new Date(p[0], p[1] - 1, p[2]);
+            const diff = Math.ceil((d - today) / 86400000);
+            if (diff < 0) {
+              const item = { severity: 'red', label, detail: `באיחור של ${Math.abs(diff)} ימים (${formatHebDate(d)})` };
+              alerts.push(item);
+              return item;
+            }
+            if (diff <= warnDays) {
+              const item = { severity: 'amber', label, detail: `בעוד ${diff} ימים (${formatHebDate(d)})` };
+              alerts.push(item);
+              return item;
+            }
+            return { severity: 'ok', label, detail: `${formatHebDate(d)} (עוד ${diff} ימים)` };
+          };
+
+          const serviceDateStatus = checkDateItem(v.nextServiceDate, 'טיפול תקופתי (זמן)', 30);
+          let serviceKmStatus = null;
+          const curKm = Number(v.currentKm);
+          const nextKm = Number(v.nextServiceKm);
+          if (v.currentKm !== '' && v.nextServiceKm !== '' && !isNaN(curKm) && !isNaN(nextKm) && nextKm > 0) {
+            const remKm = nextKm - curKm;
+            if (remKm <= 0) {
+              serviceKmStatus = { severity: 'red', label: 'טיפול תקופתי (ק״מ)', detail: `חריגה ב-${Math.abs(remKm).toLocaleString()} ק״מ!` };
+              alerts.push(serviceKmStatus);
+            } else if (remKm <= 1000) {
+              serviceKmStatus = { severity: 'amber', label: 'טיפול תקופתי (ק״מ)', detail: `נותרו ${remKm.toLocaleString()} ק״מ` };
+              alerts.push(serviceKmStatus);
+            } else {
+              serviceKmStatus = { severity: 'ok', label: 'טיפול תקופתי (ק״מ)', detail: `נותרו ${remKm.toLocaleString()} ק״מ` };
+            }
+          }
+
+          const testStatus = checkDateItem(v.testDate, 'טסט שנתי', 30);
+          const winterStatus = checkDateItem(v.winterDate, 'ביקורת חורף', 30);
+          const otherStatus = checkDateItem(v.otherDate, 'ביקורת נוספת', 21);
+
+          const hasRed = alerts.some((a) => a.severity === 'red');
+          const hasAmber = alerts.some((a) => a.severity === 'amber');
+          return { alerts, hasRed, hasAmber, serviceDateStatus, serviceKmStatus, testStatus, winterStatus, otherStatus };
+        };
+
+        const vehicleDisplayName = (v) => {
+          const plates = [];
+          if (v.milPlate) plates.push(`צ׳ ${v.milPlate}`);
+          if (v.civPlate) plates.push(`אזרחי ${v.civPlate}`);
+          return `${plates.join(' / ') || 'רכב ללא מספר'}${v.model ? ' (' + v.model + ')' : ''}`;
+        };
+
+        const refreshFleetAlertsBanner = () => {
+          const banner = document.getElementById('fleetAlertsBanner');
+          const titleEl = document.getElementById('fleetAlertsTitle');
+          const listEl = document.getElementById('fleetAlertsList');
+          const badgeEl = document.getElementById('fleetAlertBadge');
+          const allAlerts = [];
+          fleetVehicles.forEach((v) => {
+            const ev = evaluateVehicleAlerts(v);
+            ev.alerts.forEach((a) => allAlerts.push({ ...a, vehicleName: vehicleDisplayName(v) }));
+          });
+          allAlerts.sort((a, b) => (a.severity === 'red' ? -1 : 1) - (b.severity === 'red' ? -1 : 1));
+
+          if (badgeEl) {
+            if (allAlerts.length > 0) {
+              badgeEl.textContent = String(allAlerts.length);
+              badgeEl.classList.remove('hidden');
+            } else {
+              badgeEl.classList.add('hidden');
+            }
+          }
+          if (!banner || !listEl || !titleEl) return;
+          if (!allAlerts.length) {
+            banner.classList.add('hidden');
+            return;
+          }
+          const redCount = allAlerts.filter((a) => a.severity === 'red').length;
+          titleEl.textContent = redCount > 0
+            ? `התראת צי רכב: ${redCount} חריגות דחופות ו-${allAlerts.length - redCount} מועדים מתקרבים`
+            : `תזכורת צי רכב: ${allAlerts.length} טיפולים / טסטים / ביקורות מתקרבים`;
+          listEl.innerHTML = allAlerts.slice(0, 4).map((a) => `
+            <div class="flex items-center gap-1.5">
+              <span>${a.severity === 'red' ? '🔴' : '🟠'}</span>
+              <span class="font-bold">${escapeToolHtml(a.vehicleName)}:</span>
+              <span>${escapeToolHtml(a.label)} - ${escapeToolHtml(a.detail)}</span>
+            </div>
+          `).join('') + (allAlerts.length > 4 ? `<div class="text-[11px] font-bold opacity-80">+ עוד ${allAlerts.length - 4} התראות בטבלת הטיפולים...</div>` : '');
+          banner.classList.remove('hidden');
+        };
+
+        const exportVehicleIcs = (v) => {
+          const events = [
+            { date: v.nextServiceDate, title: `טיפול תקופתי - ${vehicleDisplayName(v)}` },
+            { date: v.testDate, title: `טסט שנתי - ${vehicleDisplayName(v)}` },
+            { date: v.winterDate, title: `ביקורת חורף - ${vehicleDisplayName(v)}` },
+            { date: v.otherDate, title: `ביקורת רכב - ${vehicleDisplayName(v)}` }
+          ].filter((e) => e.date);
+          if (!events.length) {
+            alert('לא הוזנו תאריכי טיפול, טסט או ביקורת עבור רכב זה.');
+            return;
+          }
+          const blocks = events.map((ev, idx) => {
+            const dt = ev.date.replace(/-/g, '');
+            return [
+              'BEGIN:VEVENT',
+              `UID:idf-fleet-${v.id}-${idx}@idf-katzinrehev.github.io`,
+              `DTSTART;VALUE=DATE:${dt}`,
+              `DTEND;VALUE=DATE:${dt}`,
+              `SUMMARY:${ev.title}`,
+              'BEGIN:VALARM',
+              'TRIGGER:-P14D',
+              'ACTION:DISPLAY',
+              `DESCRIPTION:עוד שבועיים: ${ev.title}`,
+              'END:VALARM',
+              'END:VEVENT'
+            ].join('\r\n');
+          }).join('\r\n');
+          const ics = `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//IDF Vehicle Officer Portal//HE\r\n${blocks}\r\nEND:VCALENDAR`;
+          const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `fleet-${(v.milPlate || v.civPlate || v.id).toString().replace(/\s+/g, '')}.ics`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        };
+
+        const renderFleetVehicles = () => {
+          const box = document.getElementById('fleetVehiclesContainer');
+          const stats = document.getElementById('fleetSummaryStats');
+          if (!box) return;
+          const q = (document.getElementById('fleetSearchInput')?.value || '').trim().toLowerCase();
+
+          document.querySelectorAll('.fleet-filter-btn').forEach((btn) => {
+            const active = btn.dataset.fleetFilter === fleetFilter;
+            btn.className = `fleet-filter-btn px-2.5 py-1.5 rounded-lg transition ${active ? 'bg-teal-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'}`;
+          });
+
+          const enriched = fleetVehicles.map((v) => ({ v, ev: evaluateVehicleAlerts(v) }));
+          const filtered = enriched.filter(({ v, ev }) => {
+            if (fleetFilter === 'military' && !(v.category === 'military' || v.category === 'both' || v.milPlate)) return false;
+            if (fleetFilter === 'civilian' && !(v.category === 'civilian' || v.category === 'both' || v.civPlate)) return false;
+            if (fleetFilter === 'alerts' && ev.alerts.length === 0) return false;
+            if (q) {
+              const hay = `${v.milPlate || ''} ${v.civPlate || ''} ${v.model || ''} ${v.fuelType || ''} ${v.notes || ''}`.toLowerCase();
+              if (!hay.includes(q)) return false;
+            }
+            return true;
+          });
+
+          const totalAlerts = enriched.reduce((sum, x) => sum + x.ev.alerts.length, 0);
+          if (stats) stats.textContent = `${fleetVehicles.length} רכבים בטבלה | ${totalAlerts} התראות פעילות`;
+
+          if (!filtered.length) {
+            box.innerHTML = `<div class="text-center text-xs text-slate-500 dark:text-slate-400 py-8 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">
+              ${fleetVehicles.length ? 'לא נמצאו רכבים התואמים לסינון.' : 'טבלת הטיפולים ריקה כרגע. לחץ על "+ הוסף רכב לטבלה" כדי להזין רכב צבאי או אזרחי ולקבל התראות אוטומטיות.'}
+            </div>`;
+            refreshFleetAlertsBanner();
+            return;
+          }
+
+          const pill = (st) => {
+            if (!st) return '<span class="text-slate-400">לא הוזן</span>';
+            const cls = st.severity === 'red'
+              ? 'bg-rose-100 text-rose-800 dark:bg-rose-900/60 dark:text-rose-200 font-extrabold'
+              : st.severity === 'amber'
+                ? 'bg-amber-100 text-amber-900 dark:bg-amber-900/60 dark:text-amber-200 font-extrabold'
+                : 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300 font-semibold';
+            return `<span class="inline-block px-2 py-0.5 rounded-lg text-[11px] ${cls}">${escapeToolHtml(st.detail)}</span>`;
+          };
+
+          box.innerHTML = filtered.map(({ v, ev }) => {
+            const isRevealed = revealedCodes.has(String(v.id));
+            const borderCls = ev.hasRed
+              ? 'border-rose-300 dark:border-rose-800 bg-rose-50/30 dark:bg-rose-950/20'
+              : ev.hasAmber
+                ? 'border-amber-300 dark:border-amber-800 bg-amber-50/30 dark:bg-amber-950/20'
+                : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/60';
+            const catTag = v.category === 'military'
+              ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-900 dark:bg-emerald-900/60 dark:text-emerald-200">🪖 צבאי (צ׳)</span>'
+              : v.category === 'both'
+                ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-100 text-indigo-900 dark:bg-indigo-900/60 dark:text-indigo-200">🪖🚗 צבאי + אזרחי</span>'
+                : '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-sky-100 text-sky-900 dark:bg-sky-900/60 dark:text-sky-200">🚗 אזרחי / ליסינג</span>';
+
+            return `
+              <div class="rounded-2xl border p-3.5 space-y-3 ${borderCls}">
+                <div class="flex flex-wrap items-start justify-between gap-2">
+                  <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      ${catTag}
+                      ${v.milPlate ? `<span class="px-2 py-0.5 rounded-lg bg-slate-900 text-amber-300 font-mono text-xs font-extrabold">צ׳ ${escapeToolHtml(v.milPlate)}</span>` : ''}
+                      ${v.civPlate ? `<span class="px-2 py-0.5 rounded-lg bg-amber-300 text-slate-950 font-mono text-xs font-extrabold">${escapeToolHtml(v.civPlate)}</span>` : ''}
+                      <span class="text-sm font-extrabold text-slate-900 dark:text-white">${escapeToolHtml(v.model || '')}</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold text-slate-600 dark:text-slate-300">
+                      <span>⛽ ${escapeToolHtml(v.fuelType || 'לא צוין')}</span>
+                      <span>•</span>
+                      <span class="${v.adblue === 'כן' ? 'text-sky-700 dark:text-sky-300 font-extrabold' : ''}">💧 אוריאה: ${escapeToolHtml(v.adblue || 'לא')}</span>
+                      <span>•</span>
+                      <span>🛣️ ק״מ נוכחי: <strong class="font-mono">${v.currentKm !== '' && v.currentKm != null ? Number(v.currentKm).toLocaleString() : 'לא הוזן'}</strong></span>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" data-fv-km="${v.id}" class="px-2.5 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-700 text-white text-[11px] font-bold transition">+ עדכן ק״מ</button>
+                    <button type="button" data-fv-ics="${v.id}" class="px-2.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold transition">📅 ליומן</button>
+                    <button type="button" data-fv-edit="${v.id}" class="px-2.5 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-white text-[11px] font-bold transition">✏️ ערוך</button>
+                    <button type="button" data-fv-del="${v.id}" class="px-2 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 text-[11px] font-bold transition">🗑️</button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                  <div class="bg-white/80 dark:bg-slate-900/70 rounded-xl p-2 border border-slate-200/70 dark:border-slate-700/60">
+                    <div class="text-[10px] font-bold text-slate-400 mb-0.5">טיפול הבא (ק״מ)</div>
+                    ${pill(ev.serviceKmStatus)}
+                  </div>
+                  <div class="bg-white/80 dark:bg-slate-900/70 rounded-xl p-2 border border-slate-200/70 dark:border-slate-700/60">
+                    <div class="text-[10px] font-bold text-slate-400 mb-0.5">טיפול הבא (זמן)</div>
+                    ${pill(ev.serviceDateStatus)}
+                  </div>
+                  <div class="bg-white/80 dark:bg-slate-900/70 rounded-xl p-2 border border-slate-200/70 dark:border-slate-700/60">
+                    <div class="text-[10px] font-bold text-slate-400 mb-0.5">טסט שנתי</div>
+                    ${pill(ev.testStatus)}
+                  </div>
+                  <div class="bg-white/80 dark:bg-slate-900/70 rounded-xl p-2 border border-slate-200/70 dark:border-slate-700/60">
+                    <div class="text-[10px] font-bold text-slate-400 mb-0.5">ביקורת חורף</div>
+                    ${pill(ev.winterStatus)}
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-200/70 dark:border-slate-700/60 text-xs">
+                  <div class="flex flex-wrap items-center gap-3">
+                    <span>🔐 קוד הנעה: <strong class="font-mono">${v.startCode ? (isRevealed ? escapeToolHtml(v.startCode) : '••••') : 'לא הוזן'}</strong></span>
+                    ${v.startCode ? `<button type="button" data-fv-reveal="${v.id}" class="text-[11px] font-bold text-teal-700 dark:text-teal-300 underline">${isRevealed ? 'הסתר קוד' : '👁️ הצג קוד'}</button>` : ''}
+                  </div>
+                  ${v.notes ? `<div class="text-[11px] text-slate-500 dark:text-slate-400">📝 ${escapeToolHtml(v.notes)}</div>` : ''}
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          box.querySelectorAll('[data-fv-reveal]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const id = btn.dataset.fvReveal;
+              if (revealedCodes.has(id)) revealedCodes.delete(id); else revealedCodes.add(id);
+              renderFleetVehicles();
+            });
+          });
+          box.querySelectorAll('[data-fv-km]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const v = fleetVehicles.find((x) => String(x.id) === btn.dataset.fvKm);
+              if (!v) return;
+              const val = prompt(`עדכון קילומטראז׳ נוכחי עבור ${vehicleDisplayName(v)}:`, v.currentKm || '');
+              if (val === null) return;
+              const cleaned = val.replace(/[^\d]/g, '');
+              if (cleaned !== '') {
+                v.currentKm = Number(cleaned);
+                saveFleet();
+                renderFleetVehicles();
+              }
+            });
+          });
+          box.querySelectorAll('[data-fv-ics]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const v = fleetVehicles.find((x) => String(x.id) === btn.dataset.fvIcs);
+              if (v) exportVehicleIcs(v);
+            });
+          });
+          box.querySelectorAll('[data-fv-edit]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const v = fleetVehicles.find((x) => String(x.id) === btn.dataset.fvEdit);
+              if (!v) return;
+              document.getElementById('fvEditId').value = v.id;
+              document.getElementById('fvCategory').value = v.category || 'military';
+              document.getElementById('fvMilPlate').value = v.milPlate || '';
+              document.getElementById('fvCivPlate').value = v.civPlate || '';
+              document.getElementById('fvModel').value = v.model || '';
+              document.getElementById('fvFuelType').value = v.fuelType || 'בנזין 95';
+              document.getElementById('fvAdblue').value = v.adblue || 'לא';
+              document.getElementById('fvStartCode').value = v.startCode || '';
+              document.getElementById('fvCurrentKm').value = v.currentKm ?? '';
+              document.getElementById('fvNextServiceKm').value = v.nextServiceKm ?? '';
+              document.getElementById('fvNextServiceDate').value = v.nextServiceDate || '';
+              document.getElementById('fvTestDate').value = v.testDate || '';
+              document.getElementById('fvWinterDate').value = v.winterDate || '';
+              document.getElementById('fvOtherDate').value = v.otherDate || '';
+              document.getElementById('fvNotes').value = v.notes || '';
+              document.getElementById('fleetFormTitle').textContent = `עריכת פרטי רכב: ${vehicleDisplayName(v)}`;
+              document.getElementById('fleetVehicleForm').classList.remove('hidden');
+            });
+          });
+          box.querySelectorAll('[data-fv-del]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const v = fleetVehicles.find((x) => String(x.id) === btn.dataset.fvDel);
+              if (!v) return;
+              if (!confirm(`למחוק את ${vehicleDisplayName(v)} מטבלת הטיפולים?`)) return;
+              fleetVehicles = fleetVehicles.filter((x) => String(x.id) !== btn.dataset.fvDel);
+              saveFleet();
+              renderFleetVehicles();
+            });
+          });
+          refreshFleetAlertsBanner();
+        };
+
+        const resetFleetForm = () => {
+          document.getElementById('fleetVehicleForm')?.reset();
+          const eid = document.getElementById('fvEditId');
+          if (eid) eid.value = '';
+          const ft = document.getElementById('fleetFormTitle');
+          if (ft) ft.textContent = 'הוספת רכב חדש לטבלת הטיפולים';
+        };
+
+        document.getElementById('btnToggleFleetForm')?.addEventListener('click', () => {
+          const form = document.getElementById('fleetVehicleForm');
+          if (!form) return;
+          if (form.classList.contains('hidden')) {
+            resetFleetForm();
+            form.classList.remove('hidden');
+          } else {
+            form.classList.add('hidden');
+          }
+        });
+        document.getElementById('btnCancelFleetForm')?.addEventListener('click', () => {
+          document.getElementById('fleetVehicleForm')?.classList.add('hidden');
+          resetFleetForm();
+        });
+
+        document.getElementById('fleetVehicleForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const milPlate = (document.getElementById('fvMilPlate')?.value || '').trim();
+          const civPlate = (document.getElementById('fvCivPlate')?.value || '').trim();
+          const model = (document.getElementById('fvModel')?.value || '').trim();
+          if (!milPlate && !civPlate && !model) {
+            alert('נא להזין לפחות מספר רכב צבאי, מספר רכב אזרחי או דגם.');
+            return;
+          }
+          const editId = document.getElementById('fvEditId')?.value || '';
+          const payload = {
+            id: editId ? Number(editId) : Date.now(),
+            category: document.getElementById('fvCategory')?.value || 'military',
+            milPlate,
+            civPlate,
+            model,
+            fuelType: document.getElementById('fvFuelType')?.value || 'בנזין 95',
+            adblue: document.getElementById('fvAdblue')?.value || 'לא',
+            startCode: (document.getElementById('fvStartCode')?.value || '').trim(),
+            currentKm: (document.getElementById('fvCurrentKm')?.value || '').trim(),
+            nextServiceKm: (document.getElementById('fvNextServiceKm')?.value || '').trim(),
+            nextServiceDate: document.getElementById('fvNextServiceDate')?.value || '',
+            testDate: document.getElementById('fvTestDate')?.value || '',
+            winterDate: document.getElementById('fvWinterDate')?.value || '',
+            otherDate: document.getElementById('fvOtherDate')?.value || '',
+            notes: (document.getElementById('fvNotes')?.value || '').trim()
+          };
+          if (editId) {
+            fleetVehicles = fleetVehicles.map((x) => String(x.id) === String(editId) ? payload : x);
+          } else {
+            fleetVehicles.unshift(payload);
+          }
+          saveFleet();
+          document.getElementById('fleetVehicleForm').classList.add('hidden');
+          resetFleetForm();
+          renderFleetVehicles();
+        });
+
+        document.getElementById('fleetSearchInput')?.addEventListener('input', renderFleetVehicles);
+        document.querySelectorAll('.fleet-filter-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            fleetFilter = btn.dataset.fleetFilter || 'all';
+            renderFleetVehicles();
+          });
+        });
+
+        document.getElementById('btnExportFleetCsv')?.addEventListener('click', () => {
+          if (!fleetVehicles.length) { alert('אין רכבים לייצוא.'); return; }
+          const headers = ['קטגוריה', 'מספר רכב צבאי (צ׳)', 'מספר רכב אזרחי', 'דגם', 'סוג דלק', 'אוריאה', 'ק״מ נוכחי', 'טיפול הבא (ק״מ)', 'טיפול הבא (תאריך)', 'טסט הבא', 'ביקורת חורף', 'ביקורת נוספת', 'קוד הנעה', 'הערות'];
+          const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+          const rows = fleetVehicles.map((v) => [
+            v.category === 'military' ? 'צבאי' : v.category === 'both' ? 'צבאי + אזרחי' : 'אזרחי',
+            v.milPlate, v.civPlate, v.model, v.fuelType, v.adblue,
+            v.currentKm, v.nextServiceKm, v.nextServiceDate, v.testDate, v.winterDate, v.otherDate,
+            v.startCode, v.notes
+          ].map(esc).join(','));
+          const csv = '\uFEFF' + [headers.map(esc).join(','), ...rows].join('\r\n');
+          const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `fleet-maintenance-${new Date().toISOString().slice(0, 10)}.csv`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
+
+        document.getElementById('btnBackupFleetJson')?.addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(fleetVehicles, null, 2)], { type: 'application/json;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `fleet-backup-${new Date().toISOString().slice(0, 10)}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
+
+        document.getElementById('inputRestoreFleetJson')?.addEventListener('change', async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          try {
+            const parsed = JSON.parse(await file.text());
+            if (!Array.isArray(parsed)) throw new Error('invalid');
+            fleetVehicles = parsed;
+            saveFleet();
+            renderFleetVehicles();
+            alert(`שוחזרו בהצלחה ${parsed.length} רכבים מקובץ הגיבוי.`);
+          } catch (_) {
+            alert('קובץ הגיבוי אינו תקין.');
+          }
+          e.target.value = '';
+        });
+
+        bindModal('fleetMaintenanceModal', ['btnOpenFleetTool', 'btnOpenFleetFromBanner'], 'btnCloseFleetModal', renderFleetVehicles);
+        refreshFleetAlertsBanner();
       })();
     });
   </script>
