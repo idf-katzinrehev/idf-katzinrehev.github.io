@@ -302,6 +302,8 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
+        <!-- Instant-Action Search Dropdown -->
+        <div id="instantSearchDropdown" class="hidden absolute top-full inset-x-0 mt-1.5 z-50 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl overflow-hidden divide-y divide-slate-100 dark:divide-slate-800 max-h-80 overflow-y-auto"></div>
       </div>
     </div>
   </header>
@@ -309,28 +311,23 @@
   <!-- Main Content -->
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-4 space-y-4">
 
-    <!-- Emergency Quick Strip -->
-    <section class="bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 rounded-2xl p-3 sm:p-4 shadow-sm">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-        <div class="flex items-center gap-2.5">
-          <span class="w-8 h-8 rounded-lg bg-red-600 text-white flex items-center justify-center shrink-0 animate-pulse">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-            </svg>
-          </span>
-          <div>
-            <h2 class="text-base sm:text-lg font-black text-red-900 dark:text-red-200">נוהל חירום מהיר בשטח ("שבור את הזכוכית")</h2>
-            <p class="text-xs sm:text-sm font-medium text-red-800 dark:text-red-200 mt-0.5">באירוע תאונה עם נפגעים: מד״א 101 | משטרה 100 | מוקד מצ״ח / מוקד גרירות וליסינג</p>
+    <!-- Compact Emergency Quick Strip -->
+    <section class="bg-red-50/90 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 rounded-2xl px-3 py-2.5 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-7 h-7 rounded-lg bg-red-600 text-white flex items-center justify-center shrink-0 animate-pulse text-sm">🚨</span>
+          <div class="min-w-0">
+            <h2 class="text-xs sm:text-sm font-black text-red-900 dark:text-red-200 leading-tight">חירום בשטח: מד״א 101 · משטרה 100 · מצ״ח וגרירה</h2>
           </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto shrink-0">
-          <button id="btnOpenEmergencyWizard" type="button" class="text-xs font-extrabold bg-gradient-to-l from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white px-3.5 py-2 rounded-xl transition shadow-md active:scale-95">
+        <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+          <button id="btnOpenEmergencyWizard" type="button" class="text-xs font-extrabold bg-gradient-to-l from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white px-3 py-1.5 rounded-xl transition shadow-sm active:scale-95">
             ⚡ אשף חירום (2 קליקים)
           </button>
-          <button id="btnEmergencyAccidentChecklist" type="button" class="text-xs font-bold bg-white dark:bg-red-950 hover:bg-red-100 dark:hover:bg-red-900 text-red-700 dark:text-red-200 border border-red-300 dark:border-red-700 px-3 py-2 rounded-xl transition shadow-sm">
+          <button id="btnEmergencyAccidentChecklist" type="button" class="text-[11px] font-bold bg-white dark:bg-red-950 hover:bg-red-100 dark:hover:bg-red-900 text-red-700 dark:text-red-200 border border-red-300 dark:border-red-700 px-2.5 py-1.5 rounded-xl transition">
             🚨 צ׳ק-ליסט תאונה
           </button>
-          <button id="btnFilterEmergency" type="button" class="text-xs font-bold bg-red-100 dark:bg-red-900/60 hover:bg-red-200 dark:hover:bg-red-800 text-red-800 dark:text-red-100 px-3 py-2 rounded-xl transition">
+          <button id="btnFilterEmergency" type="button" class="text-[11px] font-bold bg-red-100 dark:bg-red-900/60 hover:bg-red-200 dark:hover:bg-red-800 text-red-800 dark:text-red-100 px-2.5 py-1.5 rounded-xl transition">
             הצג כלי חירום ותאונות בלבד
           </button>
         </div>
@@ -400,16 +397,36 @@
         <div id="liveHotlinesPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
       </div>
 
-      <!-- Interactive Smart Field Tools Strip -->
+      <!-- My Favorites Quick Access (Horizontal Strip on Mobile, Grid on Desktop) -->
+      <div id="homeFavoritesSection" class="hidden mb-4 bg-amber-50/80 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 rounded-2xl p-3 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-1.5">
+            <span class="text-amber-500 text-base">★</span>
+            <h2 class="text-sm font-extrabold text-slate-900 dark:text-white">המועדפים שלי</h2>
+          </div>
+          <span class="text-[11px] font-semibold text-amber-700 dark:text-amber-300">גישה מהירה לכלים שסימנת</span>
+        </div>
+        <div id="homeFavoritesGrid" class="flex overflow-x-auto no-scrollbar gap-2 pb-1 sm:grid sm:grid-cols-2 lg:grid-cols-3 [&>*]:shrink-0 [&>*]:w-64 sm:[&>*]:w-auto"></div>
+      </div>
+
+      <!-- Main 11 Categories Grid (Front and Center) -->
+      <div id="mainCategoriesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 mb-5">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Interactive Smart Field Tools Strip (Top 4 Visible + Collapsible Drawer for 4 More) -->
       <div id="smartFieldToolsStrip" class="mb-4 bg-gradient-to-l from-slate-900 via-idf-900 to-slate-900 dark:from-slate-900/90 dark:via-idf-950/90 dark:to-slate-900/90 border border-sky-400/25 rounded-2xl p-3 sm:p-3.5 shadow-lg">
         <div class="flex items-center justify-between gap-2 mb-2.5">
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
             <h3 class="text-sm sm:text-base font-black text-white tracking-tight">כלים חכמים אינטראקטיביים לשטח</h3>
           </div>
-          <span class="text-[11px] font-semibold text-cyan-300/90">8 כלים מהירים</span>
+          <button id="btnToggleMoreTools" type="button" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-cyan-300 border border-cyan-400/30 transition active:scale-95">
+            עוד 4 כלים +
+          </button>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <!-- Primary 4 Always Visible -->
           <button id="btnOpenVehicleLookupTool" type="button" class="group text-right bg-white/10 hover:bg-white/15 border border-white/15 hover:border-cyan-400/60 rounded-xl p-2 sm:p-2.5 transition flex items-center gap-2 sm:gap-2.5 active:scale-[0.98]">
             <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-cyan-500/20 border border-cyan-400/30 text-cyan-300 flex items-center justify-center text-base sm:text-lg shrink-0 group-hover:scale-105 transition">🚗</span>
             <div class="min-w-0">
@@ -422,34 +439,6 @@
             <div class="min-w-0">
               <div class="text-xs sm:text-[13.5px] font-extrabold text-white leading-snug line-clamp-2">צ׳ק-ליסט תאונה ודיווח</div>
               <div class="text-[11px] sm:text-xs text-slate-300 truncate mt-0.5 hidden sm:block">איסוף פרטים + שליחה לוואטסאפ</div>
-            </div>
-          </button>
-          <button id="btnOpenNewDriverTool" type="button" class="group text-right bg-white/10 hover:bg-white/15 border border-white/15 hover:border-amber-400/60 rounded-xl p-2 sm:p-2.5 transition flex items-center gap-2 sm:gap-2.5 active:scale-[0.98]">
-            <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-amber-500/20 border border-amber-400/30 text-amber-300 flex items-center justify-center text-base sm:text-lg shrink-0 group-hover:scale-105 transition">🎓</span>
-            <div class="min-w-0">
-              <div class="text-xs sm:text-[13.5px] font-extrabold text-white leading-snug line-clamp-2">מחשבון נהג חדש ונקודות</div>
-              <div class="text-[11px] sm:text-xs text-slate-300 truncate mt-0.5 hidden sm:block">ליווי, ריענון נהיגה וספי פסילה</div>
-            </div>
-          </button>
-          <button id="btnOpenWarningLightsTool" type="button" class="group text-right bg-white/10 hover:bg-white/15 border border-white/15 hover:border-orange-400/60 rounded-xl p-2 sm:p-2.5 transition flex items-center gap-2 sm:gap-2.5 active:scale-[0.98]">
-            <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-orange-500/20 border border-orange-400/30 text-orange-300 flex items-center justify-center text-base sm:text-lg shrink-0 group-hover:scale-105 transition">⚠️</span>
-            <div class="min-w-0">
-              <div class="text-xs sm:text-[13.5px] font-extrabold text-white leading-snug line-clamp-2">מדריך נורות אזהרה</div>
-              <div class="text-[11px] sm:text-xs text-slate-300 truncate mt-0.5 hidden sm:block">זיהוי נורות בלוח השעונים</div>
-            </div>
-          </button>
-          <button id="btnOpenHandoverTool" type="button" class="group text-right bg-white/10 hover:bg-white/15 border border-white/15 hover:border-emerald-400/60 rounded-xl p-2 sm:p-2.5 transition flex items-center gap-2 sm:gap-2.5 active:scale-[0.98]">
-            <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 flex items-center justify-center text-base sm:text-lg shrink-0 group-hover:scale-105 transition">📋</span>
-            <div class="min-w-0">
-              <div class="text-xs sm:text-[13.5px] font-extrabold text-white leading-snug line-clamp-2">מסירה והחזרת רכב</div>
-              <div class="text-[11px] sm:text-xs text-slate-300 truncate mt-0.5 hidden sm:block">ביקורת רכב וסיכום לוואטסאפ</div>
-            </div>
-          </button>
-          <button id="btnOpenRoadsideTool" type="button" class="group text-right bg-white/10 hover:bg-white/15 border border-white/15 hover:border-red-400/60 rounded-xl p-2 sm:p-2.5 transition flex items-center gap-2 sm:gap-2.5 active:scale-[0.98]">
-            <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-red-500/20 border border-red-400/30 text-red-300 flex items-center justify-center text-base sm:text-lg shrink-0 group-hover:scale-105 transition">🛠️</span>
-            <div class="min-w-0">
-              <div class="text-xs sm:text-[13.5px] font-extrabold text-white leading-snug line-clamp-2">מדריך תקלות דרך (אופליין)</div>
-              <div class="text-[11px] sm:text-xs text-slate-300 truncate mt-0.5 hidden sm:block">פנצ׳ר, כבלים, התחממות, תדלוק</div>
             </div>
           </button>
           <button id="btnOpenDriveRestTool" type="button" class="group text-right bg-white/10 hover:bg-white/15 border border-white/15 hover:border-indigo-400/60 rounded-xl p-2 sm:p-2.5 transition flex items-center gap-2 sm:gap-2.5 active:scale-[0.98]">
@@ -467,23 +456,66 @@
               <div class="text-[11px] sm:text-xs text-slate-300 truncate mt-0.5 hidden sm:block">צ׳/אזרחי, ק״מ, דלק ואוריאה</div>
             </div>
           </button>
-        </div>
-      </div>
-
-      <!-- My Favorites Quick Access (Home) -->
-      <div id="homeFavoritesSection" class="hidden mb-5 bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 rounded-2xl p-3.5 shadow-sm">
-        <div class="flex items-center justify-between gap-2 mb-2.5">
-          <div class="flex items-center gap-1.5">
-            <span class="text-amber-500 text-base">★</span>
-            <h2 class="text-sm font-extrabold text-slate-900 dark:text-white">המועדפים שלי</h2>
           </div>
-          <span class="text-[11px] font-semibold text-amber-700 dark:text-amber-300">גישה מהירה לכלים שסימנת בכוכב</span>
+        <div class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button id="btnOpenDriverTools" type="button" class="w-full group text-right bg-gradient-to-l from-amber-500/20 via-amber-400/15 to-cyan-500/15 hover:from-amber-500/30 hover:to-cyan-500/25 border border-amber-300/40 hover:border-amber-300/70 rounded-xl px-3 py-2.5 transition flex items-center justify-between gap-2.5 active:scale-[0.99]">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-amber-400/25 border border-amber-300/40 text-amber-200 flex items-center justify-center text-base sm:text-lg shrink-0 group-hover:scale-105 transition">🧰</span>
+            <div class="min-w-0">
+              <div class="text-xs sm:text-[13.5px] font-black text-white leading-snug flex items-center gap-1.5 flex-wrap">
+                <span>טבלת כלי נהג ומק״טים (SAP / מצל״ח)</span>
+                <span class="px-1.5 py-0.5 rounded-md bg-amber-400/25 text-amber-200 text-[10px] font-extrabold">78 מק״טים</span>
+              </div>
+              <div class="text-[11px] sm:text-xs text-slate-200/90 truncate mt-0.5">חיפוש לפי דגם רכב או מק״ט, העתקה בקליק ושיתוף לוואטסאפ</div>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-[11px] font-black shrink-0 group-hover:bg-amber-300 transition">פתח טבלה</span>
+        </button>
+          <button id="btnOpenVehicleDims" type="button" class="w-full group text-right bg-gradient-to-l from-indigo-500/25 via-indigo-400/15 to-sky-500/15 hover:from-indigo-500/35 hover:to-sky-500/25 border border-indigo-300/40 hover:border-indigo-300/70 rounded-xl px-3 py-2.5 transition flex items-center justify-between gap-2.5 active:scale-[0.99]">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-indigo-400/25 border border-indigo-300/40 text-indigo-200 flex items-center justify-center text-base sm:text-lg shrink-0 group-hover:scale-105 transition">🚛</span>
+              <div class="min-w-0">
+                <div class="text-xs sm:text-[13.5px] font-black text-white leading-snug flex items-center gap-1.5 flex-wrap">
+                  <span>טבלת מידות כלי רכב</span>
+                  <span class="px-1.5 py-0.5 rounded-md bg-indigo-400/30 text-indigo-100 text-[10px] font-extrabold">20 דגמים</span>
+                </div>
+                <div class="text-[11px] sm:text-xs text-slate-200/90 truncate mt-0.5">משקל העמסה, גובה, רוחב ואורך ארגז</div>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-400 text-slate-950 text-[11px] font-black shrink-0 group-hover:bg-indigo-300 transition">פתח טבלה</span>
+          </button>
         </div>
-        <div id="homeFavoritesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
-      </div>
-
-      <div id="mainCategoriesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
-        <!-- Rendered by JS -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2 empty:hidden">
+          <!-- Secondary 4 Collapsible -->
+          <button id="btnOpenNewDriverTool" type="button" data-extra-tool="1" class="hidden group text-right bg-white/10 hover:bg-white/15 border border-white/15 hover:border-amber-400/60 rounded-xl p-2 sm:p-2.5 transition flex items-center gap-2 sm:gap-2.5 active:scale-[0.98]">
+            <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-amber-500/20 border border-amber-400/30 text-amber-300 flex items-center justify-center text-base sm:text-lg shrink-0 group-hover:scale-105 transition">🎓</span>
+            <div class="min-w-0">
+              <div class="text-xs sm:text-[13.5px] font-extrabold text-white leading-snug line-clamp-2">מחשבון נהג חדש ונקודות</div>
+              <div class="text-[11px] sm:text-xs text-slate-300 truncate mt-0.5 hidden sm:block">ליווי, ריענון נהיגה וספי פסילה</div>
+            </div>
+          </button>
+          <button id="btnOpenWarningLightsTool" type="button" data-extra-tool="1" class="hidden group text-right bg-white/10 hover:bg-white/15 border border-white/15 hover:border-orange-400/60 rounded-xl p-2 sm:p-2.5 transition flex items-center gap-2 sm:gap-2.5 active:scale-[0.98]">
+            <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-orange-500/20 border border-orange-400/30 text-orange-300 flex items-center justify-center text-base sm:text-lg shrink-0 group-hover:scale-105 transition">⚠️</span>
+            <div class="min-w-0">
+              <div class="text-xs sm:text-[13.5px] font-extrabold text-white leading-snug line-clamp-2">מדריך נורות אזהרה</div>
+              <div class="text-[11px] sm:text-xs text-slate-300 truncate mt-0.5 hidden sm:block">זיהוי נורות בלוח השעונים</div>
+            </div>
+          </button>
+          <button id="btnOpenHandoverTool" type="button" data-extra-tool="1" class="hidden group text-right bg-white/10 hover:bg-white/15 border border-white/15 hover:border-emerald-400/60 rounded-xl p-2 sm:p-2.5 transition flex items-center gap-2 sm:gap-2.5 active:scale-[0.98]">
+            <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 flex items-center justify-center text-base sm:text-lg shrink-0 group-hover:scale-105 transition">📋</span>
+            <div class="min-w-0">
+              <div class="text-xs sm:text-[13.5px] font-extrabold text-white leading-snug line-clamp-2">מסירה והחזרת רכב</div>
+              <div class="text-[11px] sm:text-xs text-slate-300 truncate mt-0.5 hidden sm:block">ביקורת רכב וסיכום לוואטסאפ</div>
+            </div>
+          </button>
+          <button id="btnOpenRoadsideTool" type="button" data-extra-tool="1" class="hidden group text-right bg-white/10 hover:bg-white/15 border border-white/15 hover:border-red-400/60 rounded-xl p-2 sm:p-2.5 transition flex items-center gap-2 sm:gap-2.5 active:scale-[0.98]">
+            <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-red-500/20 border border-red-400/30 text-red-300 flex items-center justify-center text-base sm:text-lg shrink-0 group-hover:scale-105 transition">🛠️</span>
+            <div class="min-w-0">
+              <div class="text-xs sm:text-[13.5px] font-extrabold text-white leading-snug line-clamp-2">מדריך תקלות דרך (אופליין)</div>
+              <div class="text-[11px] sm:text-xs text-slate-300 truncate mt-0.5 hidden sm:block">פנצ׳ר, כבלים, התחממות, תדלוק</div>
+            </div>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -567,10 +599,15 @@
 
   </main>
 
-  <footer class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-24 sm:pb-10 mt-6 border-t border-slate-200/80 dark:border-slate-800/80 text-center">
-    <p class="text-xs font-medium text-slate-500 dark:text-slate-400">
-      © כל הזכויות שמורות לדוד כץ
-    </p>
+  <footer class="max-w-5xl w-full mx-auto px-4 sm:px-6 pt-6 pb-28 sm:pb-10 mt-6">
+    <div class="rounded-2xl bg-gradient-to-l from-idf-900 via-idf-800 to-slate-900 dark:from-slate-900 dark:via-idf-950 dark:to-slate-900 border border-yellow-400/35 px-5 py-4 text-center shadow-md">
+      <p class="text-base sm:text-lg font-extrabold text-white tracking-tight">
+        © כל הזכויות שמורות ל<span class="text-yellow-300">דוד כץ</span>
+      </p>
+      <p class="text-xs sm:text-sm font-medium text-slate-300 mt-1">
+        פורטל קצין רכב · מנהל הנהיגה · מידע בלמ״ס בלבד
+      </p>
+    </div>
   </footer>
 
   <!-- Vehicle Lookup Modal (data.gov.il) -->
@@ -918,6 +955,9 @@
             <button id="btnToggleFleetForm" type="button" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-xs transition shadow-sm">
               + הוסף רכב לטבלה
             </button>
+            <button id="btnShareFleetWhatsapp" type="button" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs transition shadow-sm">
+              💬 דוח סטטוס צי לוואטסאפ
+            </button>
             <button id="btnExportFleetCsv" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition">
               📊 ייצוא לאקסל (CSV)
             </button>
@@ -1165,6 +1205,11 @@
         </div>
         <button id="btnCloseEmergencyWizard" type="button" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition">✕</button>
       </div>
+      <div class="px-4 sm:px-5 pt-3 pb-0 shrink-0">
+        <button id="btnWizShareGps" type="button" class="w-full py-2.5 px-3.5 rounded-xl bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/50 dark:hover:bg-sky-900/60 border border-sky-200 dark:border-sky-800 text-sky-800 dark:text-sky-200 text-xs font-extrabold flex items-center justify-center gap-2 transition active:scale-[0.99]">
+          <span>📍 שלח מיקום GPS נוכחי לוואטסאפ (קישור Waze + Maps)</span>
+        </button>
+      </div>
       <div id="emergencyWizardBody" class="p-4 sm:p-5 overflow-y-auto space-y-4">
         <!-- Rendered dynamically by JS -->
       </div>
@@ -1206,6 +1251,149 @@
       <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
     </svg>
   </button>
+
+  <!-- Built-in Vehicle Dimensions Table Modal (20 Models) -->
+  <div id="vehicleDimensionsModal" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4">
+    <div class="bg-white dark:bg-slate-900 w-full sm:max-w-4xl max-h-[90vh] rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden">
+      <!-- Header -->
+      <div class="bg-gradient-to-l from-indigo-950 via-idf-900 to-indigo-800 text-white px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-2xl bg-indigo-400/20 border border-indigo-300/40 flex items-center justify-center text-xl shrink-0">🚛</div>
+          <div class="min-w-0">
+            <h3 class="text-sm sm:text-base font-black truncate">טבלת מידות ומשקלי העמסה (20 דגמים)</h3>
+            <p class="text-[11px] sm:text-xs text-indigo-100 truncate">סינון לפי דגם או משקל העמסה, העתקה מהירה ושיתוף לוואטסאפ</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <a href="https://docs.google.com/spreadsheets/d/1eRJrDZKOG_3oxZGjKxcgKF-_wwwEfewvWiE9j1Zmz7s/edit" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition">📊 פתח ב-Drive</a>
+          <button id="btnCloseVehicleDims" type="button" title="סגירה" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search & Weight Filter Bar -->
+      <div class="p-3 sm:p-4 bg-slate-50 dark:bg-slate-950/70 border-b border-slate-200 dark:border-slate-800 space-y-2.5 shrink-0">
+        <div class="flex flex-col sm:flex-row gap-2">
+          <div class="relative flex-1">
+            <input
+              id="vehicleDimsSearchInput"
+              type="text"
+              autocomplete="off"
+              placeholder="חפש דגם רכב... (למשל: סילברדו, סוואנה, דימקס, מאן, DAF, היילקס)"
+              class="w-full h-10 pr-3.5 pl-9 rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder:text-slate-400 text-xs sm:text-sm font-medium border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm pointer-events-none">🔍</span>
+          </div>
+          <div id="vehicleDimsWeightTabs" class="flex items-center gap-1.5 overflow-x-auto pb-0.5 shrink-0">
+            <button type="button" data-vd-weight="all" class="vd-w-pill px-3 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap bg-indigo-600 text-white transition">הכל (20)</button>
+            <button type="button" data-vd-weight="lt1000" class="vd-w-pill px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">עד 1 טון</button>
+            <button type="button" data-vd-weight="1000to2000" class="vd-w-pill px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">1–2 טון</button>
+            <button type="button" data-vd-weight="gt2000" class="vd-w-pill px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">מעל 2 טון</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table Body -->
+      <div class="flex-1 overflow-auto bg-white dark:bg-slate-900">
+        <table class="w-full text-right border-collapse text-xs sm:text-sm">
+          <thead class="sticky top-0 z-10 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-700">
+            <tr>
+              <th class="py-2.5 px-3 font-extrabold">סוג רכב</th>
+              <th class="py-2.5 px-2.5 font-extrabold whitespace-nowrap">משקל העמסה</th>
+              <th class="py-2.5 px-2.5 font-extrabold">גובה ארגז</th>
+              <th class="py-2.5 px-2.5 font-extrabold whitespace-nowrap">רוחב</th>
+              <th class="py-2.5 px-2.5 font-extrabold whitespace-nowrap">אורך</th>
+              <th class="py-2.5 px-2.5 font-extrabold whitespace-nowrap">פעולות</th>
+            </tr>
+          </thead>
+          <tbody id="vehicleDimsTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+        </table>
+      </div>
+
+      <!-- Footer -->
+      <div class="px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400 shrink-0">
+        <span id="vehicleDimsCountLabel" class="font-bold">מציג 20 דגמים</span>
+        <span>כל המידות במטרים (למעט היכן שצוין אחרת) · בלמ״ס</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Driver Tools & Part Numbers (מק״טים) Modal -->
+  <div id="driverToolsModal" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4">
+    <div class="bg-white dark:bg-slate-900 w-full sm:max-w-3xl max-h-[90vh] rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden">
+      <!-- Header -->
+      <div class="bg-gradient-to-l from-slate-900 via-idf-900 to-idf-800 text-white px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-2xl bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-xl shrink-0">🧰</div>
+          <div class="min-w-0">
+            <h3 class="text-sm sm:text-base font-black truncate">טבלת כלי נהג ומק״טים (בלמ״ס)</h3>
+            <p class="text-[11px] sm:text-xs text-blue-100 truncate">העתקת מק״ט בקליק לדרישה ב-SAP / מצל״ח ושיתוף מהיר לוואטסאפ</p>
+          </div>
+        </div>
+        <button id="btnCloseDriverTools" type="button" title="סגירה" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Search & Filter Toolbar -->
+      <div class="p-3 sm:p-4 bg-slate-50 dark:bg-slate-950/70 border-b border-slate-200 dark:border-slate-800 space-y-2.5 shrink-0">
+        <div class="flex flex-col sm:flex-row gap-2">
+          <div class="relative flex-1">
+            <input
+              id="driverToolsSearchInput"
+              type="text"
+              autocomplete="off"
+              placeholder="חפש כלי, דגם רכב או מק״ט... (למשל: פורד 350, האמר, טכוגרף, 280940291)"
+              class="w-full h-10 pr-3.5 pl-9 rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder:text-slate-400 text-xs sm:text-sm font-medium border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-idf-500"
+            />
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm pointer-events-none">🔍</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="btnShareDriverToolsWa" type="button" class="h-10 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition flex items-center gap-1.5 active:scale-95">
+              <span>💬</span>
+              <span>שתף לוואטסאפ</span>
+            </button>
+            <button id="btnToggleAddDriverTool" type="button" class="h-10 px-3 rounded-xl bg-idf-700 hover:bg-idf-600 dark:bg-amber-400 dark:hover:bg-amber-300 text-white dark:text-slate-950 text-xs font-extrabold transition flex items-center gap-1 active:scale-95">
+              <span>➕</span>
+              <span>הוסף מק״ט</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Pills -->
+        <div id="driverToolsCategoryTabs" class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+          <button type="button" data-dt-cat="all" class="dt-cat-pill px-3 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap bg-idf-700 text-white transition">הכל</button>
+          <button type="button" data-dt-cat="safety" class="dt-cat-pill px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">🛡️ בטיחות וחובה</button>
+          <button type="button" data-dt-cat="recovery" class="dt-cat-pill px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">⛓️ חילוץ וגרירה</button>
+          <button type="button" data-dt-cat="jacks" class="dt-cat-pill px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">🔧 מגבים ומפתחות</button>
+          <button type="button" data-dt-cat="tools" class="dt-cat-pill px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">📟 טכוגרף וכלים</button>
+          <button type="button" data-dt-cat="field" class="dt-cat-pill px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">🏕️ שטח וניקיון</button>
+        </div>
+
+        <!-- Collapsible Add Custom Part Form -->
+        <form id="driverToolAddForm" class="hidden p-3 rounded-2xl bg-white dark:bg-slate-900 border border-idf-200 dark:border-slate-700 grid grid-cols-1 sm:grid-cols-12 gap-2">
+          <input id="dtNewName" type="text" required placeholder="שם הפריט (למשל: מפתח גלגלים)" class="sm:col-span-4 h-9 px-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-900 dark:text-white" />
+          <input id="dtNewMkt" type="text" required dir="ltr" placeholder="מק״ט (9 ספרות)" class="sm:col-span-3 h-9 px-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-mono font-bold text-slate-900 dark:text-white text-left" />
+          <input id="dtNewVehicle" type="text" placeholder="דגם רכב (למשל: פורד 350 / כללי)" class="sm:col-span-3 h-9 px-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-900 dark:text-white" />
+          <button type="submit" class="sm:col-span-2 h-9 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition">שמור</button>
+        </form>
+      </div>
+
+      <!-- Table / List Container -->
+      <div id="driverToolsListBody" class="flex-1 overflow-y-auto p-3 sm:p-4 space-y-2 bg-white dark:bg-slate-900"></div>
+
+      <!-- Footer -->
+      <div class="px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400 shrink-0">
+        <span id="driverToolsCountLabel" class="font-bold">מציג 78 פריטים</span>
+        <span>מק״טים אישיים נשמרים מקומית במכשיר בלבד · בלמ״ס</span>
+      </div>
+    </div>
+  </div>
 
   <!-- Smart Assistant Drawer / Modal -->
   <div id="assistantModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4">
@@ -1293,7 +1481,7 @@
       {
         id: 'maintenance',
         label: 'תפעול, אחזקה וצמיגים',
-        icon: '<svg class="w-8 h-8" viewBox="0 0 32 32" fill="none"><circle cx="13" cy="19" r="9" fill="#334155"/><circle cx="13" cy="19" r="4.5" fill="#CBD5E1"/><circle cx="13" cy="19" r="2" fill="#475569"/><path d="M25.5 5.5a4.5 4.5 0 00-5.8 5.8l-7.9 7.9a2 2 0 102.8 2.8l7.9-7.9a4.5 4.5 0 005.8-5.8l-2.6 2.6-2.8-2.8 2.6-2.6z" fill="#3B82F6" stroke="#1E3A8A" stroke-width="1.2"/></svg>',
+        icon: '<img src="data:image/jpeg;base64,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" alt="תפעול, אחזקה וצמיגים" class="w-12 h-12 object-contain rounded-xl" />',
         summary: 'הזמנת תור למוסך, מוקד אחזקה, קומפיוטסט, צמיגים וקוגול',
         badgeClass: 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300',
         isHomeCard: true
@@ -1999,8 +2187,8 @@
         url: 'https://docs.google.com/spreadsheets/d/1eRJrDZKOG_3oxZGjKxcgKF-_wwwEfewvWiE9j1Zmz7s/edit',
         urlLabel: 'פתיחת טבלת מידות',
         phone: '',
-        desc: 'טבלת מידות כלי רכב צה״ל ב-Google Drive: דודג 3500, פורד 350, פורד 150, DAF, FMTV, האמר, אינטר ואיסוזו — כולל משקל להעמסה, גובה, רוחב, אורך ארגז וגודל דלת ארגז.',
-        tags: 'נתונים לרכבים, מידות, כלי רכב, אקסל, טבלה, דודג 3500, פורד 350, פורד 150, DAF, FMTV, האמר, אינטר, איסוזו, משקל להעמסה, ארגז, דלת ארגז',
+        desc: 'טבלת מידות מלאה ל-20 דגמי רכב (זמינה ישירות באפליקציה וגם ב-Google Drive): סילברדו 3500 סגור/פתוח, סילברדו 1500, דימקס פתוחה/סגור, סוואנה (ללא מושבים / 4x4 / עם מושבים), ג׳אמפי, פורד 150/350, דודג 3500, קולורדו, היילקס, אופל קומבו, מאן, DAF, אינטר, FMTV והאמר.',
+        tags: 'נתונים לרכבים, מידות, כלי רכב, אקסל, טבלה, סילברדו 3500, סילברדו 1500, דימקס, סוואנה, גאמפי, קולורדו, היילקס, טויוטה, אופל קומבו, מאן, דודג 3500, פורד 350, פורד 150, DAF, FMTV, האמר, אינטר, איסוזו, משקל להעמסה, ארגז, דלת ארגז',
         favorite: false
       },
       {
@@ -2848,7 +3036,10 @@
               ${item.logo && item.category !== 'useful-gear' ? `<img src="${item.logo}" alt="${escapeHtml(item.title)}" class="w-11 h-11 object-contain rounded-xl bg-white p-1 border border-slate-200 dark:border-slate-700 shrink-0" />` : ''}
               <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-snug">${escapeHtml(item.title)}</h3>
             </div>
-            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">${escapeHtml(item.desc)}</p>
+            ${item.desc && item.desc.length > 105 ? `
+            <p class="card-desc-text text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed line-clamp-2">${escapeHtml(item.desc)}</p>
+            <button type="button" data-action="toggle-desc" class="mt-1 text-xs font-extrabold text-idf-700 dark:text-yellow-300 hover:underline">קרא עוד</button>` : `
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">${escapeHtml(item.desc)}</p>`}
           </div>
 
           <div class="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex flex-col gap-2">
@@ -3136,14 +3327,26 @@
 
       // ================= Smart Portal Assistant =================
       const VEHICLE_DIMENSIONS = [
-        { id: 1, name: 'דודג 3500', weight: 1639, height: '1.46 מ׳', width: '1.74 מ׳', length: '2.54 מ׳', door: '1.33*1.32', aliases: ['דודג 3500', 'דודג', 'דודג׳', "דודג'", '3500', 'dodge', 'ram'] },
-        { id: 2, name: 'פורד 350', weight: 1454, height: '1.4 מ׳', width: '1.8 מ׳', length: '2.45 מ׳', door: '1.35*1.2', aliases: ['פורד 350', 'f350', 'f-350', '350'] },
-        { id: 3, name: 'פורד 150', weight: 617, height: '1.4 מ׳', width: '1.7 מ׳', length: '2 מ׳', door: '—', aliases: ['פורד 150', 'f150', 'f-150', '150'] },
-        { id: 4, name: 'DAF', weight: 3640, height: '2 מ׳', width: '2.3 מ׳', length: '4.4 מ׳', door: '—', aliases: ['daf', 'דאף', 'דף'] },
-        { id: 5, name: 'FMTV', weight: 8360, height: 'רכב פתוח', width: '2.4 מ׳', length: '6.2 מ׳', door: '—', aliases: ['fmtv', 'אף אם טי וי', 'משאית פתוחה'] },
-        { id: 6, name: 'האמר', weight: 1846, height: '1.5 מ׳', width: '2.03 מ׳', length: '2.1 מ׳', door: '—', aliases: ['האמר', 'המר', 'hummer', 'hmmwv'] },
-        { id: 7, name: 'אינטר', weight: 2500, height: '2.1 מ׳', width: '2.3 מ׳', length: '4 מ׳', door: '—', aliases: ['אינטר', 'אינטרנשיונל', 'inter', 'international'] },
-        { id: 8, name: 'איסוזו', weight: 920, height: '1.05 מ׳', width: '1.6 מ׳', length: '1.5 מ׳', door: '90*91', aliases: ['איסוזו', 'isuzu', 'דימקס', 'd-max'] }
+        { id: 1, name: 'סילברדו ארגז סגור 3500', weight: 2400, height: '1.2 מ׳', width: '1.3 מ׳', length: '2.45 מ׳', door: '—', aliases: ['סילברדו 3500', 'סילברדו ארגז סגור', 'סילברדו סגור', 'סילברדו', 'silverado 3500', 'silverado'] },
+        { id: 2, name: 'סילברדו 3500 פתוחה', weight: 2400, height: 'אפשר להעמיס מטר מעל גובה הקבינה', width: '1.6 מ׳', length: '2.45 מ׳', door: '—', aliases: ['סילברדו 3500 פתוחה', 'סילברדו 3500', 'סילברדו פתוחה', 'סילברדו', 'silverado 3500'] },
+        { id: 3, name: 'סילברדו 1500', weight: 837, height: '1.4 מ׳', width: '1.5 מ׳', length: '2.05 מ׳', door: '—', aliases: ['סילברדו 1500', 'סילברדו', 'silverado 1500'] },
+        { id: 4, name: 'דימקס פתוחה', weight: 1180, height: 'אפשר להעמיס מטר מעל גובה הקבינה', width: '1.1 מ׳', length: '1.55 מ׳', door: '—', aliases: ['דימקס פתוחה', 'דימקס', 'איסוזו', 'isuzu', 'd-max', 'dmax'] },
+        { id: 5, name: 'איסוזו דימקס (ארגז סגור)', weight: 920, height: '1.05 מ׳', width: '1.6 מ׳', length: '1.5 מ׳', door: '90*91', aliases: ['איסוזו', 'דימקס סגור', 'דימקס', 'isuzu', 'd-max'] },
+        { id: 6, name: 'סוואנה ללא מושבים', weight: 1750, height: '1.4 מ׳', width: '1.5 מ׳', length: '3.2 מ׳', door: '—', aliases: ['סוואנה ללא מושבים', 'סוואנה', 'סואנה', 'savana'] },
+        { id: 7, name: 'סוואנה 4x4', weight: 1500, height: '1.2 מ׳', width: '1.35 מ׳', length: '1.5 מ׳', door: '—', aliases: ['סוואנה 4x4', 'סוואנה 4*4', 'סוואנה', 'סואנה', 'savana'] },
+        { id: 8, name: 'סוואנה עם מושבים', weight: 925, height: '1.4 מ׳', width: '1.5 מ׳', length: '1 מ׳', door: '—', aliases: ['סוואנה עם מושבים', 'סוואנה', 'סואנה', 'savana'] },
+        { id: 9, name: 'ג׳אמפי ללא מושבים', weight: 1300, height: '1.25 מ׳', width: '1.25 מ׳', length: '2.5 מ׳', door: '—', aliases: ['גאמפי', 'ג׳אמפי', "ג'אמפי", 'סיטרואן גאמפי', 'jumpy'] },
+        { id: 10, name: 'פורד 150 ארגז סגור', weight: 617, height: '1.4 מ׳', width: '1.7 מ׳', length: '2 מ׳', door: '—', aliases: ['פורד 150', 'f150', 'f-150', '150'] },
+        { id: 11, name: 'פורד 350', weight: 1454, height: '1.4 מ׳', width: '1.8 מ׳', length: '2.45 מ׳', door: '1.35*1.2', aliases: ['פורד 350', 'f350', 'f-350', '350'] },
+        { id: 12, name: 'דודג 3500', weight: 1639, height: '1.46 מ׳', width: '1.74 מ׳', length: '2.54 מ׳', door: '1.33*1.32', aliases: ['דודג 3500', 'דודג', 'דודג׳', "דודג'", 'dodge', 'ram'] },
+        { id: 13, name: 'קולורדו ארגז סגור', weight: 584, height: '1.3 מ׳', width: '1.5 מ׳', length: '1.5 מ׳', door: '—', aliases: ['קולורדו', 'שברולט קולורדו', 'colorado'] },
+        { id: 14, name: 'טויוטה היילקס', weight: 850, height: '1 מ׳', width: '1.5 מ׳', length: '1.5 מ׳', door: '—', aliases: ['היילקס', 'טויוטה היילקס', 'טיוטה היילקס', 'טויוטה', 'טיוטה', 'hilux'] },
+        { id: 15, name: 'אופל קומבו', weight: null, height: '1.3 מ׳', width: '1.4 מ׳', length: '80 ס״מ (0.8 מ׳)', door: '—', aliases: ['אופל קומבו', 'קומבו', 'אופל', 'opel combo', 'combo'] },
+        { id: 16, name: 'משאית מאן (MAN)', weight: 2040, height: '2.8 מ׳', width: '2.2 מ׳', length: '6.6 מ׳', door: '—', aliases: ['משאית מאן', 'מאן', 'man'] },
+        { id: 17, name: 'משאית DAF', weight: 3640, height: '2 מ׳', width: '2.3 מ׳', length: '4.4 מ׳', door: '—', aliases: ['daf', 'משאית daf', 'דאף', 'משאית דאף', 'דף'] },
+        { id: 18, name: 'אינטר', weight: 2500, height: '2.1 מ׳', width: '2.3 מ׳', length: '4 מ׳', door: '—', aliases: ['אינטר', 'אינטרנשיונל', 'inter', 'international'] },
+        { id: 19, name: 'FMTV', weight: 8360, height: 'רכב פתוח', width: '2.4 מ׳', length: '6.2 מ׳', door: '—', aliases: ['fmtv', 'אף אם טי וי', 'משאית פתוחה'] },
+        { id: 20, name: 'האמר', weight: 1846, height: '1.5 מ׳', width: '2.03 מ׳', length: '2.1 מ׳', door: '—', aliases: ['האמר', 'המר', 'hummer', 'hmmwv'] }
       ];
 
       const ASSISTANT_SYNONYMS = {
@@ -3166,12 +3369,180 @@
       };
 
       const ASSISTANT_QUICK_PROMPTS = [
+        'מק״ט כלי נהג פורד 350',
+        'מק״ט טכוגרף',
         'קיבלתי דו״ח',
-        'אחראית גודי',
         'פנצ׳ר באלדן',
-        'גרף נהיגה נכונה',
-        'מידות של DAF',
-        'תקלה ב-SmartBase'
+        'הזנת נהיגה נכונה',
+        'מידות של DAF'
+      ];
+
+      // טבלת כלי נהג ומק״טים (בלמ״ס) - מאוחדת ונקייה מתוך פורום קציני רכב
+      const DRIVER_TOOLS_CUSTOM_KEY = 'idf_driver_tools_custom_v1';
+      const DRIVER_TOOLS_DEFAULT = [
+        // 🛡️ בטיחות וחובה
+        { id: 'dt-01', name: 'אפוד מחזיר אור לנהג', mkt: '408122112', vehicle: 'כללי (כלל הרכבים)', cat: 'safety', note: '' },
+        { id: 'dt-02', name: 'משולש אזהרה לרכב כללי', mkt: '280990353', vehicle: 'כללי (כלל הרכבים)', cat: 'safety', note: '' },
+        { id: 'dt-03', name: 'מטפה אבקה 2 ק״ג', mkt: '927202204', vehicle: 'רכב קל / מסחרי', cat: 'safety', note: '' },
+        { id: 'dt-04', name: 'מטף כיבוי 6 ק״ג', mkt: '927202220', vehicle: 'משאיות / רכב כבד', cat: 'safety', note: '' },
+        { id: 'dt-05', name: 'סד עצירה גדול (לרכב מעל 10 טון)', mkt: '280939951', vehicle: 'רכב כבד מעל 10 טון', cat: 'safety', note: '' },
+        { id: 'dt-06', name: 'סד עצירה קטן (לרכב עד 10 טון)', mkt: '280939978', vehicle: 'רכב עד 10 טון', cat: 'safety', note: '' },
+        { id: 'dt-07', name: 'כבל התנעה לרכב לבן', mkt: '280731510', vehicle: 'רכב לבן / פרטי / מסחרי', cat: 'safety', note: '' },
+        { id: 'dt-08', name: 'כבל להתנעה בין רכב חום כבד', mkt: '280731501', vehicle: 'רכב חום כבד / משאיות', cat: 'safety', note: '' },
+        { id: 'dt-09', name: 'כבל חשמל להתנעה (בין טנקים / כלים כבדים)', mkt: '010045150', vehicle: 'כלים כבדים / רק״ם', cat: 'safety', note: '' },
+        { id: 'dt-10', name: 'מדחס זעיר לניפוח צמיגים 12V', mkt: '200100913', vehicle: 'כללי (12V)', cat: 'safety', note: '' },
+        { id: 'dt-11', name: 'בסיס עץ למגבה לרכב כבד', mkt: '010880769', vehicle: 'רכב כבד / משאיות', cat: 'safety', note: '' },
+
+        // ⛓️ חילוץ, גרירה וקשירה
+        { id: 'dt-12', name: 'רצועת קשירה (מטען / תחמושת)', mkt: '280432776', vehicle: 'כללי / הובלה', cat: 'recovery', note: '' },
+        { id: 'dt-13', name: 'מכשיר קשירת מטען 5/8 עד 13', mkt: '280310131', vehicle: 'הובלת מטען', cat: 'recovery', note: '' },
+        { id: 'dt-14', name: 'רצועת חילוץ 90 מ״מ (אורך 9 מטר)', mkt: '280350206', vehicle: 'חילוץ וגרירה', cat: 'recovery', note: '' },
+        { id: 'dt-15', name: 'רצועת חילוץ וגרירה (אורך 6 מטר)', mkt: '280350133', vehicle: 'חילוץ וגרירה', cat: 'recovery', note: '' },
+        { id: 'dt-16', name: 'כבל גרירה לנגמ״ש (אורך 3 מטר)', mkt: '280300365', vehicle: 'נגמ״ש / רק״ם', cat: 'recovery', note: '' },
+        { id: 'dt-17', name: 'כבל גרירה משופר לרק״ם ומרכבה', mkt: '280390500', vehicle: 'רק״ם / מרכבה', cat: 'recovery', note: '' },
+        { id: 'dt-18', name: 'סגיר ״ס״ 3/4 טון עומס בטוח', mkt: '280352195', vehicle: 'חילוץ וקשירה', cat: 'recovery', note: '' },
+        { id: 'dt-19', name: 'סגיר קשת 6.5 טון עומס בטוח', mkt: '280352128', vehicle: 'חילוץ וקשירה', cat: 'recovery', note: '' },
+        { id: 'dt-20', name: 'סגיר קשת 25 טון', mkt: '280352160', vehicle: 'חילוץ כבד', cat: 'recovery', note: '' },
+
+        // 🔧 מגבים (ג׳קים) ומפתחות גלגלים
+        { id: 'dt-21', name: 'סט מוטות לג׳ק פורד (הורדת גלגל ספייר)', mkt: '280940291', vehicle: 'פורד F350 / פורד', cat: 'jacks', note: 'להורדה והעלאת גלגל חלופי' },
+        { id: 'dt-22', name: 'מוטות הארכה לג׳ק (מק״ט ממיר: 280940291)', mkt: '280941395', vehicle: 'פורד / טנדרים', cat: 'jacks', note: 'ממיר ל-280940291' },
+        { id: 'dt-23', name: 'מוט קצה וו לשחרור גלגל חילוף', mkt: '280941409', vehicle: 'טנדרים / כללי', cat: 'jacks', note: '' },
+        { id: 'dt-24', name: 'מגבה מכני (ג׳ק) + ידית', mkt: '280941140', vehicle: 'פורד F350 / דודג׳ / ניסאן', cat: 'jacks', note: '' },
+        { id: 'dt-25', name: 'מגבה מכני (ג׳ק) פורד F-150', mkt: '280941379', vehicle: 'פורד F-150', cat: 'jacks', note: '' },
+        { id: 'dt-26', name: 'מפתח גלגלים פורד F-150', mkt: '280941387', vehicle: 'פורד F-150', cat: 'jacks', note: '' },
+        { id: 'dt-27', name: 'מפתח גלגלים לפורד F-550 / זאב', mkt: '280940275', vehicle: 'פורד F-550 / זאב', cat: 'jacks', note: '' },
+        { id: 'dt-28', name: 'מאריך למפתח גלגלים פורד - זאב', mkt: '280940283', vehicle: 'פורד / זאב', cat: 'jacks', note: '' },
+        { id: 'dt-29', name: 'מגבה הידראולי ידני איסוזו דימקס', mkt: '280940321', vehicle: 'איסוזו דימקס', cat: 'jacks', note: '' },
+        { id: 'dt-30', name: 'מאריך ידית מגבה איסוזו דימקס', mkt: '280940313', vehicle: 'איסוזו דימקס', cat: 'jacks', note: '' },
+        { id: 'dt-31', name: 'מפתח גלגלים איסוזו דימקס', mkt: '280940305', vehicle: 'איסוזו דימקס', cat: 'jacks', note: '' },
+        { id: 'dt-32', name: 'מגבה מכני לאיסוזו טרופר מפקדים', mkt: '280941131', vehicle: 'איסוזו טרופר מפקדים', cat: 'jacks', note: '' },
+        { id: 'dt-33', name: 'מפתח גלגלים איסוזו טרופר מפקדים', mkt: '280940143', vehicle: 'איסוזו טרופר מפקדים', cat: 'jacks', note: '' },
+        { id: 'dt-34', name: 'מגבה אנכי רנו קנגו', mkt: '280940070', vehicle: 'רנו קנגו', cat: 'jacks', note: '' },
+        { id: 'dt-35', name: 'מפתח גלגל לרנו קנגו', mkt: '280941050', vehicle: 'רנו קנגו', cat: 'jacks', note: '' },
+        { id: 'dt-36', name: 'כלי נהג לסילברדו 1500', mkt: '100900071', vehicle: 'שברולט סילברדו 1500', cat: 'jacks', note: '' },
+        { id: 'dt-37', name: 'מגבה הידראולי ידני סופה 3', mkt: '280745596', vehicle: 'סופה 3', cat: 'jacks', note: '' },
+        { id: 'dt-38', name: 'מפתח גלגלים סופה 3', mkt: '280745600', vehicle: 'סופה 3', cat: 'jacks', note: '' },
+        { id: 'dt-39', name: 'ערכת מאריך ידית מגבה סופה 3', mkt: '280745618', vehicle: 'סופה 3', cat: 'jacks', note: '' },
+        { id: 'dt-40', name: 'מגבה מכני לטנדר סמי צבאי', mkt: '280941190', vehicle: 'טנדר סמי צבאי', cat: 'jacks', note: '' },
+        { id: 'dt-41', name: 'ידית הרמה למגבה טנדר סמי צבאי', mkt: '280941204', vehicle: 'טנדר סמי צבאי', cat: 'jacks', note: '' },
+        { id: 'dt-42', name: 'מפתח גלגלים טנדר סמי אמבולנס', mkt: '280940224', vehicle: 'טנדר סמי אמבולנס', cat: 'jacks', note: '' },
+        { id: 'dt-43', name: 'מפתח גלגלים להאמר', mkt: '510319044', vehicle: 'האמר', cat: 'jacks', note: '' },
+        { id: 'dt-44', name: 'מגבה מכני 3.5 טון', mkt: '595494370', vehicle: 'האמר / רכב 3.5 טון', cat: 'jacks', note: '' },
+        { id: 'dt-45', name: 'מגבה שמן 2 טון לדפנדר', mkt: '595495113', vehicle: 'לנד רובר דפנדר', cat: 'jacks', note: '' },
+        { id: 'dt-46', name: 'מגבה מכני 1.5 טון עם ידית', mkt: '595494036', vehicle: 'רכב קל / כללי', cat: 'jacks', note: '' },
+        { id: 'dt-47', name: 'מגבה הידראולי ידני 3 טון עם ידית', mkt: '200320891', vehicle: 'טנדרים / מסחרי', cat: 'jacks', note: '' },
+        { id: 'dt-48', name: 'מגבה שמן עם ידית 3 טון', mkt: '595495059', vehicle: 'טנדרים / מסחרי', cat: 'jacks', note: '' },
+        { id: 'dt-49', name: 'מגבה שמן עם ידית 5 טון', mkt: '595495075', vehicle: 'רכב בינוני / משאית קלה', cat: 'jacks', note: '' },
+        { id: 'dt-50', name: 'מגבה הידראולי ידני 8 טון עם ידית', mkt: '200320573', vehicle: 'משאיות / כבד', cat: 'jacks', note: '' },
+        { id: 'dt-51', name: 'מגבה שמן עם ידית 8 טון', mkt: '595495091', vehicle: 'משאיות / כבד', cat: 'jacks', note: '' },
+        { id: 'dt-52', name: 'מגבה ידני 10 טון עם בורג', mkt: '039000671', vehicle: 'משאיות / רכב כבד', cat: 'jacks', note: '' },
+        { id: 'dt-53', name: 'מתאם למגבה סרן אמצעי', mkt: '200323467', vehicle: 'משאיות / FMTV', cat: 'jacks', note: '' },
+        { id: 'dt-54', name: 'מתאם למגבה סרן אחורי FMTV', mkt: '200323475', vehicle: 'FMTV', cat: 'jacks', note: '' },
+        { id: 'dt-55', name: 'מוט ידית מפתח גביע FMTV', mkt: '280941433', vehicle: 'FMTV', cat: 'jacks', note: '' },
+        { id: 'dt-56', name: 'מפתח אום גלגל מידה 30', mkt: '054100241', vehicle: 'משאית DAF / משאיות', cat: 'jacks', note: '' },
+        { id: 'dt-57', name: 'ידית מפתח גלגלים למשאית דאף', mkt: '054100242', vehicle: 'משאית DAF', cat: 'jacks', note: '' },
+        { id: 'dt-58', name: 'ידית כח אוניברסלית מתכווננת לרכב', mkt: '280945005', vehicle: 'כללי', cat: 'jacks', note: '' },
+        { id: 'dt-59', name: 'מפתח גביע מוכלל 1-1/2 לגלגלים', mkt: '280940364', vehicle: 'משאיות / כבד', cat: 'jacks', note: '' },
+        { id: 'dt-60', name: 'ידית למפתח גביע 3/4-20', mkt: '510319907', vehicle: 'כללי / כבד', cat: 'jacks', note: '' },
+        { id: 'dt-61', name: 'מפתח גב צלב (7/8, 13/16, 3/4, 5/8)', mkt: '510263006', vehicle: 'כללי', cat: 'jacks', note: '' },
+        { id: 'dt-62', name: 'מפתח גב א״מ 1-1/8, 1-1/2 (ריבוע 3/16)', mkt: '510264002', vehicle: 'משאיות / כבד', cat: 'jacks', note: '' },
+
+        // 📟 טכוגרף, צמיגים וכלי עבודה
+        { id: 'dt-63', name: 'כרטיסי טכוגרף (חבילה של 100 יח׳)', mkt: '054270011', vehicle: 'משאיות', cat: 'tools', note: 'משק 10011020.3 · דרישה בסאפ (מצל״ח)' },
+        { id: 'dt-64', name: 'צמיג פנאומטי לרכב LT245/70R17', mkt: '060036667', vehicle: 'טנדרים (מידה 245/70R17)', cat: 'tools', note: '' },
+        { id: 'dt-65', name: 'צמיג רכב 265/70R18 124/121R', mkt: '060093180', vehicle: 'דודג׳ / טנדרים (265/70R18)', cat: 'tools', note: '' },
+        { id: 'dt-66', name: 'רדיו-נגן משופר לרכב', mkt: '319902503', vehicle: 'כללי', cat: 'tools', note: '' },
+        { id: 'dt-67', name: 'נרתיק ספר צל״ם', mkt: '280800015', vehicle: 'כללי', cat: 'tools', note: '' },
+        { id: 'dt-68', name: 'מברג פיליפס', mkt: '508341180', vehicle: 'כלי עבודה כללי', cat: 'tools', note: '' },
+        { id: 'dt-69', name: 'מברג שטוח', mkt: '506131316', vehicle: 'כלי עבודה כללי', cat: 'tools', note: '' },
+        { id: 'dt-70', name: 'מנעול תלייה', mkt: '425027328', vehicle: 'אבטחת ציוד / ארגז', cat: 'tools', note: '' },
+
+        // 🏕️ שטח, כיסויים, סימון וניקיון
+        { id: 'dt-71', name: 'כיסוי משאית יחידתית אינטרנשיונל', mkt: '411021203', vehicle: 'משאית אינטרנשיונל (אינטר)', cat: 'field', note: '' },
+        { id: 'dt-72', name: 'כיסוי להאמר מנהלתי', mkt: '411097293', vehicle: 'האמר מנהלתי', cat: 'field', note: 'להאמר לביא אין מק״ט במלאי (רכישה עצמאית)' },
+        { id: 'dt-73', name: 'מיכל מים 20 ליטר', mkt: '427405206', vehicle: 'ציוד שטח', cat: 'field', note: '' },
+        { id: 'dt-74', name: 'יריעת בד לסימון טקטי', mkt: '432401200', vehicle: 'סימון ושטח', cat: 'field', note: '' },
+        { id: 'dt-75', name: 'פנל לזיהוי רק״ם', mkt: '432401251', vehicle: 'סימון ושטח', cat: 'field', note: '' },
+        { id: 'dt-76', name: 'סרט סימון', mkt: '921110707', vehicle: 'סימון ושטח', cat: 'field', note: '' },
+        { id: 'dt-77', name: 'שואב אבק תעשייתי לתחנת רחיצה', mkt: '200314115', vehicle: 'ניקיון וטיפוח רכב', cat: 'field', note: '' },
+        { id: 'dt-78', name: 'מכשיר שטיפה בלחץ מים קרים', mkt: '200313208', vehicle: 'ניקיון וטיפוח רכב', cat: 'field', note: '' }
+      ];
+
+      function getAllDriverTools() {
+        let custom = [];
+        try {
+          const parsed = JSON.parse(localStorage.getItem(DRIVER_TOOLS_CUSTOM_KEY) || '[]');
+          if (Array.isArray(parsed)) custom = parsed;
+        } catch (e) {}
+        return [...custom, ...DRIVER_TOOLS_DEFAULT];
+      }
+
+      // מענה מובנה לשאלות שדה נפוצות (בלמ״ס בלבד) כגיבוי חכם למאגר ה-Sheets
+      const BUILTIN_OPERATIONAL_FAQS = [
+        {
+          title: 'הזנת נהיגה נכונה / המרה מסדיר לאע״צ (מבק״א)',
+          keywords: 'נהיגה נכונה הזנה אזרחות המרה אעצ מבקא השתלמות מייל אזרחי 029369501',
+          answer: 'ניתן לפנות למבק״א באמצעות המייל האזרחי: 029369501@idf.il.\nמיועד לטיפול בהזנת נהיגה נכונה שבוצעה באזרחות, הזנה שבוצעה בצבא וטרם הוזנה, או המרת ההשתלמות מסדיר לאע״צ.\nיש לצרף לפנייה מספר זהות / מספר אישי ואת הטפסים הרלוונטיים.',
+          url: 'mailto:029369501@idf.il',
+          urlLabel: '📧 שלח מייל למבק״א'
+        },
+        {
+          title: 'הקצאות לקורס נהיגה חשוכה',
+          keywords: 'נהיגה חשוכה קורס הקצאה הקצאות גרף קהד הכשרה',
+          answer: 'גרף קורס נהיגה חשוכה מופץ לפיקוד חודש לפני הביצוע.\nההקצאות עוברות בשרשרת: פיקוד ← אוגדה ← חטיבה ← גדוד, ושליחת שמות מתבצעת עד יום רביעי שבוע לפני ההכשרה.\nפניות לקבלת הקצאות מועברות אך ורק דרך קה״דים (כולל גדודי מילואים).',
+          url: '',
+          urlLabel: ''
+        },
+        {
+          title: 'הזמנת כרטיסי טכוגרף (סאפ / מצל״ח)',
+          keywords: 'טכוגרף טכוגרפים כרטיס טכוגרף משק סאפ מצלח מקט 054270011',
+          answer: 'כרטיס טכוגרף (חבילה של 100 יחידות):\n• מק״ט: 054270011\n• משק: 10011020.3\n• אופן ההזמנה: דרישה בסאפ (מצל״ח).',
+          copyValue: '054270011',
+          copyLabel: '📋 העתק מק״ט 054270011'
+        },
+        {
+          title: 'נסיעה פרטית ברכב צבאי - אנשי מילואים (שמ״פ ותנאי קבע)',
+          keywords: 'נסיעה פרטית מילואים שמפ איש מילואים מילואימניק רכב צבאי שכור ליסינג הביתה וחזרה מחוץ לתפקיד סאל תנאי קבע 33.0209 ראש אכא',
+          answer: 'כללי (מעודכן פברואר 2026, פ״מ 33.0209):\n• ככלל, איש מילואים ישתמש ברכב צבאי לצרכי תפקידו הצבאי בלבד.\n• קצין/נגד בשמ״פ: מפקד היחידה בה רשום הרכב רשאי להתיר נסיעה באופן חד-פעמי בלבד (יתויק אצל קצין המשא״ן, סעיף 4). חובה צורך פרטני וחד-פעמי - אסור אישור גלובלי או אוטומטי מדי יום.\n• חריגה מההוראה: בסמכות ראש אכ״א בלבד (וגם אז לא לנסיעות פרטיות שלא בדרך אל/מן התפקיד).\n• קצין מילואים בתנאי קבע בדרגת סא״ל ומעלה: מפקד היחידה רשאי להתיר שימוש קבוע מחוץ לתפקיד (סעיף 3).\n• שים לב: נסיעה ממקום השירות הביתה וחזרה נחשבת לנסיעה מחוץ לתפקיד.',
+          url: '',
+          urlLabel: ''
+        },
+        {
+          title: 'נסיעה פרטית של אע״צים (עובדי צה״ל) - פ״מ 41.0529',
+          keywords: 'נסיעה פרטית אעצ אעצים עובד צהל עובדי צהל מרכז תעצ 41.0529 אחזקת רכב רכב שירות זקיפת הטבה חניית לילה 8 ימים 9 ימים טופס 38 כפל הטבות',
+          answer: 'כללי אע״צים ברכב צבאי/שכור/ליסינג (פ״מ 41.0529):\n• משימה צבאית: ללא זקיפת הטבה בשכר.\n• שימוש אישי (כולל חניית לילה בבית העובד גם ללא נסיעה פרטית!):\n  1) עובד המזוכה באחזקת רכב: עד 8 ימים בחודש ללא זקיפת הטבה; מ-9 ימים ומעלה חייב בזקיפת הטבה למס מהיום הראשון (באישור מראש ממרכז תע״צ בלבד, לא בדיעבד).\n  2) עובד המזוכה ברכב שירות: אסור בשום פנים ואופן לבצע שימוש אישי (גם לא יום אחד, כולל רכב מפקד בחופשה - אין חריגים!).\n• הצמדת רכב קבוע לאע״צ: מותרת רק בתקן תמ״ן/רס״ן ומעלה שאינו מקבל אחזקת רכב שירות, באישור רע״ן פרט/קליטה במרכז תע״צ (דיווח נספח א׳ והנפקת טופס 38 ממת״ש).\n• חל איסור מוחלט על כפל הטבות.',
+          url: '',
+          urlLabel: ''
+        },
+        {
+          title: 'נסיעה פרטית - קצינים וחיילים בשירות חובה',
+          keywords: 'נסיעה פרטית חובה קצין בחובה קצינים בחובה חייל בחובה רכב שכור משימתי ייעודי 4x4 ליסינג 33.0209',
+          answer: 'נסיעה פרטית לקצינים וחיילים בשירות חובה (פברואר 2026):\n• רכב צבאי משימתי: אסור (אף גורם לא מאשר, פ״מ 33.0209 סע׳ 3 א׳-ג׳).\n• רכב צבאי ייעודי: אסור בכל מצב (פ״מ 7.0201 סע׳ 52).\n• רכב שכור משימתי: אסור לחייל/קצין בחובה לבצע נסיעות פרטיות ברכב שכור.\n• רכב 4X4 שכור: אסור.\n• רכב ליסינג: רק בזכאות ייחודית לרכב אישי באישור רע״ן הרכב המטכ״לי (פ״מ 36.0530 סע׳ 2 א.5).',
+          url: '',
+          urlLabel: ''
+        },
+        {
+          title: 'נסיעה פרטית ברכב 4X4 שכור או רכב צבאי ייעודי',
+          keywords: '4x4 גיפ שכור רכב ייעודי צבאי ייעודי נסיעה פרטית ראש אטל 7.0201 סעיף 52 סעיף 54',
+          answer: 'הנחיות מחמירות (פברואר 2026):\n• רכב צבאי ייעודי: אסור לבצע נסיעה פרטית בכל מצב ולכל האוכלוסיות (אף גורם לא מאשר - פ״מ 7.0201 סע׳ 52).\n• רכב 4X4 שכור (כולל ג׳יפ 4X4 שכור): אסור לבצע נסיעה פרטית. גורם מאשר חריג יחיד הוא ראש אט״ל בלבד, ורק אם הרכב מוגדר כרכב זכאות ומוצמד לבע״ת (פ״מ 7.0201 סע׳ 54; אין אישור בקבע ראשוני או בחובה).',
+          url: '',
+          urlLabel: ''
+        },
+        {
+          title: 'נסיעה פרטית ברכב שכור משימתי לנהיגה עצמית',
+          keywords: 'נסיעה פרטית רכב שכור שכור משימתי נהיגה עצמית תאל נספח ב 33.0209 58.0306 סאל הביתה וחזרה',
+          answer: 'נסיעה פרטית ברכב שכור משימתי (פ״מ 58.0306 סעיף 7 / פ״מ 33.0209 סע׳ 10 ג׳):\n• קצינים ונגדים בקבע (ראשוני, מובהק, רס״ן+, רנ״ג): מותר באישור מתאים.\n• גורם מאשר: קצין בדרגת תא״ל (חתימת תא״ל על טופס אישור נסיעה פרטית ברכב שכור - נספח ב׳ בפ״מ 33.0209) או מפקד יחידה (סא״ל) לנסיעה הביתה וחזרה בלבד.\n• חיילים וקצינים בחובה: אסור לבצע נסיעות פרטיות ברכב שכור.',
+          url: '',
+          urlLabel: ''
+        },
+        {
+          title: 'טבלת נסיעה פרטית ברכב צבאי (קבע: רס״ן+/רנ״ג וקבע ראשוני/מובהק)',
+          keywords: 'נסיעה פרטית רכב צבאי כלי רכב לבנים משימתי ליסינג רסן רנג קבע ראשוני מובהק 10 ימים 15 ימים תאל מפקד יחידה אכא 33.0209 36.0530 כפל הטבות',
+          answer: 'כללי נסיעה פרטית (ת״ש) ברכב לבן - מעודכן פברואר 2026 (באחריות אכ״א):\n• רכב צבאי משימתי (רס״ן+ / רנ״ג): מותר - מפקד יחידה מאשר עד 10 ימים בחודש, ותא״ל עד 15 ימים בחודש (פ״מ 33.0209 סע׳ 3 א׳-ג׳). בקבע ראשוני/נגדים: מותר לתקופה מוגבלת ע״פ הפ״מ (סע׳ 4 א׳).\n• רכב ליסינג (כולל חליף): רס״ן+/רנ״ג - ע״פ זכאות או אישור חד-פעמי (פ״מ 36.0530 סע׳ 2 / 33.0209 סע׳ 4). קבע ראשוני/נגדים - רק בזכאות מתוקף תפקיד ייחודי ברמת מטכ״ל.\n• רכב שכור משימתי: מותר בחתימת תא״ל (נספח ב׳) או סא״ל להביתה וחזרה.\n• רכב ייעודי / 4X4 שכור: אסור (4X4 רק באישור ראש אט״ל כרכב זכאות).\n• חובה: אסור! איסור מוחלט על כפל הטבות בשכר ובירורים מול משא״ן/אכ״א.',
+          url: '',
+          urlLabel: ''
+        }
       ];
 
       const UNANSWERED_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdcy_ag1G7VsKa8TbGPbQZq7YxTWvphZ567BPbJ0cWshgNXGA/formResponse';
@@ -3310,14 +3681,40 @@
       function normalizeHebrew(str) {
         return String(str || '')
           .toLowerCase()
+          .replace(/מק["״׳']?ט(?:ים)?/g, 'מקט')
+          .replace(/דו["״׳']?ח(?:ות)?/g, 'דוח')
+          .replace(/ג["״׳']?ק(?:ים)?/g, 'מגבה')
+          .replace(/פנצ["״׳']?ר(?:ים)?/g, 'פנצר')
+          .replace(/צ["״׳']?קלקה/g, 'צקלקה')
           .replace(/["״׳'`,.?!():;/\\-]/g, ' ')
           .replace(/\bרשיון\b/g, 'רישיון')
           .replace(/\bרשיונות\b/g, 'רישיונות')
+          .replace(/\bטכוגרפים\b/g, 'טכוגרף')
+          .replace(/\bוו?א?ט?ס?צ?אפ\b/g, 'וואטסאפ')
+          .replace(/\bסילבראדו\b/g, 'סילברדו')
+          .replace(/\bדי\s+מקס\b/g, 'דימקס')
+          .replace(/\bהמר\b/g, 'האמר')
+          .replace(/\bדאפ\b/g, 'דאף')
+          .replace(/\bאפאמטיוי\b/g, 'fmtv')
+          .replace(/\bf\s?350\b/g, 'פורד 350')
+          .replace(/אע["״׳']?צ(?:ים)?/g, 'אעצ')
+          .replace(/עובד(?:י)?\s+צה["״׳']?ל/g, 'אעצ')
+          .replace(/שמ["״׳']?פ/g, 'שמפ')
+          .replace(/תא["״׳']?ל/g, 'תאל')
+          .replace(/סא["״׳']?ל/g, 'סאל')
+          .replace(/רס["״׳']?ן/g, 'רסן')
+          .replace(/רנ["״׳']?ג/g, 'רנג')
+          .replace(/פ["״׳']?מ/g, 'פמ')
+          .replace(/4\s*[\*xX×]\s*4/g, '4x4')
           .replace(/\s+/g, ' ')
           .trim();
       }
 
       function stripHePrefix(word) {
+        if (!word) return '';
+        if (word.length >= 5 && /^(?:וה|וב|ול|ומ|וש|מה|שה|כש|לה|בה)/.test(word)) {
+          return word.slice(2);
+        }
         if (word.length >= 4 && /^[הבלומשכ]/.test(word)) {
           return word.slice(1);
         }
@@ -3403,14 +3800,20 @@
         `);
       }
 
+      function formatVehicleWeight(w) {
+        if (w === null || w === undefined || isNaN(w)) return 'לא צוין';
+        return w.toLocaleString('he-IL') + ' ק״ג';
+      }
+
       function buildVehicleCardHtml(v) {
-        const sharePlain = `🚛 *מידות ${v.name}*\nמשקל העמסה: ${v.weight.toLocaleString('he-IL')} ק״ג\nגובה ארגז: ${v.height} | רוחב ארגז: ${v.width}\nאורך: ${v.length} | דלת ארגז: ${v.door}`;
+        const wLabel = formatVehicleWeight(v.weight);
+        const sharePlain = `🚛 *מידות ${v.name}*\nמשקל העמסה: ${wLabel}\nגובה ארגז: ${v.height} | רוחב ארגז: ${v.width}\nאורך: ${v.length} | דלת ארגז: ${v.door}`;
         const waShareUrl = `https://wa.me/?text=${encodeURIComponent(sharePlain)}`;
         return `
           <div class="p-2.5 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/60 text-xs space-y-2">
             <div class="flex items-center justify-between gap-2">
               <span class="font-extrabold text-indigo-900 dark:text-indigo-200">🚛 ${escapeHtml(v.name)}</span>
-              <span class="px-2 py-0.5 rounded-lg bg-indigo-600 text-white text-[11px] font-bold">${v.weight.toLocaleString('he-IL')} ק״ג</span>
+              <span class="px-2 py-0.5 rounded-lg bg-indigo-600 text-white text-[11px] font-bold">${escapeHtml(wLabel)}</span>
             </div>
             <div class="grid grid-cols-2 gap-x-3 gap-y-1 text-[11px] text-slate-700 dark:text-slate-300">
               <span><strong>גובה ארגז:</strong> ${escapeHtml(v.height)}</span>
@@ -3450,12 +3853,64 @@
         `;
       }
 
+      function buildDriverToolCardHtml(dt) {
+        const sharePlain = `🧰 *${dt.name}*\nמק״ט: ${dt.mkt}\nדגם/ייעוד: ${dt.vehicle}${dt.note ? '\nהערה: ' + dt.note : ''}`;
+        const waUrl = `https://wa.me/?text=${encodeURIComponent(sharePlain)}`;
+        return `
+          <div class="p-2.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/60 text-xs space-y-1.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-extrabold text-slate-900 dark:text-white">${escapeHtml(dt.name)}</div>
+                <div class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">🚗 ${escapeHtml(dt.vehicle)}${dt.note ? ' · ' + escapeHtml(dt.note) : ''}</div>
+              </div>
+              <span dir="ltr" class="px-2 py-1 rounded-lg bg-slate-900 dark:bg-amber-400 text-amber-300 dark:text-slate-950 font-mono font-extrabold text-[11px] shrink-0">${escapeHtml(dt.mkt)}</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-1 border-t border-amber-200/70 dark:border-amber-800/40">
+              <button type="button" data-copy-text="${escapeHtml(dt.mkt)}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-amber-300 dark:border-amber-700 text-[11px] font-extrabold transition">📋 העתק מק״ט</button>
+              <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition">💬 שלח לוואטסאפ</a>
+            </div>
+          </div>
+        `;
+      }
+
+      function searchDriverToolsByQuery(rawQuery) {
+        const q = normalizeHebrew(rawQuery);
+        const digitsOnly = String(rawQuery || '').replace(/\D/g, '');
+        const allTools = getAllDriverTools();
+
+        // חיפוש הפוך לפי מספר מק״ט (6+ ספרות)
+        if (digitsOnly.length >= 6) {
+          const byNum = allTools.filter(t => t.mkt.replace(/\D/g, '').includes(digitsOnly));
+          if (byNum.length > 0) return byNum.slice(0, 5);
+        }
+
+        const tokens = getMeaningfulTokens(q).filter(t => !['מקט', 'כלי', 'נהג', 'ציוד', 'טבלה', 'טבלת', 'רשימה', 'רשימת', 'לרכב', 'רכב', 'חלק', 'של'].includes(stripHePrefix(t)));
+        const isGenericToolsAsk = /(מקט|כלי נהג|ציוד נהג|מגבה|מפתח גלגל|מפתח גביע|מפתח גב|צלב|ידית כח|ידית הרמה|מאריך|מתאם|משולש|אפוד|מטף|מטפה|סד עצירה|רצועת קשירה|רצועת חילוץ|כבל גרירה|כבל התנעה|סגיר|קשירת מטען|מדחס|צמיג|טכוגרף|מוטות|שואב אבק|מכשיר שטיפה|כיסוי|מברג|מנעול|מיכל מים|יריעת בד|פנל|סרט סימון|נרתיק|צלם|רדיו|בסיס עץ)/.test(q);
+        if (!isGenericToolsAsk) return [];
+
+        if (tokens.length === 0) {
+          return allTools.slice(0, 5);
+        }
+
+        const scored = allTools.map(t => {
+          const hay = normalizeHebrew(`${t.name} ${t.vehicle} ${t.note || ''} ${t.mkt}`);
+          let score = 0;
+          tokens.forEach(tok => {
+            if (hasWordMatch(hay, tok)) score += 10;
+            else if (tok.length >= 3 && hay.includes(tok)) score += 6;
+          });
+          return { t, score };
+        }).filter(x => x.score > 0).sort((a, b) => b.score - a.score);
+
+        return scored.slice(0, 5).map(x => x.t);
+      }
+
       function answerAssistantQuery(rawQuery) {
         const q = normalizeHebrew(rawQuery);
         if (!q) return;
 
         // 1. Check weight-capacity question (e.g. "איזה רכב מעמיס 2000 קג" or "2 טון")
-        const isWeightAsk = /(משקל|העמסה|להעמיס|מעמיס|קילו|קג|טון)/.test(q);
+        const isWeightAsk = /(משקל|העמסה|להעמיס|מעמיס|קילו|קג|טון)/.test(q) && !/(מקט|מגבה)/.test(q);
         const numMatch = rawQuery.match(/(\d+(?:[.,]\d+)?)/);
         const matchedVehicles = VEHICLE_DIMENSIONS.filter(v =>
           v.aliases.some(alias => q.includes(normalizeHebrew(alias)))
@@ -3464,7 +3919,7 @@
         if (isWeightAsk && numMatch && matchedVehicles.length === 0) {
           let requestedKg = parseFloat(numMatch[1].replace(',', '.'));
           if (q.includes('טון') && requestedKg < 50) requestedKg = requestedKg * 1000;
-          const suitable = VEHICLE_DIMENSIONS.filter(v => v.weight >= requestedKg).sort((a, b) => a.weight - b.weight);
+          const suitable = VEHICLE_DIMENSIONS.filter(v => typeof v.weight === "number" && v.weight >= requestedKg).sort((a, b) => a.weight - b.weight);
           if (suitable.length > 0) {
             const cards = suitable.map(buildVehicleCardHtml).join('');
             appendAssistantMessage('bot', `
@@ -3482,8 +3937,21 @@
           }
         }
 
-        // 2. Specific vehicle dimensions query
-        if (matchedVehicles.length > 0) {
+        // 1.5 Driver Tools & Part Numbers (מק״טים) Direct Lookup — לפני בדיקת מידות כדי שלא ייחטף ע״י שם רכב
+        const matchedDriverTools = searchDriverToolsByQuery(rawQuery);
+        if (matchedDriverTools.length > 0) {
+          const cards = matchedDriverTools.map(buildDriverToolCardHtml).join('');
+          appendAssistantMessage('bot', `
+            <p class="font-bold text-xs">🧰 מתוך טבלת כלי הנהג והמק״טים (${matchedDriverTools.length} תוצאות):</p>
+            <div class="space-y-2">${cards}</div>
+            <button type="button" data-open-driver-tools="${escapeHtml(rawQuery)}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold transition">🧰 פתח טבלת כלי נהג המלאה</button>
+          `);
+          return;
+        }
+
+        // 2. Specific vehicle dimensions query (רק אם מדובר במידות/משקל או בשם רכב ללא כוונת תקלה/מק״ט/שירות אחרת)
+        const hasNonDimensionIntent = /(מקט|כלי נהג|מגבה|מפתח|מטף|אפוד|משולש|כיסוי|ברזנט|טכוגרף|פנצר|תקלה|תאונה|גרירה|מוסך|טיפול|דלק|מצבר|טסט|צקלקה|ביקורת|דוח)/.test(q);
+        if (matchedVehicles.length > 0 && !hasNonDimensionIntent) {
           const cards = matchedVehicles.map(buildVehicleCardHtml).join('');
           appendAssistantMessage('bot', `
             <p class="font-bold text-xs">נתוני המידות וההעמסה עבור ${matchedVehicles.map(v => escapeHtml(v.name)).join(', ')}:</p>
@@ -3498,21 +3966,63 @@
           const summaryRows = VEHICLE_DIMENSIONS.map(v =>
             `<div class="flex items-center justify-between py-1 border-b border-slate-100 dark:border-slate-700/60 last:border-0 text-[11px]">
               <span class="font-bold">${escapeHtml(v.name)}</span>
-              <span class="text-slate-600 dark:text-slate-300">${v.weight.toLocaleString('he-IL')} ק״ג | אורך ${escapeHtml(v.length)}</span>
+              <span class="text-slate-600 dark:text-slate-300">${escapeHtml(formatVehicleWeight(v.weight))} | אורך ${escapeHtml(v.length)}</span>
             </div>`
           ).join('');
           appendAssistantMessage('bot', `
-            <p class="font-bold text-xs">ריכוז מידות כלי רכב צה״ל (8 דגמים):</p>
+            <p class="font-bold text-xs">ריכוז מידות כלי רכב צה״ל (${VEHICLE_DIMENSIONS.length} דגמים):</p>
             <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700">${summaryRows}</div>
             <p class="text-[11px] text-slate-500 dark:text-slate-400">אפשר לשאול אותי על דגם ספציפי (למשל "מידות של האמר") או לפי משקל (למשל "איזה רכב מעמיס 2000 ק״ג?").</p>
-            <a href="${DIMENSION_SHEET_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-idf-700 hover:bg-idf-600 dark:bg-yellow-400 dark:hover:bg-yellow-300 text-white dark:text-slate-950 text-[11px] font-bold transition">📊 פתיחת טבלת המידות ב-Drive</a>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-open-vehicle-dims="" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold transition">🚛 פתח טבלת מידות מלאה (20 דגמים)</button>
+              <a href="${DIMENSION_SHEET_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 text-slate-800 dark:text-slate-100 text-[11px] font-bold transition">📊 קובץ Drive</a>
+            </div>
           `);
           return;
         }
 
         const rawTokens = getMeaningfulTokens(q);
 
-        // 3.5 Live Google Sheets Knowledge Base Search (high-precision word matching)
+        // 3.2 Built-in Operational FAQs (נהיגה נכונה מבק״א, נהיגה חשוכה, טכוגרף)
+        if (rawTokens.length > 0) {
+          const faqScored = BUILTIN_OPERATIONAL_FAQS.map(faq => {
+            const kwN = normalizeHebrew(faq.keywords + ' ' + faq.title);
+            let score = 0;
+            let strongHits = 0;
+            rawTokens.forEach(tok => {
+              if (hasWordMatch(kwN, tok)) {
+                score += isStrongToken(tok) ? 10 : 3;
+                if (isStrongToken(tok)) strongHits++;
+              }
+            });
+            return { faq, score, strongHits };
+          }).filter(x => x.strongHits >= 2 || x.score >= 16).sort((a, b) => b.score - a.score);
+
+          if (faqScored.length > 0) {
+            const f = faqScored[0].faq;
+            const actionBtn = f.url
+              ? `<a href="${escapeHtml(f.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-idf-700 hover:bg-idf-600 text-white text-[11px] font-bold transition">${escapeHtml(f.urlLabel || 'פתח')}</a>`
+              : (f.copyValue ? `<button type="button" data-copy-text="${escapeHtml(f.copyValue)}" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold transition">${escapeHtml(f.copyLabel || 'העתק')}</button>` : '');
+            const waShare = `https://wa.me/?text=${encodeURIComponent(`*${f.title}*\n${f.answer}`)}`;
+            appendAssistantMessage('bot', `
+              <div class="p-3 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/60 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-extrabold text-xs text-slate-900 dark:text-white">${escapeHtml(f.title)}</span>
+                  <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-600 text-white shrink-0">נוהל מעודכן</span>
+                </div>
+                <p class="text-xs text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-line">${escapeHtml(f.answer)}</p>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  ${actionBtn}
+                  <button type="button" data-copy-text="${escapeHtml(f.title + '\n' + f.answer)}" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-[11px] font-bold transition">📋 העתק</button>
+                  <a href="${waShare}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition">💬 וואטסאפ</a>
+                </div>
+              </div>
+            `);
+            return;
+          }
+        }
+
+        // 3.5 Live Google Sheets Knowledge Base Search (high-precision word matching, top 2 close matches)
         if (liveKnowledgeBase.length > 0 && rawTokens.length > 0) {
           const cleanPhrase = rawTokens.join(' ');
           const kbScored = liveKnowledgeBase.map(kb => {
@@ -3548,10 +4058,12 @@
               : (hasDirectMatch && strongMatchedTokens >= 1 && coverage >= 0.5 && score >= 14);
 
             return { kb, score, passesCoverage };
-          }).filter(x => x.passesCoverage).sort((a, b) => b.score - a.score).slice(0, 1);
+          }).filter(x => x.passesCoverage).sort((a, b) => b.score - a.score);
 
           if (kbScored.length > 0) {
-            const kbHtml = kbScored.map(s => buildKbResultHtml(s.kb)).join('');
+            const topScore = kbScored[0].score;
+            const selectedKb = kbScored.filter((x, i) => i === 0 || (i === 1 && x.score >= topScore * 0.78));
+            const kbHtml = selectedKb.map(s => buildKbResultHtml(s.kb)).join('');
             appendAssistantMessage('bot', `
               <p class="font-bold text-xs">מתוך מאגר התשובות של הפורטל:</p>
               <div class="space-y-2">${kbHtml}</div>
@@ -3560,7 +4072,7 @@
           }
         }
 
-        // 4. Smart Portal Links & Services Search (high-precision word matching)
+        // 4. Smart Portal Links & Services Search (high-precision word matching, top 2 close matches)
         if (rawTokens.length > 0) {
           const cleanPhrase = rawTokens.join(' ');
           const expandedTokens = new Set();
@@ -3613,28 +4125,31 @@
               : (hasDirectMatch && coverage >= 0.5 && score >= 11);
 
             return { item, score, passesCoverage };
-          }).filter(x => x.passesCoverage).sort((a, b) => b.score - a.score).slice(0, 1);
+          }).filter(x => x.passesCoverage).sort((a, b) => b.score - a.score);
 
           if (scored.length > 0) {
-            const cardsHtml = scored.map(s => buildPortalResultHtml(s.item)).join('');
+            const topScore = scored[0].score;
+            const picked = scored.filter((x, i) => i === 0 || (i === 1 && x.score >= topScore * 0.8));
+            const cardsHtml = picked.map(s => buildPortalResultHtml(s.item)).join('');
             appendAssistantMessage('bot', `
-              <p class="font-bold text-xs">התוצאה המתאימה ביותר בפורטל:</p>
+              <p class="font-bold text-xs">${picked.length > 1 ? 'התוצאות המתאימות ביותר בפורטל:' : 'התוצאה המתאימה ביותר בפורטל:'}</p>
               <div class="space-y-2">${cardsHtml}</div>
             `);
             return;
           }
         }
 
-        // 5. Fallback
+        // 5. Smarter Fallback with Quick Tool Actions + 24/6 Support
         logUnansweredQuestion(rawQuery);
         appendAssistantMessage('bot', `
-          <p class="text-xs font-semibold">לא מצאתי תשובה מדויקת לשאלה הזו במאגר. נסה לנסח שנית או לכתוב מילת מפתח קצרה יותר (כמו "אלדן", "דו״ח", "קוגול", "דלק" או שם רכב למידות).</p>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400">השאלה תועדה כדי שנוכל להוסיף לה תשובה במאגר.</p>
-          <p class="text-[11px] text-slate-600 dark:text-slate-300">צריך מענה אנושי מהיר? יניב פרץ זמין 24/6:</p>
+          <p class="text-xs font-semibold">לא מצאתי תשובה מדויקת לשאלה הזו במאגר. אפשר לנסות מילת מפתח קצרה יותר (כמו "מק״ט פורד", "טכוגרף", "אלדן", "דו״ח", "קוגול" או "מידות DAF") או לפתוח ישירות אחד הכלים:</p>
           <div class="flex flex-wrap gap-1.5">
-            <a href="https://wa.me/972537575726" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-idf-700 text-white text-[11px] font-bold">💬 וואטסאפ ליניב</a>
+            <button type="button" data-open-driver-tools="" class="px-2.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold transition">🧰 טבלת מק״טים</button>
+            <button type="button" data-quick-ask="מידות כלי רכב" class="px-2.5 py-1.5 rounded-lg bg-indigo-100 dark:bg-indigo-900/60 text-indigo-800 dark:text-indigo-200 text-[11px] font-bold transition">🚛 טבלת מידות</button>
+            <a href="https://wa.me/972537575726" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-idf-700 text-white text-[11px] font-bold">💬 וואטסאפ ליניב (24/6)</a>
             <a href="tel:0537575726" data-phone-copy="0537575726" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">📞 0537575726</a>
           </div>
+          <p class="text-[10px] text-slate-500 dark:text-slate-400">השאלה תועדה אוטומטית (ללא פרטים אישיים) כדי שנשפר את המאגר.</p>
         `);
       }
 
@@ -5585,14 +6100,509 @@
           document.getElementById('dockBtnEmergency')?.addEventListener('click', openEmergencyWizard);
           document.getElementById('dockBtnTemplates')?.addEventListener('click', openTemplatesModal);
 
+
+          // 6. Collapsible Smart Field Tools ("עוד 4 כלים +")
+          const btnToggleMoreTools = document.getElementById('btnToggleMoreTools');
+          let extraToolsOpen = false;
+          btnToggleMoreTools?.addEventListener('click', () => {
+            extraToolsOpen = !extraToolsOpen;
+            document.querySelectorAll('#smartFieldToolsStrip [data-extra-tool="1"]').forEach(el => {
+              el.classList.toggle('hidden', !extraToolsOpen);
+            });
+            btnToggleMoreTools.textContent = extraToolsOpen ? 'הצג פחות −' : 'עוד 4 כלים +';
+          });
+
+          // 7. Expandable Card Descriptions ("קרא עוד" / "הסתר")
+          document.addEventListener('click', (e) => {
+            const tgl = e.target.closest('button[data-action="toggle-desc"]');
+            if (!tgl) return;
+            const pEl = tgl.previousElementSibling;
+            if (!pEl) return;
+            const collapsed = pEl.classList.toggle('line-clamp-2');
+            tgl.textContent = collapsed ? 'קרא עוד' : 'הסתר';
+          });
+
+          // 8. 1-Tap GPS Location Share to WhatsApp inside Emergency Wizard
+          const btnWizShareGps = document.getElementById('btnWizShareGps');
+          btnWizShareGps?.addEventListener('click', () => {
+            if (!navigator.geolocation) {
+              showToast('המכשיר או הדפדפן אינם תומכים בשליפת מיקום GPS.');
+              return;
+            }
+            const origText = btnWizShareGps.innerHTML;
+            btnWizShareGps.innerHTML = '<span>📡 מאתר מיקום GPS מדויק...</span>';
+            btnWizShareGps.disabled = true;
+            navigator.geolocation.getCurrentPosition(
+              (pos) => {
+                btnWizShareGps.innerHTML = origText;
+                btnWizShareGps.disabled = false;
+                const lat = pos.coords.latitude.toFixed(6);
+                const lng = pos.coords.longitude.toFixed(6);
+                const msg = `📍 *מיקום נוכחי לחילוץ / גרירה:*\nקואורדינטות: ${lat}, ${lng}\n🚗 ניווט ב-Waze: https://waze.com/ul?ll=${lat},${lng}&navigate=yes\n🗺️ מפות Google: https://maps.google.com/?q=${lat},${lng}`;
+                window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+                copyTextToClipboard(msg, 'קישור המיקום הועתק ונפתח בוואטסאפ 📍');
+              },
+              () => {
+                btnWizShareGps.innerHTML = origText;
+                btnWizShareGps.disabled = false;
+                showToast('לא ניתן לאתר מיקום. יש לאשר הרשאת מיקום (GPS) בדפדפן.');
+              },
+              { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 }
+            );
+          });
+
+          // 9. Instant-Action Search Dropdown (2+ chars)
+          const instantDropdown = document.getElementById('instantSearchDropdown');
+          function hideInstantDropdown() {
+            instantDropdown?.classList.add('hidden');
+          }
+          function renderInstantDropdown(rawQ) {
+            if (!instantDropdown) return;
+            const q = (rawQ || '').trim();
+            if (q.length < 2) {
+              hideInstantDropdown();
+              return;
+            }
+            const qLower = q.toLowerCase();
+            const dtMatches = (typeof getAllDriverTools === 'function' ? getAllDriverTools() : []).filter(dt => {
+              const hay = `${dt.name || ''} ${dt.vehicle || ''} ${dt.mkt || ''} ${dt.note || ''} מקט כלי נהג`.toLowerCase();
+              return hay.includes(qLower) || (qLower.replace(/[^\d]/g, '').length >= 4 && dt.mkt.includes(qLower.replace(/[^\d]/g, '')));
+            }).slice(0, 2);
+            const dtRowsHtml = dtMatches.map(dt => `
+              <div class="px-3.5 py-2.5 bg-amber-50/60 dark:bg-amber-950/25 hover:bg-amber-50 dark:hover:bg-amber-950/40 flex items-center justify-between gap-2 text-right">
+                <button type="button" data-instant-dt="${escapeHtml(dt.name)}" class="min-w-0 flex-1 text-right">
+                  <div class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white truncate">🧰 ${escapeHtml(dt.name)}</div>
+                  <div class="text-[11px] text-slate-600 dark:text-slate-300 truncate">${escapeHtml(dt.vehicle)} · מק״ט <span dir="ltr" class="font-mono font-bold">${escapeHtml(dt.mkt)}</span></div>
+                </button>
+                <button type="button" data-copy-text="${escapeHtml(dt.mkt)}" class="px-2.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold shrink-0">📋 ${escapeHtml(dt.mkt)}</button>
+              </div>
+            `).join('');
+
+            const matches = (state.links || []).filter(item => {
+              const hay = `${item.title || ''} ${item.tags || ''} ${item.phone || ''} ${item.subCategory || ''}`.toLowerCase();
+              return hay.includes(qLower);
+            }).slice(0, 4);
+
+            const rowsHtml = matches.map(item => {
+              const cleanPhone = (item.phone || '').trim().replace(/^tel:/, '');
+              const phoneBtn = cleanPhone
+                ? `<a href="tel:${escapeHtml(cleanPhone.replace(/\s+/g, ''))}" data-phone-copy="${escapeHtml(cleanPhone)}" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold shrink-0">📞 ${escapeHtml(cleanPhone)}</a>`
+                : '';
+              const waHref = item.whatsappUrl || (item.url && item.url.includes('wa.me') ? item.url : '');
+              const waBtn = waHref
+                ? `<a href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-idf-700 hover:bg-idf-600 text-white text-[11px] font-extrabold shrink-0">💬 וואטסאפ</a>`
+                : (item.url && !cleanPhone ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-idf-700 hover:bg-idf-600 text-white text-[11px] font-extrabold shrink-0">🔗 פתח</a>` : '');
+              return `
+                <div class="px-3.5 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-800/80 flex items-center justify-between gap-2 text-right">
+                  <button type="button" data-instant-pick="${escapeHtml(item.id)}" class="min-w-0 flex-1 text-right">
+                    <div class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white truncate">${escapeHtml(item.title)}</div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(item.subCategory || '')}</div>
+                  </button>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    ${phoneBtn}
+                    ${waBtn}
+                  </div>
+                </div>
+              `;
+            }).join('');
+
+            const aiRow = `
+              <button type="button" id="btnInstantAskAi" class="w-full px-3.5 py-2.5 bg-idf-50/90 dark:bg-idf-950/60 hover:bg-idf-100 dark:hover:bg-idf-900/70 flex items-center justify-between gap-2 text-right transition">
+                <span class="text-xs font-extrabold text-idf-900 dark:text-yellow-300 truncate">🤖 שאל את העוזר החכם על "${escapeHtml(q)}"</span>
+                <span class="text-[11px] font-extrabold text-idf-700 dark:text-yellow-400 shrink-0">פתיחה ←</span>
+              </button>
+            `;
+            instantDropdown.innerHTML = dtRowsHtml + rowsHtml + aiRow;
+            instantDropdown.classList.remove('hidden');
+          }
+
+          searchInput.addEventListener('input', (e) => renderInstantDropdown(e.target.value));
+          searchInput.addEventListener('focus', () => {
+            if (searchInput.value.trim().length >= 2) renderInstantDropdown(searchInput.value);
+          });
+          btnClearSearch.addEventListener('click', hideInstantDropdown);
+          document.addEventListener('click', (e) => {
+            if (!e.target.closest('#instantSearchDropdown') && e.target !== searchInput) {
+              hideInstantDropdown();
+            }
+          });
+          instantDropdown?.addEventListener('click', (e) => {
+            if (e.target.closest('#btnInstantAskAi')) {
+              const q = searchInput.value.trim();
+              hideInstantDropdown();
+              if (!q) return;
+              assistantModal.classList.remove('hidden');
+              loadLiveKnowledgeBase(true);
+              appendAssistantMessage('user', escapeHtml(q));
+              answerAssistantQuery(q);
+              return;
+            }
+            const pick = e.target.closest('button[data-instant-pick]');
+            if (pick) {
+              const found = state.links.find(l => l.id === pick.getAttribute('data-instant-pick'));
+              hideInstantDropdown();
+              if (found) {
+                state.viewMode = 'category';
+                state.activeCategory = found.category;
+                state.activeSubCategory = 'all';
+                state.searchQuery = found.title;
+                searchInput.value = found.title;
+                btnClearSearch.classList.remove('hidden');
+                renderAll();
+              }
+            }
+          });
+
+          // 10. 1-Tap Fleet Status WhatsApp Report inside Fleet Maintenance Modal
+          document.getElementById('btnShareFleetWhatsapp')?.addEventListener('click', () => {
+            let list = [];
+            try { list = JSON.parse(localStorage.getItem('idf_fleet_maintenance_v1') || '[]'); } catch (_) {}
+            if (!Array.isArray(list) || !list.length) {
+              showToast('אין עדיין רכבים בטבלת הטיפולים לשליחה.');
+              return;
+            }
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const daysDiff = (iso) => {
+              if (!iso) return null;
+              const d = new Date(iso + 'T00:00:00');
+              if (isNaN(d.getTime())) return null;
+              return Math.ceil((d.getTime() - today.getTime()) / 86400000);
+            };
+            const lines = [`🔧 *דוח סטטוס צי וטיפולים (${today.toLocaleDateString('he-IL')})*`, `סה״כ רכבים במעקב: ${list.length}`];
+            let flagged = 0;
+            list.forEach(v => {
+              const name = [v.milPlate ? 'צ׳ ' + v.milPlate : '', v.civPlate || '', v.model || ''].filter(Boolean).join(' · ') || 'רכב';
+              const alerts = [];
+              const checks = [
+                ['טיפול', v.nextServiceDate],
+                ['טסט', v.testDate],
+                ['ביקורת חורף', v.winterDate],
+                ['ביקורת נוספת', v.otherDate]
+              ];
+              checks.forEach(([lbl, dt]) => {
+                const diff = daysDiff(dt);
+                if (diff !== null && diff <= 30) {
+                  alerts.push(diff < 0 ? `${lbl} באיחור (${dt})` : `${lbl} בעוד ${diff} ימים (${dt})`);
+                }
+              });
+              const curKm = Number(v.currentKm);
+              const nxtKm = Number(v.nextServiceKm);
+              if (curKm > 0 && nxtKm > 0 && (nxtKm - curKm) <= 1500) {
+                alerts.push(curKm >= nxtKm ? `חריגת ק״מ לטיפול (${curKm}/${nxtKm})` : `נותרו ${nxtKm - curKm} ק״מ לטיפול`);
+              }
+              if (alerts.length) {
+                flagged++;
+                lines.push(`• *${name}*: ${alerts.join(' | ')}`);
+              }
+            });
+            if (flagged === 0) {
+              lines.push('✅ כל הרכבים בטבלה תקינים וללא התראות ל-30 הימים הקרובים.');
+            }
+            const msg = lines.join('\n');
+            window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+            copyTextToClipboard(msg, 'דוח סטטוס הצי הועתק ונפתח בוואטסאפ 💬');
+          });
+
           document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
               emergencyWizardModal?.classList.add('hidden');
               templatesModal?.classList.add('hidden');
+              hideInstantDropdown();
             }
           });
         })();
       });
-  </script>
+  
+      // ============================================================
+      // Driver Tools & Part Numbers (טבלת כלי נהג ומק״טים) Controller
+      // ============================================================
+      (function initDriverToolsModal() {
+        const modal = document.getElementById('driverToolsModal');
+        const btnOpen = document.getElementById('btnOpenDriverTools');
+        const btnClose = document.getElementById('btnCloseDriverTools');
+        const searchInput = document.getElementById('driverToolsSearchInput');
+        const listBody = document.getElementById('driverToolsListBody');
+        const countLabel = document.getElementById('driverToolsCountLabel');
+        const catTabs = document.getElementById('driverToolsCategoryTabs');
+        const btnShareWa = document.getElementById('btnShareDriverToolsWa');
+        const btnToggleAdd = document.getElementById('btnToggleAddDriverTool');
+        const addForm = document.getElementById('driverToolAddForm');
+
+        if (!modal || !listBody) return;
+
+        let activeCat = 'all';
+        const CAT_LABELS = {
+          safety: { text: 'בטיחות וחובה', cls: 'bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-200' },
+          recovery: { text: 'חילוץ וגרירה', cls: 'bg-orange-100 text-orange-800 dark:bg-orange-900/40 dark:text-orange-200' },
+          jacks: { text: 'מגבים ומפתחות', cls: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200' },
+          tools: { text: 'טכוגרף וכלים', cls: 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200' },
+          field: { text: 'שטח וניקיון', cls: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200' },
+          custom: { text: 'מק״ט אישי', cls: 'bg-cyan-100 text-cyan-800 dark:bg-cyan-900/40 dark:text-cyan-200' }
+        };
+
+        function getFilteredTools() {
+          const q = (searchInput?.value || '').trim().toLowerCase();
+          const qDigits = q.replace(/\D/g, '');
+          return getAllDriverTools().filter(item => {
+            if (activeCat !== 'all' && item.cat !== activeCat) return false;
+            if (!q) return true;
+            const hay = `${item.name} ${item.vehicle} ${item.mkt} ${item.note || ''}`.toLowerCase();
+            return hay.includes(q) || (qDigits.length >= 3 && item.mkt.includes(qDigits));
+          });
+        }
+
+        function renderDriverTools() {
+          const rows = getFilteredTools();
+          if (countLabel) countLabel.textContent = `מציג ${rows.length} מתוך ${getAllDriverTools().length} פריטים`;
+
+          if (rows.length === 0) {
+            listBody.innerHTML = `
+              <div class="py-10 text-center space-y-2">
+                <div class="text-3xl">🔍</div>
+                <p class="text-sm font-bold text-slate-700 dark:text-slate-200">לא נמצאו מק״טים התואמים לחיפוש</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">אפשר לנסות שם רכב אחר (פורד, האמר, סופה, דאף) או להוסיף מק״ט אישי חדש.</p>
+              </div>
+            `;
+            return;
+          }
+
+          listBody.innerHTML = rows.map(item => {
+            const badge = CAT_LABELS[item.cat] || CAT_LABELS.custom;
+            const shareText = `🧰 *${item.name}*\nמק״ט: ${item.mkt}\nדגם/ייעוד: ${item.vehicle}${item.note ? '\nהערה: ' + item.note : ''}`;
+            const waHref = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+            const delBtn = item.isCustom
+              ? `<button type="button" data-dt-del="${escapeHtml(item.id)}" title="מחיקת מק״ט אישי" class="px-2 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 dark:bg-rose-900/40 text-rose-700 dark:text-rose-200 text-xs font-bold transition">🗑️</button>`
+              : '';
+            return `
+              <div class="p-3 rounded-2xl bg-slate-50/90 dark:bg-slate-800/70 border border-slate-200/90 dark:border-slate-700/80 hover:border-idf-400 dark:hover:border-amber-400/60 transition flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-sm font-extrabold text-slate-900 dark:text-white">${escapeHtml(item.name)}</span>
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold ${badge.cls}">${badge.text}</span>
+                  </div>
+                  <div class="text-xs text-slate-600 dark:text-slate-300 mt-1 flex items-center gap-2 flex-wrap">
+                    <span>🚗 ${escapeHtml(item.vehicle)}</span>
+                    ${item.note ? `<span class="text-amber-700 dark:text-amber-300 font-semibold">• ${escapeHtml(item.note)}</span>` : ''}
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0 justify-end">
+                  <span dir="ltr" class="px-2.5 py-1.5 rounded-xl bg-slate-900 dark:bg-slate-950 text-amber-300 font-mono font-extrabold text-xs sm:text-sm tracking-wider select-all">${escapeHtml(item.mkt)}</span>
+                  <button type="button" data-copy-text="${escapeHtml(item.mkt)}" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-700 hover:bg-idf-50 dark:hover:bg-slate-600 text-slate-800 dark:text-white border border-slate-300 dark:border-slate-600 text-xs font-extrabold transition active:scale-95">📋 העתק</button>
+                  <a href="${waHref}" target="_blank" rel="noopener noreferrer" title="שלח לוואטסאפ" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition active:scale-95">💬</a>
+                  ${delBtn}
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        function openDriverToolsModal(prefillQuery) {
+          modal.classList.remove('hidden');
+          if (typeof prefillQuery === 'string' && searchInput) {
+            searchInput.value = prefillQuery;
+          }
+          renderDriverTools();
+          setTimeout(() => searchInput?.focus(), 60);
+        }
+
+        function closeDriverToolsModal() {
+          modal.classList.add('hidden');
+        }
+
+        window.openDriverToolsModal = openDriverToolsModal;
+
+        btnOpen?.addEventListener('click', () => openDriverToolsModal(''));
+        btnClose?.addEventListener('click', closeDriverToolsModal);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeDriverToolsModal();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeDriverToolsModal();
+        });
+
+        searchInput?.addEventListener('input', renderDriverTools);
+
+        catTabs?.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-dt-cat]');
+          if (!btn) return;
+          activeCat = btn.getAttribute('data-dt-cat') || 'all';
+          catTabs.querySelectorAll('.dt-cat-pill').forEach(p => {
+            const isActive = p.getAttribute('data-dt-cat') === activeCat;
+            p.className = isActive
+              ? 'dt-cat-pill px-3 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap bg-idf-700 text-white transition'
+              : 'dt-cat-pill px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition';
+          });
+          renderDriverTools();
+        });
+
+        btnToggleAdd?.addEventListener('click', () => {
+          addForm?.classList.toggle('hidden');
+          if (!addForm?.classList.contains('hidden')) document.getElementById('dtNewName')?.focus();
+        });
+
+        addForm?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = (document.getElementById('dtNewName')?.value || '').trim();
+          const mkt = (document.getElementById('dtNewMkt')?.value || '').trim();
+          const vehicle = (document.getElementById('dtNewVehicle')?.value || '').trim() || 'כללי';
+          if (!name || !mkt) return;
+          let custom = [];
+          try { custom = JSON.parse(localStorage.getItem(DRIVER_TOOLS_CUSTOM_KEY) || '[]') || []; } catch (err) {}
+          custom.unshift({ id: 'dt-custom-' + Date.now(), name, mkt, vehicle, cat: 'custom', note: 'נוסף אישית', isCustom: true });
+          try { localStorage.setItem(DRIVER_TOOLS_CUSTOM_KEY, JSON.stringify(custom)); } catch (err) {}
+          addForm.reset();
+          addForm.classList.add('hidden');
+          activeCat = 'all';
+          renderDriverTools();
+          if (typeof showToast === 'function') showToast('המק״ט נשמר בהצלחה בטבלה');
+        });
+
+        listBody.addEventListener('click', (e) => {
+          const delBtn = e.target.closest('[data-dt-del]');
+          if (delBtn) {
+            const delId = delBtn.getAttribute('data-dt-del');
+            let custom = [];
+            try { custom = JSON.parse(localStorage.getItem(DRIVER_TOOLS_CUSTOM_KEY) || '[]') || []; } catch (err) {}
+            custom = custom.filter(x => x.id !== delId);
+            try { localStorage.setItem(DRIVER_TOOLS_CUSTOM_KEY, JSON.stringify(custom)); } catch (err) {}
+            renderDriverTools();
+            if (typeof showToast === 'function') showToast('המק״ט האישי נמחק');
+          }
+        });
+
+        btnShareWa?.addEventListener('click', () => {
+          const rows = getFilteredTools();
+          if (rows.length === 0) return;
+          const lines = rows.slice(0, 35).map(r => `• ${r.name} (${r.vehicle}): *${r.mkt}*`);
+          const msg = `🧰 *טבלת כלי נהג ומק״טים (בלמ״ס)*\n\n${lines.join('\n')}\n\nמתוך פורטל קצין הרכב`;
+          window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+        });
+
+        // Delegate clicks from Smart Assistant & Instant Search to open Driver Tools modal
+        document.addEventListener('click', (e) => {
+          const openBtn = e.target.closest('[data-open-driver-tools]');
+          if (openBtn) {
+            document.getElementById('assistantModal')?.classList.add('hidden');
+            openDriverToolsModal('');
+            return;
+          }
+          const instantDt = e.target.closest('[data-instant-dt]');
+          if (instantDt) {
+            document.getElementById('instantSearchDropdown')?.classList.add('hidden');
+            openDriverToolsModal(instantDt.getAttribute('data-instant-dt') || '');
+          }
+        });
+      })();
+
+
+      // ============================================================
+      // Built-in Vehicle Dimensions Table (טבלת מידות 20 דגמים) Controller
+      // ============================================================
+      (function initVehicleDimsModal() {
+        const modal = document.getElementById('vehicleDimensionsModal');
+        const btnOpen = document.getElementById('btnOpenVehicleDims');
+        const btnClose = document.getElementById('btnCloseVehicleDims');
+        const searchInput = document.getElementById('vehicleDimsSearchInput');
+        const tbody = document.getElementById('vehicleDimsTableBody');
+        const countLabel = document.getElementById('vehicleDimsCountLabel');
+        const weightTabs = document.getElementById('vehicleDimsWeightTabs');
+
+        if (!modal || !tbody) return;
+        let activeWeight = 'all';
+
+        function renderDimsTable() {
+          const q = (searchInput?.value || '').trim().toLowerCase();
+          const rows = VEHICLE_DIMENSIONS.filter(v => {
+            if (activeWeight === 'lt1000' && !(typeof v.weight === 'number' && v.weight < 1000)) return false;
+            if (activeWeight === '1000to2000' && !(typeof v.weight === 'number' && v.weight >= 1000 && v.weight <= 2000)) return false;
+            if (activeWeight === 'gt2000' && !(typeof v.weight === 'number' && v.weight > 2000)) return false;
+            if (!q) return true;
+            const hay = `${v.name} ${(v.aliases || []).join(' ')} ${v.height} ${v.width} ${v.length}`.toLowerCase();
+            return hay.includes(q);
+          });
+
+          if (countLabel) countLabel.textContent = `מציג ${rows.length} מתוך ${VEHICLE_DIMENSIONS.length} דגמים`;
+
+          if (rows.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="6" class="py-10 text-center text-slate-500 dark:text-slate-400 font-bold">לא נמצאו דגמים התואמים לסינון</td></tr>';
+            return;
+          }
+
+          tbody.innerHTML = rows.map(v => {
+            const wLabel = formatVehicleWeight(v.weight);
+            const shareText = `🚛 *מידות ${v.name}*\nמשקל העמסה: ${wLabel}\nגובה ארגז: ${v.height}\nרוחב ארגז: ${v.width}\nאורך: ${v.length}${v.door && v.door !== '—' ? '\nדלת ארגז: ' + v.door : ''}`;
+            const waHref = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+            return `
+              <tr class="hover:bg-indigo-50/50 dark:hover:bg-slate-800/60 transition">
+                <td class="py-2.5 px-3 font-extrabold text-slate-900 dark:text-white">
+                  <div>${escapeHtml(v.name)}</div>
+                  ${v.door && v.door !== '—' ? `<div class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">דלת ארגז: ${escapeHtml(v.door)}</div>` : ''}
+                </td>
+                <td class="py-2.5 px-2.5 whitespace-nowrap">
+                  <span class="px-2 py-0.5 rounded-lg bg-indigo-100 dark:bg-indigo-900/50 text-indigo-800 dark:text-indigo-200 font-extrabold text-[11px]">${escapeHtml(wLabel)}</span>
+                </td>
+                <td class="py-2.5 px-2.5 text-slate-700 dark:text-slate-200 font-semibold">${escapeHtml(v.height)}</td>
+                <td class="py-2.5 px-2.5 text-slate-700 dark:text-slate-200 font-semibold whitespace-nowrap">${escapeHtml(v.width)}</td>
+                <td class="py-2.5 px-2.5 text-slate-700 dark:text-slate-200 font-semibold whitespace-nowrap">${escapeHtml(v.length)}</td>
+                <td class="py-2.5 px-2.5 whitespace-nowrap">
+                  <div class="flex items-center gap-1">
+                    <button type="button" data-copy-text="${escapeHtml(shareText)}" title="העתק מידות" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-[11px] font-bold transition">📋</button>
+                    <a href="${waHref}" target="_blank" rel="noopener noreferrer" title="שתף לוואטסאפ" class="px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition">💬</a>
+                  </div>
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
+
+        function openVehicleDimsModal() {
+          modal.classList.remove('hidden');
+          renderDimsTable();
+          setTimeout(() => searchInput?.focus(), 60);
+        }
+
+        window.openVehicleDimsModal = openVehicleDimsModal;
+
+        btnOpen?.addEventListener('click', openVehicleDimsModal);
+        btnClose?.addEventListener('click', () => modal.classList.add('hidden'));
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) modal.classList.add('hidden');
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !modal.classList.contains('hidden')) modal.classList.add('hidden');
+        });
+
+        searchInput?.addEventListener('input', renderDimsTable);
+
+        weightTabs?.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-vd-weight]');
+          if (!btn) return;
+          activeWeight = btn.getAttribute('data-vd-weight') || 'all';
+          weightTabs.querySelectorAll('.vd-w-pill').forEach(p => {
+            const isActive = p.getAttribute('data-vd-weight') === activeWeight;
+            p.className = isActive
+              ? 'vd-w-pill px-3 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap bg-indigo-600 text-white transition'
+              : 'vd-w-pill px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition';
+          });
+          renderDimsTable();
+        });
+
+        // Open built-in table from Smart Assistant or when clicking the vehicle-dimensions card link
+        document.addEventListener('click', (e) => {
+          if (e.target.closest('[data-open-vehicle-dims]')) {
+            document.getElementById('assistantModal')?.classList.add('hidden');
+            openVehicleDimsModal();
+            return;
+          }
+          const dimLink = e.target.closest('a[href*="1eRJrDZKOG_3oxZGjKxcgKF"]');
+          if (dimLink && !dimLink.closest('#vehicleDimensionsModal')) {
+            e.preventDefault();
+            openVehicleDimsModal();
+          }
+        });
+      })();
+
+</script>
 </body>
 </html>
