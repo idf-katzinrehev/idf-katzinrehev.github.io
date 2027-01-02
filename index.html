@@ -788,46 +788,304 @@
     </div>
   </div>
 
-  <!-- Vehicle Handover / Return Checklist Modal -->
-  <div id="handoverModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-    <div class="bg-white dark:bg-slate-900 border border-emerald-300/60 dark:border-emerald-800/60 rounded-2xl max-w-xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-emerald-50/70 dark:bg-emerald-950/30">
-        <div class="flex items-center gap-2.5">
-          <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-base">📋</span>
-          <div>
-            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">צ׳ק-ליסט מסירה והחזרת רכב</h3>
-            <p class="text-[11px] text-slate-600 dark:text-slate-400">תיעוד מסודר של מצב הרכב, דלק, ק״מ וציוד חובה לשליחה בוואטסאפ</p>
+  <!-- Vehicle Handover / Return Digital Form Modal (טופס ניפוק וזיכוי רכב) -->
+  <div id="handoverModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-3">
+    <div class="bg-white dark:bg-slate-900 border border-emerald-400/50 dark:border-emerald-800/70 rounded-t-3xl sm:rounded-3xl max-w-4xl w-full max-h-[94vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- Header -->
+      <div class="bg-gradient-to-l from-slate-900 via-idf-900 to-emerald-950 text-white px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-10 h-10 rounded-2xl bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 flex items-center justify-center text-xl shrink-0">✍️</span>
+          <div class="min-w-0">
+            <h3 class="text-sm sm:text-base font-black truncate">טופס ניפוק וזיכוי רכב שכור / יר״מ / צבאי</h3>
+            <p class="text-[11px] sm:text-xs text-emerald-100/90 truncate">חתימה דיגיטלית באצבע, תרשים מכות אינטראקטיבי, שמירה מקומית ושליחה לנהג</p>
           </div>
         </div>
-        <button id="btnCloseHandover" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800 transition">✕</button>
+        <button id="btnCloseHandover" type="button" title="סגירה" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition shrink-0">✕</button>
       </div>
-      <div class="p-4 sm:p-5 overflow-y-auto space-y-3.5">
-        <div class="grid grid-cols-2 gap-2">
-          <select id="hoType" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold px-3 py-2 text-slate-900 dark:text-white">
-            <option value="מסירת רכב לנהג">מסירת רכב לנהג</option>
-            <option value="החזרת רכב מנהג">החזרת רכב מנהג</option>
-            <option value="ביקורת תקינות שבועית">ביקורת תקינות שבועית</option>
-          </select>
-          <input id="hoPlate" type="text" placeholder="מספר רכב (צ׳ / אזרחי)" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs px-3 py-2 text-slate-900 dark:text-white" />
-          <input id="hoDriver" type="text" placeholder="שם הנהג המקבל / מחזיר" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs px-3 py-2 text-slate-900 dark:text-white" />
-          <input id="hoKm" type="number" inputmode="numeric" placeholder="קילומטראז׳ נוכחי" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs px-3 py-2 text-slate-900 dark:text-white" />
-          <select id="hoFuel" class="col-span-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold px-3 py-2 text-slate-900 dark:text-white">
-            <option value="מלא (4/4)">מפלס דלק: מלא (4/4)</option>
-            <option value="שלושה רבעים (3/4)">מפלס דלק: שלושה רבעים (3/4)</option>
-            <option value="חצי מיכל (1/2)">מפלס דלק: חצי מיכל (1/2)</option>
-            <option value="רבע מיכל (1/4)">מפלס דלק: רבע מיכל (1/4)</option>
-            <option value="נורת דלק / כמעט ריק">מפלס דלק: נורת דלק / כמעט ריק</option>
-          </select>
+
+      <!-- Mode Tabs: Active Form vs Saved Open/Closed Records -->
+      <div class="px-4 py-2 bg-slate-100 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-1.5">
+          <button id="btnHoTabForm" type="button" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-600 text-white transition">📝 טופס פעיל</button>
+          <button id="btnHoTabArchive" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">📂 ניפוקים פתוחים וארכיון (<span id="hoArchiveCount">0</span>)</button>
         </div>
-        <div id="hoChecksGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
-        <textarea id="hoNotes" rows="2" placeholder="פירוט שריטות, מכות קיימות או חוסרים בציוד..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs px-3 py-2 text-slate-900 dark:text-white"></textarea>
+        <span class="text-[10px] sm:text-[11px] font-bold text-slate-500 dark:text-slate-400 hidden sm:inline">🔒 נשמר מקומית במכשיר בלבד (בלמ״ס)</span>
       </div>
-      <div class="px-4 sm:px-5 py-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/90 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <button id="btnCopyHandover" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition">📋 העתק סיכום</button>
-          <button id="btnWhatsappHandover" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition shadow-sm">💬 שלח לוואטסאפ</button>
+
+      <!-- TAB 1: ACTIVE FORM -->
+      <div id="hoFormPanel" class="flex-1 overflow-y-auto p-3.5 sm:p-5 space-y-4">
+        <!-- Top Vehicle Details Grid -->
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-xs font-black text-slate-800 dark:text-white">פרטי הרכב והניפוק</span>
+            <select id="hoType" class="rounded-xl border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/50 text-xs font-extrabold px-3 py-1.5 text-emerald-900 dark:text-emerald-200">
+              <option value="ניפוק רכב (החתמה)">🟢 שלב: ניפוק רכב (החתמה)</option>
+              <option value="זיכוי רכב (החזרה)">🔵 שלב: זיכוי רכב (החזרה)</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <div>
+              <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">תאריך ניפוק</label>
+              <input id="hoDate" type="date" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs px-2.5 py-2 text-slate-900 dark:text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">מסגרת (בלמ״ס)</label>
+              <input id="hoUnit" type="text" placeholder="מחלקה / מדור" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs px-2.5 py-2 text-slate-900 dark:text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">סוג רכב</label>
+              <input id="hoVehicleType" type="text" placeholder="שכור / יר״מ / צבאי + דגם" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs px-2.5 py-2 text-slate-900 dark:text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">מס׳ רכב *</label>
+              <input id="hoPlate" type="text" placeholder="מספר רישוי / צ׳" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold px-2.5 py-2 text-slate-900 dark:text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">מד אוץ בניפוק (ק״מ)</label>
+              <input id="hoKm" type="number" inputmode="numeric" placeholder="למשל: 45200" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs px-2.5 py-2 text-slate-900 dark:text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">ק״מ לטיפול הבא / תוקף טסט</label>
+              <input id="hoNextService" type="text" placeholder="למשל: 60,000 / 08.2027" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs px-2.5 py-2 text-slate-900 dark:text-white" />
+            </div>
+          </div>
         </div>
-        <button id="btnResetHandover" type="button" class="px-3 py-2 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition">🔄 איפוס</button>
+
+        <!-- Section 1: Equipment (זיווד הרכב - 10 Items) -->
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+          <div class="bg-slate-900 text-white px-3.5 py-2 flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-xs font-black">1. זיווד הרכב (יש לסמן V / X בניפוק ובזיכוי)</span>
+            <div class="flex items-center gap-1.5">
+              <button id="btnHoCheckAllIssue" type="button" class="px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-extrabold transition">✓ סמן הכל בניפוק</button>
+              <button id="btnHoCheckAllReturn" type="button" class="px-2 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[10px] font-extrabold transition">✓ סמן הכל בזיכוי</button>
+            </div>
+          </div>
+          <div id="hoChecksGrid" class="overflow-x-auto bg-white dark:bg-slate-900"></div>
+        </div>
+
+        <!-- Section 2: Vehicle Condition + Interactive Car Damage Diagram -->
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+          <div class="bg-slate-900 text-white px-3.5 py-2 text-xs font-black">
+            2. תקינות הרכב ובדיקת מכות, שפשופים ונזקים
+          </div>
+          <div class="p-3.5 bg-white dark:bg-slate-900 grid grid-cols-1 md:grid-cols-12 gap-4">
+            <!-- Condition Controls -->
+            <div class="md:col-span-7 space-y-2.5">
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">ניקיון בניפוק</label>
+                  <select id="hoCleanIssue" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold px-2.5 py-2 text-slate-900 dark:text-white">
+                    <option value="נקי">נקי</option>
+                    <option value="לא נקי">לא נקי</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">ניקיון בזיכוי</label>
+                  <select id="hoCleanReturn" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold px-2.5 py-2 text-slate-900 dark:text-white">
+                    <option value="טרם זוכה">טרם זוכה</option>
+                    <option value="נקי">נקי</option>
+                    <option value="לא נקי">לא נקי</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">דלק בניפוק</label>
+                  <select id="hoFuel" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold px-2.5 py-2 text-slate-900 dark:text-white">
+                    <option value="מלא">מלא</option>
+                    <option value="3/4">3/4</option>
+                    <option value="1/2">1/2</option>
+                    <option value="1/4">1/4</option>
+                    <option value="ריק">ריק</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">דלק בזיכוי</label>
+                  <select id="hoFuelReturn" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold px-2.5 py-2 text-slate-900 dark:text-white">
+                    <option value="טרם זוכה">טרם זוכה</option>
+                    <option value="מלא">מלא</option>
+                    <option value="3/4">3/4</option>
+                    <option value="1/2">1/2</option>
+                    <option value="1/4">1/4</option>
+                    <option value="ריק">ריק</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">תקינות מערכת ענ״א</label>
+                <select id="hoAnaStatus" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold px-2.5 py-2 text-slate-900 dark:text-white">
+                  <option value="תקין">תקין</option>
+                  <option value="לא תקין">לא תקין</option>
+                  <option value="לא קיים">לא קיים</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">פירוט מכות / שפשופים / נזקים קיימים</label>
+                <textarea id="hoNotes" rows="3" placeholder="פרט שריטות, מכות קיימות, חוסרים או הערות חשובות..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs px-3 py-2 text-slate-900 dark:text-white"></textarea>
+              </div>
+              <div class="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/30 border-r-4 border-rose-600 text-[11px] font-bold text-rose-900 dark:text-rose-200 leading-snug">
+                📸 הנחיית תיעוד: חובה לצלם את הרכב מ-4 זוויות ואת לוח השעונים בעת קבלת הרכב ולשלוח לרכז הרכב.
+              </div>
+            </div>
+
+            <!-- Interactive Car Diagram -->
+            <div class="md:col-span-5 flex flex-col items-center p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs font-black text-slate-800 dark:text-white mb-1.5">תרשים לסימון מכות ושפשופים (לחץ על הרכב)</div>
+              <div class="flex items-center gap-1 mb-2 flex-wrap justify-center">
+                <button type="button" data-ho-mark-tool="X" class="ho-mark-btn px-2 py-1 rounded-lg text-[11px] font-extrabold bg-rose-600 text-white">X מכה/שקע</button>
+                <button type="button" data-ho-mark-tool="//" class="ho-mark-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600">// שפשוף</button>
+                <button type="button" data-ho-mark-tool="O" class="ho-mark-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600">O שבר/סדק</button>
+              </div>
+              <div id="hoCarDiagramWrap" class="relative w-44 h-64 bg-white rounded-xl border border-slate-300 cursor-crosshair select-none overflow-hidden shadow-inner">
+                <svg id="hoCarSvg" viewBox="0 0 180 280" class="w-full h-full">
+                  <!-- Top-down car outline -->
+                  <path d="M45 36 C45 14 68 8 90 8 C112 8 135 14 135 36 L142 75 L144 205 L136 250 C134 265 114 272 90 272 C66 272 46 265 44 250 L36 205 L38 75 Z" fill="#f8fafc" stroke="#334155" stroke-width="2.5"/>
+                  <!-- Hood & Windshield -->
+                  <path d="M48 68 Q90 58 132 68 L126 105 Q90 98 54 105 Z" fill="#e2e8f0" stroke="#475569" stroke-width="1.8"/>
+                  <!-- Roof -->
+                  <rect x="54" y="108" width="72" height="90" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
+                  <!-- Rear Window -->
+                  <path d="M56 200 Q90 206 124 200 L128 228 Q90 235 52 228 Z" fill="#e2e8f0" stroke="#475569" stroke-width="1.8"/>
+                  <!-- Side Mirrors -->
+                  <path d="M38 82 L24 88 L26 96 L38 92 Z" fill="#cbd5e1" stroke="#334155" stroke-width="1.6"/>
+                  <path d="M142 82 L156 88 L154 96 L142 92 Z" fill="#cbd5e1" stroke="#334155" stroke-width="1.6"/>
+                  <!-- Headlights & Taillights -->
+                  <rect x="50" y="14" width="22" height="7" rx="3" fill="#fef08a" stroke="#475569" stroke-width="1.2"/>
+                  <rect x="108" y="14" width="22" height="7" rx="3" fill="#fef08a" stroke="#475569" stroke-width="1.2"/>
+                  <rect x="50" y="258" width="22" height="7" rx="3" fill="#fca5a5" stroke="#475569" stroke-width="1.2"/>
+                  <rect x="108" y="258" width="22" height="7" rx="3" fill="#fca5a5" stroke="#475569" stroke-width="1.2"/>
+                  <!-- Labels -->
+                  <text x="90" y="45" text-anchor="middle" fill="#64748b" font-size="10" font-weight="700">חזית</text>
+                  <text x="90" y="250" text-anchor="middle" fill="#64748b" font-size="10" font-weight="700">אחור</text>
+                  <g id="hoCarMarkersLayer"></g>
+                </svg>
+              </div>
+              <div class="flex items-center gap-2 mt-2">
+                <button id="btnHoUndoMark" type="button" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 text-slate-800 dark:text-slate-100 text-[10px] font-bold">↩️ בטל סימון</button>
+                <button id="btnHoClearMarks" type="button" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 dark:bg-rose-900/40 text-rose-700 dark:text-rose-200 text-[10px] font-bold">🗑️ נקה תרשים</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: Commitment Clauses (Exact 7 Clauses from PDF) -->
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+          <div class="bg-slate-900 text-white px-3.5 py-2 text-xs font-black">
+            3. הערות ודגשים — התחייבות החותם
+          </div>
+          <div class="p-3.5 bg-white dark:bg-slate-900 space-y-1.5 text-[11px] sm:text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
+            <ol class="list-decimal pr-4 space-y-1">
+              <li>הרכב יגיע לזיכוי נקי, שטוף ומתודלק.</li>
+              <li>כל ליקוי או נזק שנגרם במהלך שהות הרכב אצל החותם יש לדווח בזיכוי הרכב, והדיווח על כך באחריות החותם.</li>
+              <li>מרגע החתימה על הרכב, החותם אחראי על הרכב ותקינותו.</li>
+              <li>ידוע לי שאסור לבצע נסיעות פרטיות כלל עם רכב מסוג זה, לרבות חניית רכב מחוץ למחנה צה״לי.</li>
+              <li>חותם הרכב מתחייב לשימוש ברכב לצורך ייעודו בלבד ולביצוע משימות ספציפיות בלבד.</li>
+              <li>חותם הרכב מתחייב כי הנהג מאושר לנהיגה על סוג הרכב ועבר עליו הכשרה עפ״י הוראות הבטיחות.</li>
+              <li>חותם הרכב אחראי על אחזקת הרכב מקצה לקצה, לרבות ימי בחינה, טיפול ק״מ, ביקורת חורף, טסט וכו׳.</li>
+            </ol>
+            <p class="pt-1.5 font-black text-slate-900 dark:text-amber-300 text-center">
+              ידוע לי שבמידה ותתבצע עבירת תנועה ו/או חניה ולא יהיה לכך רישום, הדו״ח יירשם על החתום מטה.
+            </p>
+            <label class="mt-2 flex items-center gap-2 p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/35 border border-emerald-300 dark:border-emerald-800 cursor-pointer">
+              <input id="hoAgreeTerms" type="checkbox" class="w-4 h-4 rounded text-emerald-600 shrink-0" />
+              <span class="text-xs font-extrabold text-emerald-900 dark:text-emerald-200">החותם מאשר כי קרא והבין את כלל סעיפי ההתחייבות לעיל</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Section 4: Issue Signatures (פרטי החותם + פרטי המחתים + משטחי חתימה באצבע) -->
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+          <div class="bg-slate-900 text-white px-3.5 py-2 text-xs font-black">
+            4. חתימות בעת הניפוק
+          </div>
+          <div class="p-3.5 bg-white dark:bg-slate-900 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Driver / Signer -->
+            <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div class="text-xs font-black text-idf-800 dark:text-amber-300">פרטי החותם (מקבל הרכב)</div>
+              <div class="grid grid-cols-2 gap-2">
+                <input id="hoDriver" type="text" placeholder="שם ומשפחה *" class="col-span-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold px-2.5 py-2 text-slate-900 dark:text-white" />
+                <input id="hoDriverRank" type="text" placeholder="דרגה" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs px-2.5 py-2 text-slate-900 dark:text-white" />
+                <input id="hoDriverId" type="text" inputmode="numeric" placeholder="מ.א." class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs px-2.5 py-2 text-slate-900 dark:text-white" />
+                <input id="hoDriverPhone" type="tel" dir="ltr" placeholder="טלפון לשליחת העתק (05X...)" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs text-left px-2.5 py-2 text-slate-900 dark:text-white" />
+                <input id="hoSignTime" type="time" title="שעת חתימה" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs px-2.5 py-2 text-slate-900 dark:text-white" />
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-[11px] font-bold text-slate-600 dark:text-slate-300">✍️ חתימת החותם (באצבע / עכבר)</span>
+                  <button type="button" data-clear-sig="hoSigDriver" class="text-[10px] font-bold text-rose-600 hover:underline">נקה חתימה</button>
+                </div>
+                <canvas id="hoSigDriver" width="320" height="105" class="w-full h-[105px] rounded-xl bg-white border-2 border-dashed border-slate-300 touch-none cursor-crosshair"></canvas>
+              </div>
+            </div>
+
+            <!-- Issuing Officer -->
+            <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div class="text-xs font-black text-idf-800 dark:text-amber-300">פרטי המחתים (מאשר כי החותם חתם בפניי)</div>
+              <div class="grid grid-cols-2 gap-2">
+                <input id="hoOfficerName" type="text" placeholder="שם ומשפחה" class="col-span-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold px-2.5 py-2 text-slate-900 dark:text-white" />
+                <input id="hoOfficerId" type="text" inputmode="numeric" placeholder="מ.א." class="col-span-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs px-2.5 py-2 text-slate-900 dark:text-white" />
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-[11px] font-bold text-slate-600 dark:text-slate-300">✍️ חתימת המחתים (באצבע / עכבר)</span>
+                  <button type="button" data-clear-sig="hoSigOfficer" class="text-[10px] font-bold text-rose-600 hover:underline">נקה חתימה</button>
+                </div>
+                <canvas id="hoSigOfficer" width="320" height="105" class="w-full h-[105px] rounded-xl bg-white border-2 border-dashed border-slate-300 touch-none cursor-crosshair"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 5: Vehicle Return / Credit Approval (אישור זיכוי רכב) -->
+        <div class="rounded-2xl border border-sky-300/80 dark:border-sky-800 overflow-hidden">
+          <div class="bg-sky-900 text-white px-3.5 py-2 flex items-center justify-between gap-2">
+            <span class="text-xs font-black">5. אישור זיכוי רכב (למילוי בעת החזרת הרכב)</span>
+            <button id="btnHoFillReturnNow" type="button" class="px-2 py-0.5 rounded-lg bg-white/15 hover:bg-white/25 text-[10px] font-bold">⏱️ מלא תאריך ושעה עכשיו</button>
+          </div>
+          <div class="p-3.5 bg-sky-50/40 dark:bg-slate-900 grid grid-cols-1 md:grid-cols-12 gap-3 items-start">
+            <div class="md:col-span-7 grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">תאריך ושעת זיכוי</label>
+                <input id="hoReturnDateTime" type="text" placeholder="DD.MM.YYYY HH:MM" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs px-2.5 py-2 text-slate-900 dark:text-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">מד אוץ בזיכוי (ק״מ)</label>
+                <input id="hoReturnKm" type="number" inputmode="numeric" placeholder="ק״מ בהחזרה" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs px-2.5 py-2 text-slate-900 dark:text-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">נמצאו נזקים חדשים?</label>
+                <select id="hoNewDamage" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold px-2.5 py-2 text-slate-900 dark:text-white">
+                  <option value="לא">לא</option>
+                  <option value="כן">כן (מפורט בהערות)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5">פרטי המזכה (שם + מ.א.)</label>
+                <input id="hoReturnOfficer" type="text" placeholder="שם ומשפחה + מ.א." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs px-2.5 py-2 text-slate-900 dark:text-white" />
+              </div>
+            </div>
+            <div class="md:col-span-5">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[11px] font-bold text-slate-600 dark:text-slate-300">✍️ חתימת המזכה</span>
+                <button type="button" data-clear-sig="hoSigReturn" class="text-[10px] font-bold text-rose-600 hover:underline">נקה חתימה</button>
+              </div>
+              <canvas id="hoSigReturn" width="320" height="90" class="w-full h-[90px] rounded-xl bg-white border-2 border-dashed border-sky-300 touch-none cursor-crosshair"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: SAVED OPEN & CLOSED RECORDS ARCHIVE -->
+      <div id="hoArchivePanel" class="hidden flex-1 overflow-y-auto p-4 space-y-2.5 bg-slate-50 dark:bg-slate-950/60"></div>
+
+      <!-- Action Footer Bar -->
+      <div class="px-3.5 sm:px-5 py-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="btnSaveHandoverRecord" type="button" class="px-3 py-2 rounded-xl bg-idf-700 hover:bg-idf-600 text-white font-extrabold text-xs transition active:scale-95">💾 שמור ניפוק/זיכוי</button>
+          <button id="btnPrintHandoverPdf" type="button" class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs transition active:scale-95">📄 טופס חתום (PDF / הדפסה)</button>
+          <button id="btnWhatsappHandover" type="button" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs transition shadow-sm active:scale-95">💬 שלח לוואטסאפ</button>
+          <button id="btnEmailHandover" type="button" class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs transition active:scale-95">📧 שלח במייל</button>
+          <button id="btnCopyHandover" type="button" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition">📋 העתק</button>
+        </div>
+        <button id="btnResetHandover" type="button" class="px-3 py-2 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition">🔄 טופס חדש</button>
       </div>
     </div>
   </div>
@@ -1485,6 +1743,15 @@
         summary: 'הזמנת תור למוסך, מוקד אחזקה, קומפיוטסט, צמיגים וקוגול',
         badgeClass: 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300',
         isHomeCard: true
+      },
+      {
+        id: 'handover',
+        label: 'החתמת/זיכוי רכב',
+        icon: '<img src="data:image/jpeg;base64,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" alt="החתמת/זיכוי רכב" class="w-12 h-12 object-contain rounded-xl" />',
+        summary: 'טופס ניפוק וזיכוי רכב דיגיטלי עם חתימה באצבע, תרשים מכות, PDF ושליחה לנהג',
+        badgeClass: 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300',
+        isHomeCard: true,
+        actionModalBtnId: 'btnOpenHandoverTool'
       },
       {
         id: 'admin',
@@ -2743,6 +3010,17 @@
 
       CATEGORIES.filter(c => c.isHomeCard).forEach(cat => {
         const count = getCategoryCount(cat.id);
+        let badgeText = `${count} פריטים`;
+        let badgeTone = 'bg-idf-100 text-idf-800 dark:bg-slate-800 dark:text-yellow-300';
+        if (cat.id === 'handover') {
+          let openHandovers = 0;
+          try {
+            const recs = JSON.parse(localStorage.getItem('idf_handover_records_v1') || '[]');
+            openHandovers = Array.isArray(recs) ? recs.filter(r => r && r.status !== 'returned').length : 0;
+          } catch (e) {}
+          badgeText = openHandovers > 0 ? `${openHandovers} פתוחים` : 'טופס דיגיטלי';
+          badgeTone = 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300';
+        }
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'group text-right bg-white dark:bg-slate-900 hover:bg-idf-50 dark:hover:bg-slate-800 border-2 border-slate-200 dark:border-slate-800 hover:border-idf-500 dark:hover:border-yellow-400 rounded-2xl p-4 sm:p-5 shadow-sm hover:shadow-md transition active:scale-[0.98] flex flex-col justify-between gap-3';
@@ -2750,7 +3028,7 @@
         btn.innerHTML = `
           <div class="flex items-start justify-between gap-2 w-full">
             <span class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center bg-white dark:bg-slate-800/95 p-1.5 shadow-md border border-slate-200/80 dark:border-slate-700/80 overflow-hidden group-hover:scale-105 transition duration-200 [&>img]:w-full [&>img]:h-full [&>img]:object-contain [&>img]:rounded-xl [&>svg]:w-10 [&>svg]:h-10">${cat.icon}</span>
-            <span class="text-xs sm:text-[13px] font-extrabold px-2.5 py-1 rounded-full bg-idf-100 text-idf-800 dark:bg-slate-800 dark:text-yellow-300">${count} פריטים</span>
+            <span class="text-xs sm:text-[13px] font-extrabold px-2.5 py-1 rounded-full ${badgeTone}">${badgeText}</span>
           </div>
           <div class="w-full">
             <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-idf-700 dark:group-hover:text-yellow-300 leading-snug">${cat.label}</h3>
@@ -2759,6 +3037,11 @@
         `;
 
         btn.addEventListener('click', () => {
+          if (cat.actionModalBtnId) {
+            const triggerBtn = document.getElementById(cat.actionModalBtnId);
+            if (triggerBtn) triggerBtn.click();
+            return;
+          }
           state.viewMode = 'category';
           state.activeCategory = cat.id;
           state.activeSubCategory = 'all';
@@ -2783,13 +3066,19 @@
           ? 'shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-idf-700 text-white dark:bg-yellow-400 dark:text-slate-950 shadow-sm transition'
           : 'shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
 
+        const tabBadge = cat.id === 'handover' ? 'טופס' : count;
         btn.innerHTML = `
           <span class="inline-flex items-center justify-center [&>svg]:w-4 [&>svg]:h-4 [&>img]:w-4 [&>img]:h-4">${cat.icon}</span>
           <span>${cat.label}</span>
-          <span class="text-[11px] px-1.5 py-0.2 rounded-md ${isActive ? 'bg-black/20 text-white dark:text-slate-950' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}">${count}</span>
+          <span class="text-[11px] px-1.5 py-0.2 rounded-md ${isActive ? 'bg-black/20 text-white dark:text-slate-950' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}">${tabBadge}</span>
         `;
 
         btn.addEventListener('click', () => {
+          if (cat.actionModalBtnId) {
+            const triggerBtn = document.getElementById(cat.actionModalBtnId);
+            if (triggerBtn) triggerBtn.click();
+            return;
+          }
           state.viewMode = 'category';
           state.activeCategory = cat.id;
           state.activeSubCategory = 'all';
@@ -3500,6 +3789,13 @@
           answer: 'כרטיס טכוגרף (חבילה של 100 יחידות):\n• מק״ט: 054270011\n• משק: 10011020.3\n• אופן ההזמנה: דרישה בסאפ (מצל״ח).',
           copyValue: '054270011',
           copyLabel: '📋 העתק מק״ט 054270011'
+        },
+        {
+          title: 'יציאה לבית ברכב 4X4 לאיש מילואים (בכל דרגה)',
+          keywords: 'מילואים איש מילואים בכל דרגה 4x4 גיפ לבית הביתה נסיעה פרטית לצאת ראש אטל רכב 4x4',
+          answer: 'האם מותר לאיש מילואים בכל דרגה לצאת עם רכב מסוג 4X4 לבית?\nרק באישור ראש אט״ל בלבד.',
+          url: '',
+          urlLabel: ''
         },
         {
           title: 'נסיעה פרטית ברכב צבאי - אנשי מילואים (שמ״פ ותנאי קבע)',
@@ -5021,91 +5317,566 @@
         });
         bindModal('warningLightsModal', ['btnOpenWarningLightsTool'], 'btnCloseWarningLights', renderWarningLights);
 
-        // --- 5. VEHICLE HANDOVER / RETURN CHECKLIST ---
+        // --- 5. VEHICLE HANDOVER / RETURN DIGITAL FORM (טופס ניפוק וזיכוי רכב) ---
         const HO_STORAGE_KEY = 'idf_handover_draft_v1';
+        const HO_ARCHIVE_KEY = 'idf_handover_records_v1';
         const HO_CHECKS = [
-          'צמיגים תקינים ולחץ אוויר תקין',
-          'גלגל חלופי + ג׳ק + מפתח גלגלים',
-          'אפוד זוהר בתא הנוסעים',
-          'משולש אזהרה תקין',
-          'מטף כיבוי / ערכת עזרה ראשונה',
-          'אורות, איתותים ומגבים תקינים',
-          'רישיון רכב וביטוח בתוקף בתא כפפות',
-          'דלקן / כרטיס תדלוק קיים ותקין',
-          'ניקיון פנים וחוץ תקין',
-          'ללא מכות או שריטות חדשות'
+          'רישיון רכב בתוקף + פוליסת ביטוח בתוקף',
+          'אפודה זוהרת',
+          'מגבה (ג׳ק) + ידית לרכב',
+          'מפתח גלגלים',
+          'משולש אזהרה',
+          'מטף אבקה 2 ק״ג (בתוקף)',
+          'גלגל רזרבי',
+          'כבל התנעה',
+          'ערכת עזרה ראשונה',
+          'כרטיס תדלוק / דלקן'
         ];
-        const HO_FIELDS = ['hoType', 'hoPlate', 'hoDriver', 'hoKm', 'hoFuel', 'hoNotes'];
-        let hoState = { checked: [], fields: {} };
+        const HO_FIELDS = [
+          'hoType', 'hoDate', 'hoUnit', 'hoVehicleType', 'hoPlate', 'hoKm', 'hoNextService',
+          'hoCleanIssue', 'hoCleanReturn', 'hoFuel', 'hoFuelReturn', 'hoAnaStatus', 'hoNotes',
+          'hoDriver', 'hoDriverRank', 'hoDriverId', 'hoDriverPhone', 'hoSignTime',
+          'hoOfficerName', 'hoOfficerId',
+          'hoReturnDateTime', 'hoReturnKm', 'hoNewDamage', 'hoReturnOfficer'
+        ];
+
+        const makeEmptyHoState = () => {
+          const now = new Date();
+          const yyyy = now.getFullYear();
+          const mm = String(now.getMonth() + 1).padStart(2, '0');
+          const dd = String(now.getDate()).padStart(2, '0');
+          const hh = String(now.getHours()).padStart(2, '0');
+          const mi = String(now.getMinutes()).padStart(2, '0');
+          return {
+            recordId: null,
+            checked: [],
+            returnChecked: [],
+            qty: {},
+            itemNotes: {},
+            markers: [],
+            agreed: false,
+            sigs: { hoSigDriver: '', hoSigOfficer: '', hoSigReturn: '' },
+            fields: {
+              hoType: 'ניפוק רכב (החתמה)',
+              hoDate: `${yyyy}-${mm}-${dd}`,
+              hoSignTime: `${hh}:${mi}`,
+              hoCleanIssue: 'נקי',
+              hoCleanReturn: 'טרם זוכה',
+              hoFuel: 'מלא',
+              hoFuelReturn: 'טרם זוכה',
+              hoAnaStatus: 'תקין',
+              hoNewDamage: 'לא'
+            }
+          };
+        };
+
+        let hoState = makeEmptyHoState();
         try {
           const s = JSON.parse(localStorage.getItem(HO_STORAGE_KEY) || 'null');
-          if (s && typeof s === 'object') hoState = { checked: Array.isArray(s.checked) ? s.checked : [], fields: s.fields || {} };
+          if (s && typeof s === 'object') {
+            hoState = {
+              ...makeEmptyHoState(),
+              ...s,
+              checked: Array.isArray(s.checked) ? s.checked : [],
+              returnChecked: Array.isArray(s.returnChecked) ? s.returnChecked : [],
+              qty: s.qty || {},
+              itemNotes: s.itemNotes || {},
+              markers: Array.isArray(s.markers) ? s.markers : [],
+              sigs: { hoSigDriver: '', hoSigOfficer: '', hoSigReturn: '', ...(s.sigs || {}) },
+              fields: { ...makeEmptyHoState().fields, ...(s.fields || {}) }
+            };
+          }
         } catch (_) {}
+
+        let hoRecords = [];
+        try {
+          const r = JSON.parse(localStorage.getItem(HO_ARCHIVE_KEY) || '[]');
+          if (Array.isArray(r)) hoRecords = r;
+        } catch (_) {}
+
         const saveHoState = () => { try { localStorage.setItem(HO_STORAGE_KEY, JSON.stringify(hoState)); } catch (_) {} };
+        const saveHoRecords = () => {
+          try { localStorage.setItem(HO_ARCHIVE_KEY, JSON.stringify(hoRecords)); } catch (_) {}
+          const cnt = document.getElementById('hoArchiveCount');
+          if (cnt) cnt.textContent = String(hoRecords.length);
+        };
+
+        // --- Signature Canvas Pads ---
+        const sigPads = {};
+        const initSigPad = (canvasId) => {
+          const canvas = document.getElementById(canvasId);
+          if (!canvas) return;
+          const ctx = canvas.getContext('2d');
+          ctx.lineWidth = 2.4;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.strokeStyle = '#0f172a';
+          let drawing = false;
+
+          const getPos = (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const pt = e.touches ? e.touches[0] : e;
+            return {
+              x: ((pt.clientX - rect.left) / rect.width) * canvas.width,
+              y: ((pt.clientY - rect.top) / rect.height) * canvas.height
+            };
+          };
+          const start = (e) => {
+            e.preventDefault();
+            drawing = true;
+            const p = getPos(e);
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+          };
+          const move = (e) => {
+            if (!drawing) return;
+            e.preventDefault();
+            const p = getPos(e);
+            ctx.lineTo(p.x, p.y);
+            ctx.stroke();
+          };
+          const stop = () => {
+            if (!drawing) return;
+            drawing = false;
+            hoState.sigs[canvasId] = canvas.toDataURL('image/png');
+            saveHoState();
+          };
+
+          canvas.addEventListener('mousedown', start);
+          canvas.addEventListener('mousemove', move);
+          window.addEventListener('mouseup', stop);
+          canvas.addEventListener('touchstart', start, { passive: false });
+          canvas.addEventListener('touchmove', move, { passive: false });
+          canvas.addEventListener('touchend', stop);
+
+          sigPads[canvasId] = {
+            clear: () => {
+              ctx.clearRect(0, 0, canvas.width, canvas.height);
+              hoState.sigs[canvasId] = '';
+              saveHoState();
+            },
+            load: (dataUrl) => {
+              ctx.clearRect(0, 0, canvas.width, canvas.height);
+              if (!dataUrl) return;
+              const img = new Image();
+              img.onload = () => ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              img.src = dataUrl;
+            }
+          };
+        };
+
+        ['hoSigDriver', 'hoSigOfficer', 'hoSigReturn'].forEach(initSigPad);
+        document.querySelectorAll('[data-clear-sig]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-clear-sig');
+            sigPads[id]?.clear();
+          });
+        });
+
+        // --- Interactive Car Damage Diagram ---
+        let hoActiveMarkTool = 'X';
+        const renderCarMarkers = () => {
+          const layer = document.getElementById('hoCarMarkersLayer');
+          if (!layer) return;
+          layer.innerHTML = (hoState.markers || []).map((m) => {
+            const color = m.type === 'X' ? '#dc2626' : m.type === '//' ? '#d97706' : '#2563eb';
+            return `<text x="${m.x}" y="${m.y}" text-anchor="middle" dominant-baseline="central" fill="${color}" font-size="16" font-weight="900">${escapeToolHtml(m.type)}</text>`;
+          }).join('');
+        };
+
+        document.querySelectorAll('.ho-mark-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            hoActiveMarkTool = btn.getAttribute('data-ho-mark-tool') || 'X';
+            document.querySelectorAll('.ho-mark-btn').forEach((b) => {
+              const active = b.getAttribute('data-ho-mark-tool') === hoActiveMarkTool;
+              const activeCls = hoActiveMarkTool === 'X' ? 'bg-rose-600 text-white' : hoActiveMarkTool === '//' ? 'bg-amber-500 text-white' : 'bg-blue-600 text-white';
+              b.className = active
+                ? `ho-mark-btn px-2 py-1 rounded-lg text-[11px] font-extrabold ${activeCls}`
+                : 'ho-mark-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600';
+            });
+          });
+        });
+
+        document.getElementById('hoCarSvg')?.addEventListener('click', (e) => {
+          const svg = e.currentTarget;
+          const rect = svg.getBoundingClientRect();
+          const x = Math.round(((e.clientX - rect.left) / rect.width) * 180);
+          const y = Math.round(((e.clientY - rect.top) / rect.height) * 280);
+          hoState.markers.push({ x, y, type: hoActiveMarkTool });
+          saveHoState();
+          renderCarMarkers();
+        });
+        document.getElementById('btnHoUndoMark')?.addEventListener('click', () => {
+          hoState.markers.pop();
+          saveHoState();
+          renderCarMarkers();
+        });
+        document.getElementById('btnHoClearMarks')?.addEventListener('click', () => {
+          hoState.markers = [];
+          saveHoState();
+          renderCarMarkers();
+        });
+
+        // --- Render Section 1 Equipment Table ---
         const renderHoChecks = () => {
           const grid = document.getElementById('hoChecksGrid');
           if (!grid) return;
-          grid.innerHTML = HO_CHECKS.map((txt, i) => {
-            const on = hoState.checked.includes(i);
-            return `
-              <label class="flex items-center gap-2 p-2 rounded-xl border cursor-pointer text-xs transition ${on ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800 font-bold text-emerald-900 dark:text-emerald-200' : 'bg-white dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200'}">
-                <input type="checkbox" data-ho-idx="${i}" ${on ? 'checked' : ''} class="w-4 h-4 rounded text-emerald-600 shrink-0" />
-                <span>${escapeToolHtml(txt)}</span>
-              </label>
-            `;
-          }).join('');
-          grid.querySelectorAll('input[data-ho-idx]').forEach((cb) => {
+          grid.innerHTML = `
+            <table class="w-full text-right border-collapse text-xs">
+              <thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-700">
+                <tr>
+                  <th class="py-2 px-2.5 font-extrabold">סוג הפריט</th>
+                  <th class="py-2 px-2 text-center font-extrabold whitespace-nowrap">ניפוק (V)</th>
+                  <th class="py-2 px-2 text-center font-extrabold whitespace-nowrap">זיכוי (V)</th>
+                  <th class="py-2 px-2 text-center font-extrabold w-16">כמות</th>
+                  <th class="py-2 px-2 font-extrabold">הערות</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                ${HO_CHECKS.map((txt, i) => {
+                  const issueOn = hoState.checked.includes(i);
+                  const retOn = hoState.returnChecked.includes(i);
+                  const qtyVal = hoState.qty[i] ?? '1';
+                  const noteVal = hoState.itemNotes[i] || '';
+                  return `
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                      <td class="py-2 px-2.5 font-bold text-slate-800 dark:text-slate-100">${escapeToolHtml(txt)}</td>
+                      <td class="py-2 px-2 text-center">
+                        <input type="checkbox" data-ho-issue="${i}" ${issueOn ? 'checked' : ''} class="w-4 h-4 rounded text-emerald-600 cursor-pointer" />
+                      </td>
+                      <td class="py-2 px-2 text-center">
+                        <input type="checkbox" data-ho-return="${i}" ${retOn ? 'checked' : ''} class="w-4 h-4 rounded text-sky-600 cursor-pointer" />
+                      </td>
+                      <td class="py-1.5 px-1.5">
+                        <input type="text" data-ho-qty="${i}" value="${escapeToolHtml(qtyVal)}" class="w-12 text-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs py-1 text-slate-900 dark:text-white" />
+                      </td>
+                      <td class="py-1.5 px-2">
+                        <input type="text" data-ho-inote="${i}" value="${escapeToolHtml(noteVal)}" placeholder="הערה..." class="w-full min-w-[90px] rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs px-2 py-1 text-slate-900 dark:text-white" />
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          `;
+
+          grid.querySelectorAll('input[data-ho-issue]').forEach((cb) => {
             cb.addEventListener('change', () => {
-              const idx = Number(cb.dataset.hoIdx);
+              const idx = Number(cb.dataset.hoIssue);
               if (cb.checked && !hoState.checked.includes(idx)) hoState.checked.push(idx);
               if (!cb.checked) hoState.checked = hoState.checked.filter((x) => x !== idx);
               saveHoState();
-              renderHoChecks();
             });
           });
+          grid.querySelectorAll('input[data-ho-return]').forEach((cb) => {
+            cb.addEventListener('change', () => {
+              const idx = Number(cb.dataset.hoReturn);
+              if (cb.checked && !hoState.returnChecked.includes(idx)) hoState.returnChecked.push(idx);
+              if (!cb.checked) hoState.returnChecked = hoState.returnChecked.filter((x) => x !== idx);
+              saveHoState();
+            });
+          });
+          grid.querySelectorAll('input[data-ho-qty]').forEach((inp) => {
+            inp.addEventListener('input', () => { hoState.qty[inp.dataset.hoQty] = inp.value; saveHoState(); });
+          });
+          grid.querySelectorAll('input[data-ho-inote]').forEach((inp) => {
+            inp.addEventListener('input', () => { hoState.itemNotes[inp.dataset.hoInote] = inp.value; saveHoState(); });
+          });
         };
+
+        document.getElementById('btnHoCheckAllIssue')?.addEventListener('click', () => {
+          hoState.checked = HO_CHECKS.map((_, i) => i);
+          saveHoState();
+          renderHoChecks();
+        });
+        document.getElementById('btnHoCheckAllReturn')?.addEventListener('click', () => {
+          hoState.returnChecked = HO_CHECKS.map((_, i) => i);
+          saveHoState();
+          renderHoChecks();
+        });
+
+        document.getElementById('btnHoFillReturnNow')?.addEventListener('click', () => {
+          const now = new Date();
+          const stamp = `${String(now.getDate()).padStart(2, '0')}.${String(now.getMonth() + 1).padStart(2, '0')}.${now.getFullYear()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+          const el = document.getElementById('hoReturnDateTime');
+          if (el) { el.value = stamp; hoState.fields.hoReturnDateTime = stamp; }
+          const typeEl = document.getElementById('hoType');
+          if (typeEl) { typeEl.value = 'זיכוי רכב (החזרה)'; hoState.fields.hoType = 'זיכוי רכב (החזרה)'; }
+          saveHoState();
+        });
+
         const syncHoFields = () => {
           HO_FIELDS.forEach((id) => {
             const el = document.getElementById(id);
-            if (el && hoState.fields[id] !== undefined) el.value = hoState.fields[id];
+            if (el) el.value = hoState.fields[id] ?? '';
           });
+          const ag = document.getElementById('hoAgreeTerms');
+          if (ag) ag.checked = !!hoState.agreed;
+          ['hoSigDriver', 'hoSigOfficer', 'hoSigReturn'].forEach((id) => sigPads[id]?.load(hoState.sigs[id] || ''));
+          renderCarMarkers();
+          renderHoChecks();
+          const cnt = document.getElementById('hoArchiveCount');
+          if (cnt) cnt.textContent = String(hoRecords.length);
         };
+
         HO_FIELDS.forEach((id) => {
-          document.getElementById(id)?.addEventListener('input', (e) => {
+          const el = document.getElementById(id);
+          const ev = el?.tagName === 'SELECT' ? 'change' : 'input';
+          el?.addEventListener(ev, (e) => {
             hoState.fields[id] = e.target.value;
             saveHoState();
           });
         });
-        const buildHoSummary = () => {
-          const getV = (id) => (document.getElementById(id)?.value || '').trim() || 'לא הוזן';
-          const now = new Date();
-          const stamp = `${String(now.getDate()).padStart(2, '0')}.${String(now.getMonth() + 1).padStart(2, '0')}.${now.getFullYear()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-          const missing = HO_CHECKS.filter((_, i) => !hoState.checked.includes(i));
-          return [
-            `📋 ${getV('hoType')} (${stamp})`,
-            `מספר רכב: ${getV('hoPlate')}`,
-            `שם הנהג: ${getV('hoDriver')}`,
-            `קילומטראז׳: ${getV('hoKm')}`,
-            `דלק: ${getV('hoFuel')}`,
-            `פריטים תקינים: ${hoState.checked.length}/${HO_CHECKS.length}`,
-            missing.length ? `לא סומנו / לבדיקה: ${missing.join(', ')}` : 'כל פריטי הביקורת סומנו תקינים ✓',
-            `הערות ונזקים קיימים: ${getV('hoNotes')}`
-          ].join('\n');
-        };
-        bindModal('handoverModal', ['btnOpenHandoverTool'], 'btnCloseHandover', () => { renderHoChecks(); syncHoFields(); });
-        document.getElementById('btnCopyHandover')?.addEventListener('click', (e) => {
-          navigator.clipboard?.writeText(buildHoSummary());
-          e.target.textContent = '✓ הסיכום הועתק!';
-          setTimeout(() => { e.target.textContent = '📋 העתק סיכום'; }, 2000);
+        document.getElementById('hoAgreeTerms')?.addEventListener('change', (e) => {
+          hoState.agreed = !!e.target.checked;
+          saveHoState();
         });
+
+        // --- Archive Tab Switching & Rendering ---
+        const setHoTab = (tab) => {
+          const formP = document.getElementById('hoFormPanel');
+          const archP = document.getElementById('hoArchivePanel');
+          const bForm = document.getElementById('btnHoTabForm');
+          const bArch = document.getElementById('btnHoTabArchive');
+          if (tab === 'archive') {
+            formP?.classList.add('hidden');
+            archP?.classList.remove('hidden');
+            bArch.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-600 text-white transition';
+            bForm.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition';
+            renderHoArchive();
+          } else {
+            archP?.classList.add('hidden');
+            formP?.classList.remove('hidden');
+            bForm.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-600 text-white transition';
+            bArch.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition';
+          }
+        };
+
+        const renderHoArchive = () => {
+          const panel = document.getElementById('hoArchivePanel');
+          if (!panel) return;
+          if (!hoRecords.length) {
+            panel.innerHTML = '<div class="py-12 text-center space-y-2"><div class="text-3xl">📂</div><p class="text-sm font-bold text-slate-700 dark:text-slate-200">אין עדיין טפסי ניפוק או זיכוי שמורים</p><p class="text-xs text-slate-500">מלא טופס ולחץ "💾 שמור ניפוק/זיכוי" כדי לשמור אותו כאן ולפתוח בקליק כשהרכב חוזר.</p></div>';
+            return;
+          }
+          panel.innerHTML = hoRecords.map((rec) => {
+            const isReturned = !!(rec.fields?.hoReturnDateTime || rec.sigs?.hoSigReturn || rec.fields?.hoType === 'זיכוי רכב (החזרה)');
+            const statusBadge = isReturned
+              ? '<span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-200 text-[10px] font-extrabold">✅ זוכה</span>'
+              : '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200 text-[10px] font-extrabold">🚗 ניפוק פתוח</span>';
+            return `
+              <div class="p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-sm">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="font-black text-sm text-slate-900 dark:text-white">🚗 ${escapeToolHtml(rec.fields?.hoPlate || 'ללא מס׳ רכב')}</span>
+                    <span class="text-xs font-bold text-slate-600 dark:text-slate-300">${escapeToolHtml(rec.fields?.hoVehicleType || '')}</span>
+                    ${statusBadge}
+                  </div>
+                  <div class="text-xs text-slate-600 dark:text-slate-300 mt-1">
+                    חותם: <strong>${escapeToolHtml(rec.fields?.hoDriver || 'לא צוין')}</strong> · תאריך ניפוק: ${escapeToolHtml(rec.fields?.hoDate || '—')} · ק״מ: ${escapeToolHtml(rec.fields?.hoKm || '—')}${rec.fields?.hoReturnKm ? ' ← ' + escapeToolHtml(rec.fields.hoReturnKm) : ''}
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-ho-load="${escapeToolHtml(rec.recordId)}" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition">${isReturned ? 'פתח לצפייה' : 'פתח לזיכוי'}</button>
+                  <button type="button" data-ho-del="${escapeToolHtml(rec.recordId)}" class="px-2.5 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 dark:bg-rose-900/40 text-rose-700 dark:text-rose-200 text-xs font-bold transition">🗑️</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          panel.querySelectorAll('[data-ho-load]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const found = hoRecords.find((x) => x.recordId === btn.dataset.hoLoad);
+              if (!found) return;
+              hoState = JSON.parse(JSON.stringify(found));
+              saveHoState();
+              syncHoFields();
+              setHoTab('form');
+              if (typeof showToast === 'function') showToast('הטופס נטען לעריכה / זיכוי');
+            });
+          });
+          panel.querySelectorAll('[data-ho-del]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              hoRecords = hoRecords.filter((x) => x.recordId !== btn.dataset.hoDel);
+              saveHoRecords();
+              renderHoArchive();
+              if (typeof showToast === 'function') showToast('הרשומה נמחקה מהארכיון המקומי');
+            });
+          });
+        };
+
+        document.getElementById('btnHoTabForm')?.addEventListener('click', () => setHoTab('form'));
+        document.getElementById('btnHoTabArchive')?.addEventListener('click', () => setHoTab('archive'));
+
+        document.getElementById('btnSaveHandoverRecord')?.addEventListener('click', () => {
+          const plate = (hoState.fields.hoPlate || '').trim();
+          const driver = (hoState.fields.hoDriver || '').trim();
+          if (!plate && !driver) {
+            if (typeof showToast === 'function') showToast('יש להזין לפחות מספר רכב או שם חותם לפני שמירה');
+            return;
+          }
+          if (!hoState.recordId) hoState.recordId = 'ho-' + Date.now();
+          const snapshot = JSON.parse(JSON.stringify(hoState));
+          const idx = hoRecords.findIndex((x) => x.recordId === snapshot.recordId);
+          if (idx >= 0) hoRecords[idx] = snapshot;
+          else hoRecords.unshift(snapshot);
+          saveHoState();
+          saveHoRecords();
+          if (typeof showToast === 'function') showToast('טופס הניפוק/זיכוי נשמר מקומית במכשיר');
+        });
+
+        // --- Summary Text Builder (WhatsApp / Email / Copy) ---
+        const buildHoSummary = () => {
+          const f = hoState.fields || {};
+          const v = (k) => (f[k] || '').trim() || '—';
+          const issueMissing = HO_CHECKS.filter((_, i) => !hoState.checked.includes(i));
+          const isReturn = v('hoType').includes('זיכוי') || !!f.hoReturnDateTime;
+          const lines = [
+            `📋 *טופס ניפוק וזיכוי רכב (${v('hoType')})*`,
+            `תאריך ניפוק: ${v('hoDate')} | מסגרת: ${v('hoUnit')}`,
+            `רכב: ${v('hoVehicleType')} | מס׳ רכב: *${v('hoPlate')}*`,
+            `מד אוץ בניפוק: ${v('hoKm')} ק״מ | טיפול/טסט הבא: ${v('hoNextService')}`,
+            `דלק בניפוק: ${v('hoFuel')} | ניקיון: ${v('hoCleanIssue')} | ענ״א: ${v('hoAnaStatus')}`,
+            `זיווד בניפוק: ${hoState.checked.length}/${HO_CHECKS.length} תקין${issueMissing.length ? ' (חסר: ' + issueMissing.join(', ') + ')' : ' (מלא)'}`,
+            `סימונים בתרשים נזקים: ${hoState.markers.length}${f.hoNotes ? ' | הערות: ' + f.hoNotes.trim() : ''}`,
+            `חותם: ${v('hoDriver')} (${v('hoDriverRank')}, מ.א. ${v('hoDriverId')}) | שעת חתימה: ${v('hoSignTime')} | חתום: ${hoState.sigs.hoSigDriver ? 'כן ✓' : 'לא'}`,
+            `מחתים: ${v('hoOfficerName')} (מ.א. ${v('hoOfficerId')}) | חתום: ${hoState.sigs.hoSigOfficer ? 'כן ✓' : 'לא'}`
+          ];
+          if (isReturn) {
+            lines.push(
+              `--- אישור זיכוי ---`,
+              `תאריך ושעת זיכוי: ${v('hoReturnDateTime')} | מד אוץ בזיכוי: ${v('hoReturnKm')} ק״מ`,
+              `דלק בזיכוי: ${v('hoFuelReturn')} | ניקיון בזיכוי: ${v('hoCleanReturn')}`,
+              `זיווד בזיכוי: ${hoState.returnChecked.length}/${HO_CHECKS.length} | נזקים חדשים: ${v('hoNewDamage')}`,
+              `מזכה: ${v('hoReturnOfficer')} | חתום: ${hoState.sigs.hoSigReturn ? 'כן ✓' : 'לא'}`
+            );
+          }
+          lines.push('נשלח מפורטל קצין הרכב (בלמ״ס).');
+          return lines.join('\n');
+        };
+
+        // --- Print / Export Official Signed A4 Form (HTML -> Print/Save PDF) ---
+        const openSignedHandoverPrint = () => {
+          const f = hoState.fields || {};
+          const v = (k) => escapeToolHtml((f[k] || '').trim() || '');
+          const rowsHtml = HO_CHECKS.map((txt, i) => `
+            <tr>
+              <td style="text-align:right;font-weight:700">${escapeToolHtml(txt)}</td>
+              <td style="text-align:center;font-weight:900;color:${hoState.checked.includes(i) ? '#059669' : '#dc2626'}">${hoState.checked.includes(i) ? '✓' : '✗'}</td>
+              <td style="text-align:center;font-weight:900;color:${hoState.returnChecked.includes(i) ? '#0284c7' : '#94a3b8'}">${hoState.returnChecked.includes(i) ? '✓' : '—'}</td>
+              <td style="text-align:center">${escapeToolHtml(hoState.qty[i] ?? '1')}</td>
+              <td style="text-align:right">${escapeToolHtml(hoState.itemNotes[i] || '')}</td>
+            </tr>
+          `).join('');
+          const svgClone = document.getElementById('hoCarSvg')?.outerHTML || '';
+          const sigImg = (k) => hoState.sigs[k] ? `<img src="${hoState.sigs[k]}" style="max-height:46px;max-width:130px;display:block;margin:0 auto" />` : '<span style="color:#94a3b8;font-size:10px">—</span>';
+
+          const printHtml = `<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="UTF-8"/><title>טופס ניפוק וזיכוי רכב - ${v('hoPlate')}</title>
+            <style>
+              body{font-family:Arial,Helvetica,sans-serif;margin:14px;color:#0f172a;font-size:11.5px;line-height:1.35}
+              h1{text-align:center;font-size:17px;margin:0 0 2px}
+              .sub{text-align:center;font-size:11px;color:#475569;margin-bottom:8px}
+              table{width:100%;border-collapse:collapse;margin-bottom:8px}
+              th,td{border:1px solid #334155;padding:4px 6px}
+              th{background:#f1f5f9;font-weight:800}
+              .sec{background:#1e293b;color:#fff;font-weight:800;padding:4px 8px;margin:8px 0 4px;font-size:12px}
+              .grid2{display:flex;gap:12px;align-items:flex-start}
+              .box-warn{border-right:4px solid #b91c1c;background:#fef2f2;padding:5px 8px;font-weight:700;margin-top:6px;font-size:11px}
+              .no-print{text-align:center;margin-bottom:10px}
+              @media print{.no-print{display:none} body{margin:6mm}}
+            </style></head><body>
+            <div class="no-print"><button onclick="window.print()" style="background:#0f172a;color:#fff;border:none;padding:8px 18px;border-radius:8px;font-weight:800;cursor:pointer;font-size:13px">🖨️ הדפס / שמור כ-PDF לשליחה לנהג</button></div>
+            <h1>טופס ניפוק וזיכוי רכב שכור / יר״מ / צבאי</h1>
+            <div class="sub">יש למלא את הטופס במלואו בעת קבלת הרכב ובעת החזרתו לרכז הרכב</div>
+            <table>
+              <tr><th>תאריך ניפוק</th><th>מסגרת</th><th>סוג רכב</th><th>מס׳ רכב</th><th>מד אוץ בניפוק (ק״מ)</th><th>ק״מ לטיפול הבא / תוקף טסט</th></tr>
+              <tr><td style="text-align:center">${v('hoDate')}</td><td style="text-align:center">${v('hoUnit')}</td><td style="text-align:center">${v('hoVehicleType')}</td><td style="text-align:center;font-weight:900">${v('hoPlate')}</td><td style="text-align:center">${v('hoKm')}</td><td style="text-align:center">${v('hoNextService')}</td></tr>
+            </table>
+            <div class="sec">1. זיווד הרכב (סימון V / X בניפוק ובזיכוי)</div>
+            <table>
+              <tr><th>סוג הפריט</th><th style="width:72px">ניפוק</th><th style="width:72px">זיכוי</th><th style="width:55px">כמות</th><th>הערות</th></tr>
+              ${rowsHtml}
+            </table>
+            <div class="sec">2. תקינות הרכב ובדיקת מכות, שפשופים ונזקים</div>
+            <div class="grid2">
+              <div style="flex:1">
+                <table>
+                  <tr><th>בדיקת תקינות כללית</th><th>מצב</th></tr>
+                  <tr><td>ניקיון חיצוני ופנימי</td><td>ניפוק: <strong>${v('hoCleanIssue')}</strong> | זיכוי: <strong>${v('hoCleanReturn')}</strong></td></tr>
+                  <tr><td>דלק בניפוק</td><td><strong>${v('hoFuel')}</strong></td></tr>
+                  <tr><td>דלק בזיכוי</td><td><strong>${v('hoFuelReturn')}</strong></td></tr>
+                  <tr><td>תקינות מערכת ענ״א</td><td><strong>${v('hoAnaStatus')}</strong></td></tr>
+                </table>
+                <div><strong>פירוט מכות / שפשופים / נזקים קיימים:</strong> ${v('hoNotes') || 'אין'}</div>
+                <div class="box-warn">הנחיית תיעוד: חובה לצלם את הרכב מ-4 זוויות ואת לוח השעונים בעת קבלת הרכב ולשלוח לרכז הרכב.</div>
+              </div>
+              <div style="width:155px;text-align:center;border:1px solid #334155;padding:4px">
+                <div style="font-weight:800;font-size:10.5px;margin-bottom:2px">תרשים לסימון מכות ושפשופים</div>
+                <div style="width:125px;height:185px;margin:0 auto">${svgClone}</div>
+                <div style="font-size:9.5px;margin-top:2px">X מכה/שקע | // שפשוף | O שבר/סדק</div>
+              </div>
+            </div>
+            <div class="sec">3. הערות ודגשים — התחייבות החותם</div>
+            <ol style="margin:4px 0;padding-right:18px;font-size:10.8px">
+              <li>הרכב יגיע לזיכוי נקי, שטוף ומתודלק.</li>
+              <li>כל ליקוי או נזק שנגרם במהלך שהות הרכב אצל החותם יש לדווח בזיכוי הרכב, והדיווח על כך באחריות החותם.</li>
+              <li>מרגע החתימה על הרכב, החותם אחראי על הרכב ותקינותו.</li>
+              <li>ידוע לי שאסור לבצע נסיעות פרטיות כלל עם רכב מסוג זה, לרבות חניית רכב מחוץ למחנה צה״לי.</li>
+              <li>חותם הרכב מתחייב לשימוש ברכב לצורך ייעודו בלבד ולביצוע משימות ספציפיות בלבד.</li>
+              <li>חותם הרכב מתחייב כי הנהג מאושר לנהיגה על סוג הרכב ועבר עליו הכשרה עפ״י הוראות הבטיחות.</li>
+              <li>חותם הרכב אחראי על אחזקת הרכב מקצה לקצה, לרבות ימי בחינה, טיפול ק״מ, ביקורת חורף, טסט וכו׳.</li>
+            </ol>
+            <div style="text-align:center;font-weight:800;font-size:11px;margin:4px 0">ידוע לי שבמידה ותתבצע עבירת תנועה ו/או חניה ולא יהיה לכך רישום, הדו״ח יירשם על החתום מטה.</div>
+            <div class="sec">4. חתימות בעת הניפוק</div>
+            <table>
+              <tr><th colspan="6">פרטי החותם</th><th colspan="3">פרטי המחתים (מאשר כי החותם חתם בפניי)</th></tr>
+              <tr><th>שם ומשפחה</th><th>דרגה</th><th>מ.א.</th><th>טלפון</th><th>שעה</th><th>חתימה</th><th>שם ומשפחה</th><th>מ.א.</th><th>חתימה</th></tr>
+              <tr><td>${v('hoDriver')}</td><td>${v('hoDriverRank')}</td><td>${v('hoDriverId')}</td><td>${v('hoDriverPhone')}</td><td>${v('hoSignTime')}</td><td>${sigImg('hoSigDriver')}</td><td>${v('hoOfficerName')}</td><td>${v('hoOfficerId')}</td><td>${sigImg('hoSigOfficer')}</td></tr>
+            </table>
+            <div class="sec">5. אישור זיכוי רכב</div>
+            <table>
+              <tr><th>תאריך ושעת זיכוי</th><th>מד אוץ בזיכוי (ק״מ)</th><th>נמצאו נזקים חדשים?</th><th>פרטי המזכה (שם + מ.א.)</th><th>חתימת המזכה</th></tr>
+              <tr><td style="text-align:center">${v('hoReturnDateTime')}</td><td style="text-align:center">${v('hoReturnKm')}</td><td style="text-align:center">${v('hoNewDamage')}</td><td style="text-align:center">${v('hoReturnOfficer')}</td><td>${sigImg('hoSigReturn')}</td></tr>
+            </table>
+          </body></html>`;
+
+          const w = window.open('', '_blank');
+          if (w) {
+            w.document.open();
+            w.document.write(printHtml);
+            w.document.close();
+          } else {
+            const blob = new Blob([printHtml], { type: 'text/html;charset=utf-8' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `טופס_ניפוק_וזיכוי_${(f.hoPlate || 'רכב').replace(/\s+/g, '_')}.html`;
+            a.click();
+          }
+        };
+
+        document.getElementById('btnPrintHandoverPdf')?.addEventListener('click', openSignedHandoverPrint);
+        document.getElementById('btnCopyHandover')?.addEventListener('click', () => copyTextWithFeedback(buildHoSummary(), 'סיכום טופס הניפוק/זיכוי הועתק ללוח'));
         document.getElementById('btnWhatsappHandover')?.addEventListener('click', () => {
-          window.open(`https://wa.me/?text=${encodeURIComponent(buildHoSummary())}`, '_blank', 'noopener,noreferrer');
+          const rawPhone = (hoState.fields.hoDriverPhone || '').replace(/\D/g, '');
+          let waBase = 'https://wa.me/';
+          if (rawPhone.startsWith('0') && rawPhone.length >= 9) waBase += '972' + rawPhone.slice(1);
+          else if (rawPhone.startsWith('972') && rawPhone.length >= 11) waBase += rawPhone;
+          window.open(`${waBase}?text=${encodeURIComponent(buildHoSummary())}`, '_blank', 'noopener,noreferrer');
+        });
+        document.getElementById('btnEmailHandover')?.addEventListener('click', () => {
+          const subj = `טופס ניפוק וזיכוי רכב - ${(hoState.fields.hoPlate || '').trim() || 'רכב'} - ${(hoState.fields.hoDriver || '').trim() || ''}`;
+          window.location.href = `mailto:?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(buildHoSummary())}`;
         });
         document.getElementById('btnResetHandover')?.addEventListener('click', () => {
-          hoState = { checked: [], fields: {} };
+          hoState = makeEmptyHoState();
           saveHoState();
-          HO_FIELDS.forEach((id) => { const el = document.getElementById(id); if (el && el.tagName !== 'SELECT') el.value = ''; });
-          renderHoChecks();
+          syncHoFields();
+          if (typeof showToast === 'function') showToast('נפתח טופס ניפוק חדש ונקי');
+        });
+
+        bindModal('handoverModal', ['btnOpenHandoverTool'], 'btnCloseHandover', () => {
+          setHoTab('form');
+          syncHoFields();
         });
 
         // --- 6. OFFLINE ROADSIDE TROUBLESHOOTING GUIDE ---
